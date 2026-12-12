@@ -1,0 +1,11 @@
+# Simulación
+
+> Monte Carlo y simulación estocástica: números pseudoaleatorios, generación de variables, vectores y procesos, simulación de eventos discretos, análisis de resultados, reducción de varianza y métodos de Monte Carlo por cadenas de Markov.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/mate-simulacion/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/mate-simulacion/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/mate-simulacion/temario.md)
