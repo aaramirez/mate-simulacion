@@ -9,3 +9,26 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-simulacion/temario.md)
+
+## Parte 1 · El azar en la computadora
+
+- [01. Por qué simular](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.md)
+- [02. Números pseudoaleatorios](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.md)
+
+## Parte 2 · Generar lo que se necesita
+
+- [03. Transformada inversa](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.md)
+- [04. Aceptación y rechazo](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.md)
+- [05. Vectores y dependencia](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.md)
+- [06. Simular procesos](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.md)
+
+## Parte 3 · Simular sistemas y medir el error
+
+- [07. Eventos discretos](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.md)
+- [08. Análisis de resultados](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.md)
+- [09. Reducción de varianza](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.md)
+
+## Parte 4 · Monte Carlo por cadenas de Markov
+
+- [10. Metropolis-Hastings](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.md)
+- [11. Gibbs y más](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.md)
