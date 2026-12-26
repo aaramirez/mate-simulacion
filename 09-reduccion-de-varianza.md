@@ -35,7 +35,7 @@ Es insesgado, porque cada $h(U_i)$ y cada $h(1-U_i)$ tienen media $\theta$. Su v
 
 **Proposición 9.2** (la varianza del estimador antitético). Sea $\rho=\operatorname{Corr}\big(h(U),h(1-U)\big)$. Entonces $\operatorname{Var}(\hat\theta_{\text{ant}})=\dfrac{\sigma^2(1+\rho)}{2n}$, mientras que un estimador con $2n$ evaluaciones independientes tiene varianza $\dfrac{\sigma^2}{2n}$. El estimador antitético es mejor si y solo si $\rho<0$, y la varianza se multiplica por $1+\rho$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-var-ant).** Las $n$ parejas son independientes entre sí, y cada pareja promediada $Z_i=\tfrac12(h(U_i)+h(1-U_i))$ tiene $\operatorname{Var}(Z_i)=\tfrac14\big(\sigma^2+\sigma^2+2\rho\sigma^2\big)=\tfrac{\sigma^2(1+\rho)}2$, porque $1-U$ tiene la misma ley que $U$ y por eso $\operatorname{Var}h(1-U)=\sigma^2$. Entonces $\operatorname{Var}(\hat\theta_{\text{ant}})=\operatorname{Var}(Z_i)/n$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-var-ant).** Las $n$ parejas son independientes entre sí, y cada pareja promediada $Z_i=\tfrac12(h(U_i)+h(1-U_i))$ tiene $\operatorname{Var}(Z_i)=\tfrac14\big(\sigma^2+\sigma^2+2\rho\sigma^2\big)=\tfrac{\sigma^2(1+\rho)}2$, porque $1-U$ tiene la misma ley que $U$ y por eso $\operatorname{Var}h(1-U)=\sigma^2$. Entonces $\operatorname{Var}(\hat\theta_{\text{ant}})=\operatorname{Var}(Z_i)/n$.
 
 ∎
 
@@ -43,7 +43,7 @@ Falta saber cuándo $\rho<0$. Si $h$ es creciente, $h(U)$ es grande cuando $U$ e
 
 **Lema 9.3** (desigualdad de Chebyshev para la covarianza). Si $f,g:[0,1]\to\mathbb R$ son acotadas y las dos son no decrecientes (o las dos no crecientes), y $U\sim U(0,1)$, entonces $E[f(U)g(U)]\ge E[f(U)]\,E[g(U)]$. Si una es no decreciente y la otra no creciente, la desigualdad se invierte.
 
-**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev).** Sea $V$ otra uniforme independiente de $U$. Como $f$ y $g$ crecen juntas, los factores $f(U)-f(V)$ y $g(U)-g(V)$ tienen siempre el mismo signo, y su producto es $\ge0$. Al tomar esperanza, $0\le E[(f(U)-f(V))(g(U)-g(V))]=2E[fg]-2E[f]E[g]$, que es la desigualdad. Si $g$ decrece, se aplica lo anterior a $f$ y $-g$. $\blacksquare$
+**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev).** Sea $V$ otra uniforme independiente de $U$. Como $f$ y $g$ crecen juntas, los factores $f(U)-f(V)$ y $g(U)-g(V)$ tienen siempre el mismo signo, y su producto es $\ge0$. Al tomar esperanza, $0\le E[(f(U)-f(V))(g(U)-g(V))]=2E[fg]-2E[f]E[g]$, que es la desigualdad. Si $g$ decrece, se aplica lo anterior a $f$ y $-g$.
 
 ∎
 
@@ -51,13 +51,13 @@ Con una sola uniforme basta, pero las simulaciones usan muchas: una partida del 
 
 **Proposición 9.4** (desigualdad de Harris). Sea $U=(U_1,\dots,U_d)$ con coordenadas independientes $U(0,1)$, y $f,g$ acotadas y no decrecientes en cada coordenada (con las demás fijas). Entonces $\operatorname{Cov}\big(f(U),g(U)\big)\ge0$.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris).** Por inducción en $d$. El caso $d=1$ es [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev). Para $d>1$, condiciona en $(U_1,\dots,U_{d-1})=u$: con $u$ fija, $f(u,\cdot)$ y $g(u,\cdot)$ son no decrecientes en la última coordenada, y el lema da $E[fg\mid u]\ge E[f\mid u]\,E[g\mid u]=:F(u)G(u)$. Las funciones $F$ y $G$ son no decrecientes en cada una de las $d-1$ coordenadas (un promedio de funciones no decrecientes lo es), así que la hipótesis de inducción da $E[FG]\ge E[F]\,E[G]=E[f]\,E[g]$. Juntando, $E[fg]=E\big[E[fg\mid u]\big]\ge E[FG]\ge E[f]E[g]$. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris).** Por inducción en $d$. El caso $d=1$ es [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev). Para $d>1$, condiciona en $(U_1,\dots,U_{d-1})=u$: con $u$ fija, $f(u,\cdot)$ y $g(u,\cdot)$ son no decrecientes en la última coordenada, y el lema da $E[fg\mid u]\ge E[f\mid u]\,E[g\mid u]=:F(u)G(u)$. Las funciones $F$ y $G$ son no decrecientes en cada una de las $d-1$ coordenadas (un promedio de funciones no decrecientes lo es), así que la hipótesis de inducción da $E[FG]\ge E[F]\,E[G]=E[f]\,E[g]$. Juntando, $E[fg]=E\big[E[fg\mid u]\big]\ge E[FG]\ge E[f]E[g]$.
 
 ∎
 
 **Corolario 9.5** (las antitéticas nunca hacen daño con una $h$ monótona). Si $h$ es acotada y no decreciente (o no creciente) en cada una de sus $d$ coordenadas, entonces $\operatorname{Cov}\big(h(U),h(1-U)\big)\le0$ para $U=(U_1,\dots,U_d)$ con $1-U=(1-U_1,\dots,1-U_d)$, y por tanto $\rho\le0$: el estimador antitético tiene varianza menor o igual que la de $2n$ evaluaciones independientes.
 
-**Demostración · [Corolario 9.5](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-ant-monotona).** Sea $f=h$ y $g(u)=-h(1-u)$. Si $h$ es no decreciente en cada coordenada, $h(1-u)$ es no creciente y $g$ es no decreciente en cada coordenada, así que [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) da $\operatorname{Cov}(h(U),-h(1-U))\ge0$, que es el resultado. El caso no creciente es igual con $f=-h$. (La hipótesis «acotada» se relaja a «de cuadrado integrable» truncando $h$ y pasando al límite.) $\blacksquare$
+**Demostración · [Corolario 9.5](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-ant-monotona).** Sea $f=h$ y $g(u)=-h(1-u)$. Si $h$ es no decreciente en cada coordenada, $h(1-u)$ es no creciente y $g$ es no decreciente en cada coordenada, así que [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) da $\operatorname{Cov}(h(U),-h(1-U))\ge0$, que es el resultado. El caso no creciente es igual con $f=-h$. (La hipótesis «acotada» se relaja a «de cuadrado integrable» truncando $h$ y pasando al límite.)
 
 ∎
 
@@ -95,7 +95,7 @@ $$
 
 y el valor mínimo es $\operatorname{Var}(Y_{c^*})=(1-\rho^2)\operatorname{Var}(Y)$, con $\rho=\operatorname{Corr}(Y,C)$.
 
-**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-control).** La fórmula de la varianza es la de la suma, con $\operatorname{Var}(c\,C)=c^2\operatorname{Var}(C)$ y la covarianza cruzada $2c\operatorname{Cov}(Y,C)$; no importa la constante $-c\mu_C$. Como el coeficiente de $c^2$ es positivo, la parábola abre hacia arriba y su mínimo está donde la derivada se anula: $2\operatorname{Cov}(Y,C)+2c\operatorname{Var}(C)=0$, que da [(9.3)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-cstar). Al sustituir, $\operatorname{Var}(Y_{c^*})=\operatorname{Var}(Y)-\operatorname{Cov}(Y,C)^2/\operatorname{Var}(C)=\operatorname{Var}(Y)\big(1-\rho^2\big)$. $\blacksquare$
+**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-control).** La fórmula de la varianza es la de la suma, con $\operatorname{Var}(c\,C)=c^2\operatorname{Var}(C)$ y la covarianza cruzada $2c\operatorname{Cov}(Y,C)$; no importa la constante $-c\mu_C$. Como el coeficiente de $c^2$ es positivo, la parábola abre hacia arriba y su mínimo está donde la derivada se anula: $2\operatorname{Cov}(Y,C)+2c\operatorname{Var}(C)=0$, que da [(9.3)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-cstar). Al sustituir, $\operatorname{Var}(Y_{c^*})=\operatorname{Var}(Y)-\operatorname{Cov}(Y,C)^2/\operatorname{Var}(C)=\operatorname{Var}(Y)\big(1-\rho^2\big)$.
 
 ∎
 
@@ -129,7 +129,7 @@ $$
 
 Así, $E(Y\mid X)$ es un estimador insesgado de $\theta=E(Y)$ con varianza menor o igual que la de $Y$, y la mejora es exactamente $E[\operatorname{Var}(Y\mid X)]$, la variación de $Y$ que $X$ no explica.
 
-**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-condicionamiento).** La primera igualdad es la ley de la esperanza total (la esperanza condicional está en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/04-esperanza-condicional.html)). Para la segunda, escribe $Y-\theta=(Y-m(X))+(m(X)-\theta)$ con $m(X)=E(Y\mid X)$ y eleva al cuadrado. El término cruzado vale $2E\big[(m(X)-\theta)\,E(Y-m(X)\mid X)\big]=0$, porque $E(Y-m(X)\mid X)=0$. Queda $E[(Y-m(X))^2]+E[(m(X)-\theta)^2]$, y el primero es $E[\operatorname{Var}(Y\mid X)]$. Los dos términos son no negativos, y de ahí la desigualdad. $\blacksquare$
+**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-condicionamiento).** La primera igualdad es la ley de la esperanza total (la esperanza condicional está en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/04-esperanza-condicional.html)). Para la segunda, escribe $Y-\theta=(Y-m(X))+(m(X)-\theta)$ con $m(X)=E(Y\mid X)$ y eleva al cuadrado. El término cruzado vale $2E\big[(m(X)-\theta)\,E(Y-m(X)\mid X)\big]=0$, porque $E(Y-m(X)\mid X)=0$. Queda $E[(Y-m(X))^2]+E[(m(X)-\theta)^2]$, y el primero es $E[\operatorname{Var}(Y\mid X)]$. Los dos términos son no negativos, y de ahí la desigualdad.
 
 ∎
 
@@ -170,7 +170,7 @@ Es insesgado ($E\bar Y_i=\mu_i$). Con una uniforme $U$, un estrato es un interva
 
 **Teorema 9.11** (la asignación proporcional nunca es peor). Con $n_i=np_i$ (la asignación **proporcional**, *proportional allocation*), $\operatorname{Var}(\hat\theta_{\text{est}})=\frac1n\sum_ip_i\sigma_i^2\le\frac{\sigma^2}n$, donde $\sigma^2=\operatorname{Var}(Y)$ es la del muestreo simple, con igualdad si y solo si todas las medias $\mu_i$ son iguales.
 
-**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-proporcional).** Con $n_i=np_i$, [(9.6)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-est) da $\sum p_i^2\sigma_i^2/(np_i)=\frac1n\sum p_i\sigma_i^2$. Por la varianza total [(9.4)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-varianza-total) aplicada a la variable «estrato» $I$ (con $P(I=i)=p_i$), $\sigma^2=E[\operatorname{Var}(Y\mid I)]+\operatorname{Var}(E(Y\mid I))=\sum p_i\sigma_i^2+\sum p_i(\mu_i-\theta)^2$. El segundo sumando es $\ge0$ y vale cero solo si todos los $\mu_i$ coinciden con $\theta$. $\blacksquare$
+**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-proporcional).** Con $n_i=np_i$, [(9.6)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-est) da $\sum p_i^2\sigma_i^2/(np_i)=\frac1n\sum p_i\sigma_i^2$. Por la varianza total [(9.4)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-varianza-total) aplicada a la variable «estrato» $I$ (con $P(I=i)=p_i$), $\sigma^2=E[\operatorname{Var}(Y\mid I)]+\operatorname{Var}(E(Y\mid I))=\sum p_i\sigma_i^2+\sum p_i(\mu_i-\theta)^2$. El segundo sumando es $\ge0$ y vale cero solo si todos los $\mu_i$ coinciden con $\theta$.
 
 ∎
 
@@ -184,7 +184,7 @@ $$
 \Big(\sum_ip_i\sigma_i\Big)^2\le\Big(\sum_i\frac{p_i^2\sigma_i^2}{n_i}\Big)\Big(\sum_in_i\Big)=n\operatorname{Var}(\hat\theta_{\text{est}}),
 $$
 
-con igualdad si y solo si los dos vectores son proporcionales, es decir, $p_i\sigma_i/\sqrt{n_i}=\kappa\sqrt{n_i}$, o $n_i\propto p_i\sigma_i$. Con esa asignación el mínimo es $\frac1n(\sum p_i\sigma_i)^2$. Y como Cauchy-Schwarz o la desigualdad de Jensen dan $(\sum p_i\sigma_i)^2\le\sum p_i\sigma_i^2$ (la media del cuadrado es mayor que el cuadrado de la media, con pesos $p_i$), la de Neyman no supera a la proporcional. $\blacksquare$
+con igualdad si y solo si los dos vectores son proporcionales, es decir, $p_i\sigma_i/\sqrt{n_i}=\kappa\sqrt{n_i}$, o $n_i\propto p_i\sigma_i$. Con esa asignación el mínimo es $\frac1n(\sum p_i\sigma_i)^2$. Y como Cauchy-Schwarz o la desigualdad de Jensen dan $(\sum p_i\sigma_i)^2\le\sum p_i\sigma_i^2$ (la media del cuadrado es mayor que el cuadrado de la media, con pesos $p_i$), la de Neyman no supera a la proporcional.
 
 ∎
 
@@ -218,7 +218,7 @@ siempre que $g(x)>0$ donde $h(x)f(x)\ne0$. El **estimador de importancia** (*imp
 
 **Teorema 9.14** (la densidad de varianza cero). Si $h\ge0$ y $\theta>0$, la densidad $g^*(x)=h(x)f(x)/\theta$ da un estimador de varianza cero: $h(X)w(X)=\theta$ para todo $X\sim g^*$. En general, para cualquier $g$, $E_g[h^2w^2]\ge\big(E_f|h|\big)^2$, con igualdad para $g\propto|h|f$.
 
-**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-importancia).** Con $g^*$, $w=f/g^*=\theta/h$, así que $hw=\theta$ constante y la varianza es cero. La cota: por la desigualdad de Jensen con $\varphi(t)=t^2$, $E_g[h^2w^2]\ge\big(E_g|hw|\big)^2=\big(\int|h|f\big)^2=(E_f|h|)^2$, y la igualdad ocurre si $|h|w$ es constante $g$-casi seguro, o sea $g\propto|h|f$. $\blacksquare$
+**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-importancia).** Con $g^*$, $w=f/g^*=\theta/h$, así que $hw=\theta$ constante y la varianza es cero. La cota: por la desigualdad de Jensen con $\varphi(t)=t^2$, $E_g[h^2w^2]\ge\big(E_g|hw|\big)^2=\big(\int|h|f\big)^2=(E_f|h|)^2$, y la igualdad ocurre si $|h|w$ es constante $g$-casi seguro, o sea $g\propto|h|f$.
 
 ∎
 
@@ -363,7 +363,7 @@ Con réplicas independientes la covarianza es cero. Si los dos sistemas se alime
 
 **Proposición 9.16** (los números comunes no hacen daño si las dos salidas van en el mismo sentido). Sean $Y_A=h_A(U)$ y $Y_B=h_B(U)$ con $U=(U_1,\dots,U_d)$ de coordenadas independientes uniformes, ambas acotadas y no decrecientes (o ambas no crecientes) en cada coordenada. Entonces $\operatorname{Cov}(Y_A,Y_B)\ge0$, y la diferencia con los mismos $U$ tiene menos varianza que con $U$ independientes.
 
-**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-crn-signo).** La covarianza es no negativa por [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) con $f=h_A$ y $g=h_B$. Con aleatorios independientes la covarianza vale cero y [(9.10)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-crn) queda con $+0$ en lugar de $-2\operatorname{Cov}$. $\blacksquare$
+**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-crn-signo).** La covarianza es no negativa por [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) con $f=h_A$ y $g=h_B$. Con aleatorios independientes la covarianza vale cero y [(9.10)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-crn) queda con $+0$ en lugar de $-2\operatorname{Cov}$.
 
 ∎
 

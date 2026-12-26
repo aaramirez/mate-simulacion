@@ -47,7 +47,7 @@ $$
 e^{-\lambda T}\frac{(\lambda T)^n}{n!}\cdot\frac{n!}{T^n}=\lambda^ne^{-\lambda T}.
 $$
 
-Las dos densidades coinciden para todo $n\ge0$ (con $n=0$ las dos dan $e^{-\lambda T}$). $\blacksquare$
+Las dos densidades coinciden para todo $n\ge0$ (con $n=0$ las dos dan $e^{-\lambda T}$).
 
 ∎
 
@@ -77,7 +77,7 @@ $$
 P(N_c=n_c\ \forall c)=e^{-\mu}\frac{\mu^n}{n!}\cdot\frac{n!}{\prod n_c!}\prod q_c^{n_c}=\prod_c e^{-\mu q_c}\frac{(\mu q_c)^{n_c}}{n_c!},
 $$
 
-donde se usó $\sum_c q_c=1$ para escribir $e^{-\mu}=\prod_ce^{-\mu q_c}$. Es un producto: los conteos de las celdas son independientes y de Poisson de media $\mu q_c$. En particular, las conservadas en la ventana $l$ son de Poisson de media $\mu q_l=\int_{t_{l-1}}^{t_l}\lambda(s)\,ds$ e independientes entre ventanas: es la definición del proceso no homogéneo de intensidad $\lambda$ (Procesos estocásticos, cap. 4). $\blacksquare$
+donde se usó $\sum_c q_c=1$ para escribir $e^{-\mu}=\prod_ce^{-\mu q_c}$. Es un producto: los conteos de las celdas son independientes y de Poisson de media $\mu q_c$. En particular, las conservadas en la ventana $l$ son de Poisson de media $\mu q_l=\int_{t_{l-1}}^{t_l}\lambda(s)\,ds$ e independientes entre ventanas: es la definición del proceso no homogéneo de intensidad $\lambda$ (Procesos estocásticos, cap. 4).
 
 ∎
 
@@ -87,7 +87,7 @@ El algoritmo es el de la figura: en cada vuelta, $t\leftarrow t-\ln U_1/\lambda^
 
 **Proposición 6.5** (eficiencia del adelgazamiento). El número esperado de candidatas es $\lambda^*T$ y cada candidata se conserva con probabilidad global $m(0,T)/(\lambda^*T)$, donde $m(0,T)=\int_0^T\lambda$. Esa probabilidad es máxima, entre las cotas válidas, para $\lambda^*=\sup_{[0,T]}\lambda$.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-eficiencia).** El número de candidatas tiene media $\lambda^*T$ y el de conservadas, $m(0,T)$, por el teorema. La fracción conservada es el cociente. Una cota válida cumple $\lambda^*\ge\sup\lambda$, y el cociente decrece en $\lambda^*$, así que se maximiza con la menor cota válida. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-eficiencia).** El número de candidatas tiene media $\lambda^*T$ y el de conservadas, $m(0,T)$, por el teorema. La fracción conservada es el cociente. Una cota válida cumple $\lambda^*\ge\sup\lambda$, y el cociente decrece en $\lambda^*$, así que se maximiza con la menor cota válida.
 
 ∎
 
@@ -139,7 +139,7 @@ $$
 \operatorname{Cov}(B^\circ(t),B(1))=\operatorname{Cov}(B(t),B(1))-t\operatorname{Var}B(1)=t-t=0.
 $$
 
-Un vector gaussiano con covarianza cero entre dos bloques tiene los bloques independientes, de modo que $B^\circ$ es independiente de $B(1)$. Como $B(t)=B^\circ(t)+tB(1)$, condicionar en $B(1)=b$ no cambia la ley de $B^\circ$ y da $B(t)=B^\circ(t)+tb$. $\blacksquare$
+Un vector gaussiano con covarianza cero entre dos bloques tiene los bloques independientes, de modo que $B^\circ$ es independiente de $B(1)$. Como $B(t)=B^\circ(t)+tB(1)$, condicionar en $B(1)=b$ no cambia la ley de $B^\circ$ y da $B(t)=B^\circ(t)+tb$.
 
 ∎
 
@@ -149,7 +149,7 @@ Esa es la receta para simular: **simula el browniano, réstale la recta**, y sum
 
 **Corolario 6.9** (el punto medio). Sean $a<b$ y $m=(a+b)/2$. Dados $B(a)$ y $B(b)$, el valor $B(m)$ es normal con media $\tfrac12(B(a)+B(b))$ y varianza $(b-a)/4$.
 
-**Demostración · [Corolario 6.9](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-puntomedio).** Sea $D=B(m)-\tfrac12(B(a)+B(b))$. Es gaussiano y centrado. Su covarianza con $B(a)$ es $a-\tfrac12(a+a)=0$ y con $B(b)$ es $m-\tfrac12(a+b)=0$, así que es independiente de $(B(a),B(b))$ (vector gaussiano). Su varianza es $m+\tfrac14(a+b+2a)-(a+m)=\tfrac{b-a}{4}$. Entonces $B(m)=\tfrac12(B(a)+B(b))+D$ con $D\sim N(0,(b-a)/4)$ independiente de los extremos. $\blacksquare$
+**Demostración · [Corolario 6.9](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-puntomedio).** Sea $D=B(m)-\tfrac12(B(a)+B(b))$. Es gaussiano y centrado. Su covarianza con $B(a)$ es $a-\tfrac12(a+a)=0$ y con $B(b)$ es $m-\tfrac12(a+b)=0$, así que es independiente de $(B(a),B(b))$ (vector gaussiano). Su varianza es $m+\tfrac14(a+b+2a)-(a+m)=\tfrac{b-a}{4}$. Entonces $B(m)=\tfrac12(B(a)+B(b))+D$ con $D\sim N(0,(b-a)/4)$ independiente de los extremos.
 
 ∎
 
@@ -177,7 +177,7 @@ $$
 \frac{\varphi_h(2\ell-a-b)}{\varphi_h(b-a)}=\exp\Bigl\{-\frac{(2\ell-a-b)^2-(b-a)^2}{2h}\Bigr\}=\exp\Bigl\{-\frac{4(\ell-a)(\ell-b)}{2h}\Bigr\},
 $$
 
-porque $(2\ell-a-b)^2-(b-a)^2=\bigl((2\ell-a-b)-(b-a)\bigr)\bigl((2\ell-a-b)+(b-a)\bigr)=(2\ell-2b)(2\ell-2a)$. Si $b=\ell$ el valor es 1, consistente con la fórmula. $\blacksquare$
+porque $(2\ell-a-b)^2-(b-a)^2=\bigl((2\ell-a-b)-(b-a)\bigr)\bigl((2\ell-a-b)+(b-a)\bigr)=(2\ell-2b)(2\ell-2a)$. Si $b=\ell$ el valor es 1, consistente con la fórmula.
 
 ∎
 
@@ -207,7 +207,7 @@ $$
 \gamma(k)=\tfrac12k^{2H}\bigl[(1+x)^{2H}+(1-x)^{2H}-2\bigr]=H(2H-1)k^{2H-2}\bigl(1+O(k^{-2})\bigr).
 $$
 
-La serie $\sum k^{2H-2}$ diverge si y solo si $2H-2\ge-1$; con $H>\tfrac12$ el exponente cumple $2H-2>-1$ y el coeficiente $H(2H-1)$ es positivo, así que $\sum\gamma(k)=\infty$. $\blacksquare$
+La serie $\sum k^{2H-2}$ diverge si y solo si $2H-2\ge-1$; con $H>\tfrac12$ el exponente cumple $2H-2>-1$ y el coeficiente $H(2H-1)$ es positivo, así que $\sum\gamma(k)=\infty$.
 
 ∎
 
@@ -245,7 +245,7 @@ $$
 E[YY^*]=E[UU^\top]+E[VV^\top]+i\bigl(E[VU^\top]-E[UV^\top]\bigr),\qquad E[YY^\top]=E[UU^\top]-E[VV^\top]+i\bigl(E[UV^\top]+E[VU^\top]\bigr).
 $$
 
-Las partes reales dan $E[UU^\top]+E[VV^\top]=2C$ y $E[UU^\top]-E[VV^\top]=0$, o sea $E[UU^\top]=E[VV^\top]=C$. Las partes imaginarias son cero en los dos lados (la primera porque $2C$ es real, la segunda porque $E[YY^\top]=0$): $E[VU^\top]=E[UV^\top]$ y $E[UV^\top]=-E[VU^\top]$, de donde $E[UV^\top]=0$. $U$ y $V$ son conjuntamente gaussianos (combinaciones lineales de $a$ y $b$) y no correlacionados, luego independientes. La covarianza de $C$ restringida a las primeras $n$ entradas es la de $\gamma$, pues $c_{|i-j|}=\gamma(|i-j|)$ para $|i-j|\le n$ (la incrustación circular copia $\gamma$ hasta $n$ y la refleja). $\blacksquare$
+Las partes reales dan $E[UU^\top]+E[VV^\top]=2C$ y $E[UU^\top]-E[VV^\top]=0$, o sea $E[UU^\top]=E[VV^\top]=C$. Las partes imaginarias son cero en los dos lados (la primera porque $2C$ es real, la segunda porque $E[YY^\top]=0$): $E[VU^\top]=E[UV^\top]$ y $E[UV^\top]=-E[VU^\top]$, de donde $E[UV^\top]=0$. $U$ y $V$ son conjuntamente gaussianos (combinaciones lineales de $a$ y $b$) y no correlacionados, luego independientes. La covarianza de $C$ restringida a las primeras $n$ entradas es la de $\gamma$, pues $c_{|i-j|}=\gamma(|i-j|)$ para $|i-j|\le n$ (la incrustación circular copia $\gamma$ hasta $n$ y la refleja).
 
 ∎
 
@@ -396,7 +396,7 @@ con $N$ de Poisson de tasa $\lambda$, $Y_i$ independientes e idénticamente dist
 
 **Proposición 6.18** (momentos y exponente característico). Si $E(Y^2)<\infty$, entonces $E\,X(t)=t\,(\mu+\lambda E(Y))$ y $\operatorname{Var}X(t)=t\,(\sigma^2+\lambda E(Y^2))$. Además $E\,e^{i\theta X(t)}=e^{t\psi(\theta)}$ con $\psi(\theta)=i\mu\theta-\tfrac12\sigma^2\theta^2+\lambda\bigl(\varphi_Y(\theta)-1\bigr)$.
 
-**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-levy-mom).** Las tres piezas $\mu t$, $\sigma B(t)$ y $S(t)=\sum_{i\le N(t)}Y_i$ son independientes y la primera es determinista. La media y la varianza de $S(t)$ son $\lambda t\,E(Y)$ y $\lambda t\,E(Y^2)$ (Procesos estocásticos, cap. 4), y $\sigma B(t)$ tiene media 0 y varianza $\sigma^2t$. Las medias se suman y, por la independencia, las varianzas también. La función característica de una suma de independientes es el producto: la de $\sigma B(t)$ es $e^{-\sigma^2\theta^2t/2}$ y la de $S(t)$ es $e^{\lambda t(\varphi_Y(\theta)-1)}$ (el mismo cálculo de la función generatriz con $\varphi_Y$ en lugar de $M_Y$). El producto con $e^{i\mu\theta t}$ da $e^{t\psi(\theta)}$. $\blacksquare$
+**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-levy-mom).** Las tres piezas $\mu t$, $\sigma B(t)$ y $S(t)=\sum_{i\le N(t)}Y_i$ son independientes y la primera es determinista. La media y la varianza de $S(t)$ son $\lambda t\,E(Y)$ y $\lambda t\,E(Y^2)$ (Procesos estocásticos, cap. 4), y $\sigma B(t)$ tiene media 0 y varianza $\sigma^2t$. Las medias se suman y, por la independencia, las varianzas también. La función característica de una suma de independientes es el producto: la de $\sigma B(t)$ es $e^{-\sigma^2\theta^2t/2}$ y la de $S(t)$ es $e^{\lambda t(\varphi_Y(\theta)-1)}$ (el mismo cálculo de la función generatriz con $\varphi_Y$ en lugar de $M_Y$). El producto con $e^{i\mu\theta t}$ da $e^{t\psi(\theta)}$.
 
 ∎
 

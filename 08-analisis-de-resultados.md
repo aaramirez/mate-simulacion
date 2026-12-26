@@ -37,7 +37,7 @@ $$
 E\Big[\sum(Y_i-\bar Y)^2\Big]=R(\sigma^2+\theta^2)-R\Big(\frac{\sigma^2}R+\theta^2\Big)=(R-1)\sigma^2,
 $$
 
-y dividir por $R-1$ da $E(S^2)=\sigma^2$. $\blacksquare$
+y dividir por $R-1$ da $E(S^2)=\sigma^2$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 n\,\big(E(\bar Y_n)-\theta\big)\ \longrightarrow\ \sum_{i=1}^\infty\delta_i=:-c .\tag{8.4}
 $$
 
-**Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-sesgo-arranque).** $n(E\bar Y_n-\theta)=\sum_{i=1}^n\delta_i$, que converge a $\sum_{i\ge1}\delta_i$ por ser una serie absolutamente convergente. $\blacksquare$
+**Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-sesgo-arranque).** $n(E\bar Y_n-\theta)=\sum_{i=1}^n\delta_i$, que converge a $\sum_{i\ge1}\delta_i$ por ser una serie absolutamente convergente.
 
 ∎
 
@@ -134,7 +134,7 @@ n\operatorname{Var}(\bar Y_n)&\longrightarrow\sigma^2_\infty:=\sum_{k=-\infty}^{
 \end{aligned}\tag{8.5}
 $$
 
-**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media).** $\operatorname{Var}(\bar Y_n)=\frac1{n^2}\sum_{i,j}\gamma(j-i)$. Hay $n-|k|$ pares $(i,j)$ con $j-i=k$, y de ahí la primera igualdad. Los sumandos $(1-|k|/n)\gamma(k)\mathbf 1\{|k|<n\}$ tienden a $\gamma(k)$ para cada $k$ y están acotados por $|\gamma(k)|$, que es sumable; por convergencia dominada, la suma tiende a $\sum_k\gamma(k)$. $\blacksquare$
+**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media).** $\operatorname{Var}(\bar Y_n)=\frac1{n^2}\sum_{i,j}\gamma(j-i)$. Hay $n-|k|$ pares $(i,j)$ con $j-i=k$, y de ahí la primera igualdad. Los sumandos $(1-|k|/n)\gamma(k)\mathbf 1\{|k|<n\}$ tienden a $\gamma(k)$ para cada $k$ y están acotados por $|\gamma(k)|$, que es sumable; por convergencia dominada, la suma tiende a $\sum_k\gamma(k)$.
 
 ∎
 
@@ -148,7 +148,7 @@ $$
 
 Para un AR(1) estacionario $Y_t=\varphi Y_{t-1}+\varepsilon_t$ con $|\varphi|<1$, $r_k=\varphi^{|k|}$ y el cociente límite es $(1-\varphi)/(1+\varphi)$.
 
-**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-ingenuo).** Como en la demostración anterior, $\sum(Y_i-\bar Y)^2=\sum Y_i^2-n\bar Y^2$, y $E(Y_i^2)=\gamma(0)+\theta^2$, $E(\bar Y^2)=\operatorname{Var}(\bar Y)+\theta^2$; así $E\sum(Y_i-\bar Y)^2=n(\gamma(0)-\operatorname{Var}\bar Y)$, y dividir por $n-1$ da la primera fórmula. Entonces $E(S^2/n)=(\gamma(0)-\operatorname{Var}\bar Y)/(n-1)$. Como $\operatorname{Var}(\bar Y_n)\to0$ y $n\operatorname{Var}(\bar Y_n)\to\sigma^2_\infty$ por [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media), el cociente con $\operatorname{Var}(\bar Y_n)$ tiende a $\gamma(0)/\sigma^2_\infty$. En el AR(1), $\sum_{k\ge1}\varphi^k=\varphi/(1-\varphi)$, así que $1+2\sum r_k=(1+\varphi)/(1-\varphi)$. $\blacksquare$
+**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-ingenuo).** Como en la demostración anterior, $\sum(Y_i-\bar Y)^2=\sum Y_i^2-n\bar Y^2$, y $E(Y_i^2)=\gamma(0)+\theta^2$, $E(\bar Y^2)=\operatorname{Var}(\bar Y)+\theta^2$; así $E\sum(Y_i-\bar Y)^2=n(\gamma(0)-\operatorname{Var}\bar Y)$, y dividir por $n-1$ da la primera fórmula. Entonces $E(S^2/n)=(\gamma(0)-\operatorname{Var}\bar Y)/(n-1)$. Como $\operatorname{Var}(\bar Y_n)\to0$ y $n\operatorname{Var}(\bar Y_n)\to\sigma^2_\infty$ por [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media), el cociente con $\operatorname{Var}(\bar Y_n)$ tiende a $\gamma(0)/\sigma^2_\infty$. En el AR(1), $\sum_{k\ge1}\varphi^k=\varphi/(1-\varphi)$, así que $1+2\sum r_k=(1+\varphi)/(1-\varphi)$.
 
 ∎
 
@@ -160,7 +160,7 @@ Con $\varphi=0{,}8$ la varianza calculada es un noveno de la verdadera y el inte
 
 **Proposición 8.7** (las medias de lotes se descorrelacionan). Con $\sum_k|\gamma(k)|<\infty$ y $\sum_kk|\gamma(k)|<\infty$, la varianza de una media de lote cumple $m\operatorname{Var}(\bar Y^{(m)}_j)\to\sigma^2_\infty$, y la covarianza entre dos lotes consecutivos satisface $|\operatorname{Cov}(\bar Y_1^{(m)},\bar Y_2^{(m)})|\le C/m^2$ con $C=\sum_kk|\gamma(k)|$. Por tanto, su correlación es del orden de $1/m$.
 
-**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-lotes).** La primera afirmación es [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media) aplicada a un lote. Para la segunda, $\operatorname{Cov}(\bar Y_1,\bar Y_2)=\frac1{m^2}\sum_{i=1}^m\sum_{j=m+1}^{2m}\gamma(j-i)$. La diferencia $k=j-i$ toma valores de 1 a $2m-1$, y cada valor $k$ aparece $\min(k,2m-k)\le k$ veces. Así $|\operatorname{Cov}|\le\frac1{m^2}\sum_{k\ge1}k|\gamma(k)|=C/m^2$. Dividida por la varianza $\approx\sigma^2_\infty/m$, la correlación queda acotada por $C/(m\,\sigma^2_\infty)$. $\blacksquare$
+**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-lotes).** La primera afirmación es [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media) aplicada a un lote. Para la segunda, $\operatorname{Cov}(\bar Y_1,\bar Y_2)=\frac1{m^2}\sum_{i=1}^m\sum_{j=m+1}^{2m}\gamma(j-i)$. La diferencia $k=j-i$ toma valores de 1 a $2m-1$, y cada valor $k$ aparece $\min(k,2m-k)\le k$ veces. Así $|\operatorname{Cov}|\le\frac1{m^2}\sum_{k\ge1}k|\gamma(k)|=C/m^2$. Dividida por la varianza $\approx\sigma^2_\infty/m$, la correlación queda acotada por $C/(m\,\sigma^2_\infty)$.
 
 ∎
 
@@ -186,7 +186,7 @@ La idea es que el remuestreo desde $F_n$ imita al muestreo desde $F$. Que no es 
 
 **Proposición 8.8** (el bootstrap de la media). Para $T=$ la media, la ley bootstrap de $\bar x^*$ tiene media $\bar x$ y varianza $\hat\sigma^2/n$, con $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$. Es decir, el error estándar bootstrap es $\hat\sigma/\sqrt n=S\sqrt{(n-1)/n}/\sqrt n$, el de la fórmula clásica con un factor $\sqrt{(n-1)/n}$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-boot-media).** Dados los datos, cada $x^*_i$ vale $x_j$ con probabilidad $1/n$, independientemente. Entonces $E^*(x_i^*)=\frac1n\sum x_j=\bar x$ y $\operatorname{Var}^*(x^*_i)=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Por independencia, $E^*(\bar x^*)=\bar x$ y $\operatorname{Var}^*(\bar x^*)=\hat\sigma^2/n$. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-boot-media).** Dados los datos, cada $x^*_i$ vale $x_j$ con probabilidad $1/n$, independientemente. Entonces $E^*(x_i^*)=\frac1n\sum x_j=\bar x$ y $\operatorname{Var}^*(x^*_i)=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Por independencia, $E^*(\bar x^*)=\bar x$ y $\operatorname{Var}^*(\bar x^*)=\hat\sigma^2/n$.
 
 ∎
 

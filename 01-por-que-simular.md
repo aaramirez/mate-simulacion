@@ -117,7 +117,7 @@ Hay tres hechos. El primero se demuestra completo; los otros dos son teoremas co
 
 (b) Como los $Y_i$ son independientes, la varianza de la suma es la suma de las varianzas: $\operatorname{Var}\hat\theta_n=\frac1{n^2}\sum_i\operatorname{Var}Y_i=\frac1{n^2}\,n\sigma^2=\sigma^2/n$.
 
-(c) Se escribe $\sum_i(Y_i-\hat\theta_n)^2=\sum_i(Y_i-\theta)^2-n(\hat\theta_n-\theta)^2$ (se desarrolla $Y_i-\hat\theta_n=(Y_i-\theta)-(\hat\theta_n-\theta)$ y se usa que $\sum_i(Y_i-\theta)=n(\hat\theta_n-\theta)$). Al tomar esperanza, $E\sum_i(Y_i-\theta)^2=n\sigma^2$ y $E\,n(\hat\theta_n-\theta)^2=n\operatorname{Var}\hat\theta_n=\sigma^2$ por (b). Entonces $E\sum_i(Y_i-\hat\theta_n)^2=(n-1)\sigma^2$ y $E\,S_n^2=\sigma^2$. $\blacksquare$
+(c) Se escribe $\sum_i(Y_i-\hat\theta_n)^2=\sum_i(Y_i-\theta)^2-n(\hat\theta_n-\theta)^2$ (se desarrolla $Y_i-\hat\theta_n=(Y_i-\theta)-(\hat\theta_n-\theta)$ y se usa que $\sum_i(Y_i-\theta)=n(\hat\theta_n-\theta)$). Al tomar esperanza, $E\sum_i(Y_i-\theta)^2=n\sigma^2$ y $E\,n(\hat\theta_n-\theta)^2=n\operatorname{Var}\hat\theta_n=\sigma^2$ por (b). Entonces $E\sum_i(Y_i-\hat\theta_n)^2=(n-1)\sigma^2$ y $E\,S_n^2=\sigma^2$.
 
 ∎
 
@@ -135,7 +135,7 @@ $$
 \lim_{n\to\infty}P\Bigl(\theta\in\Bigl[\hat\theta_n-z\frac{S_n}{\sqrt n},\ \hat\theta_n+z\frac{S_n}{\sqrt n}\Bigr]\Bigr)=1-\alpha .\tag{1.2}
 $$
 
-**Demostración · [Corolario 1.10](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-intervalo).** Se escribe $\dfrac{\hat\theta_n-\theta}{S_n/\sqrt n}=\dfrac{\sigma}{S_n}\cdot\dfrac{\sqrt n(\hat\theta_n-\theta)}{\sigma}$. El segundo factor converge en distribución a $N(0,1)$ por el [Teorema 1.9](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-tcl). Para el primero, $S_n^2=\frac n{n-1}\bigl(\frac1n\sum Y_i^2-\hat\theta_n^2\bigr)$, y por la ley fuerte aplicada a $Y_i^2$ y a $Y_i$, $S_n^2\to E\,Y^2-\theta^2=\sigma^2$ con probabilidad 1; entonces $\sigma/S_n\to1$. Por el lema de Slutsky (si $A_n\to1$ en probabilidad y $B_n\to B$ en distribución, $A_nB_n\to B$), el cociente converge a $N(0,1)$, es decir, $P\bigl(|\hat\theta_n-\theta|\le zS_n/\sqrt n\bigr)\to P(|N(0,1)|\le z)=1-\alpha$. $\blacksquare$
+**Demostración · [Corolario 1.10](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-intervalo).** Se escribe $\dfrac{\hat\theta_n-\theta}{S_n/\sqrt n}=\dfrac{\sigma}{S_n}\cdot\dfrac{\sqrt n(\hat\theta_n-\theta)}{\sigma}$. El segundo factor converge en distribución a $N(0,1)$ por el [Teorema 1.9](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-tcl). Para el primero, $S_n^2=\frac n{n-1}\bigl(\frac1n\sum Y_i^2-\hat\theta_n^2\bigr)$, y por la ley fuerte aplicada a $Y_i^2$ y a $Y_i$, $S_n^2\to E\,Y^2-\theta^2=\sigma^2$ con probabilidad 1; entonces $\sigma/S_n\to1$. Por el lema de Slutsky (si $A_n\to1$ en probabilidad y $B_n\to B$ en distribución, $A_nB_n\to B$), el cociente converge a $N(0,1)$, es decir, $P\bigl(|\hat\theta_n-\theta|\le zS_n/\sqrt n\bigr)\to P(|N(0,1)|\le z)=1-\alpha$.
 
 ∎
 
@@ -201,7 +201,7 @@ La razón de fondo es el resultado central de esta sección, y se demuestra con 
 
 **Proposición 1.11** (el error de Monte Carlo no depende de la dimensión). Sea $g:[0,1]^d\to\mathbb R$ con $\theta=\int g$ y $\sigma_g^2=\int g^2-\theta^2<\infty$. El estimador $\hat\theta_n=\frac1n\sum g(U_i)$, con $U_i$ uniformes independientes en el cubo, cumple $E\,\hat\theta_n=\theta$ y $\operatorname{EE}(\hat\theta_n)=\sigma_g/\sqrt n$: la **tasa** $n^{-1/2}$ es la misma para todo $d$. Si además $|g|\le M$ en el cubo, entonces $\operatorname{EE}(\hat\theta_n)\le M/\sqrt n$ **para toda dimensión**.
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-dimension).** Los $Y_i=g(U_i)$ son independientes e idénticamente distribuidos con media $\theta=\int g$ y varianza $\sigma_g^2=\int g^2-\theta^2$, que son esperanzas respecto de la uniforme del cubo. El [Teorema 1.7](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-insesgado) da $E\,\hat\theta_n=\theta$ y $\operatorname{Var}\hat\theta_n=\sigma_g^2/n$ sin usar $d$ en ninguna parte: la dimensión solo entra a través de la función $g$ y su varianza $\sigma_g^2$, no de la tasa. Si $|g|\le M$, $\sigma_g^2\le E\,g(U)^2\le M^2$ y el error estándar es a lo sumo $M/\sqrt n$. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-dimension).** Los $Y_i=g(U_i)$ son independientes e idénticamente distribuidos con media $\theta=\int g$ y varianza $\sigma_g^2=\int g^2-\theta^2$, que son esperanzas respecto de la uniforme del cubo. El [Teorema 1.7](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-insesgado) da $E\,\hat\theta_n=\theta$ y $\operatorname{Var}\hat\theta_n=\sigma_g^2/n$ sin usar $d$ en ninguna parte: la dimensión solo entra a través de la función $g$ y su varianza $\sigma_g^2$, no de la tasa. Si $|g|\le M$, $\sigma_g^2\le E\,g(U)^2\le M^2$ y el error estándar es a lo sumo $M/\sqrt n$.
 
 ∎
 

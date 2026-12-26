@@ -43,7 +43,7 @@ $$
 F^{\leftarrow}(u)\le x\iff u\le F(x).\tag{3.2}
 $$
 
-**Demostración · [Lema 3.3](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-galois).** Sea $A_u=\{y:F(y)\ge u\}$. No es vacío, porque $F(y)\to1>u$ cuando $y\to\infty$. Está acotado por abajo, porque $F(y)\to0<u$ cuando $y\to-\infty$. Y como $F$ no decrece, si $y\in A_u$ también está en $A_u$ todo $y'>y$: $A_u$ es una semirrecta. Es cerrada a la izquierda: si $y_n\downarrow a$ con $y_n\in A_u$, la continuidad por la derecha da $F(a)=\lim F(y_n)\ge u$. Por tanto $A_u=[F^{\leftarrow}(u),\infty)$. Entonces $x\in A_u$ significa a la vez $F(x)\ge u$ y $F^{\leftarrow}(u)\le x$. $\blacksquare$
+**Demostración · [Lema 3.3](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-galois).** Sea $A_u=\{y:F(y)\ge u\}$. No es vacío, porque $F(y)\to1>u$ cuando $y\to\infty$. Está acotado por abajo, porque $F(y)\to0<u$ cuando $y\to-\infty$. Y como $F$ no decrece, si $y\in A_u$ también está en $A_u$ todo $y'>y$: $A_u$ es una semirrecta. Es cerrada a la izquierda: si $y_n\downarrow a$ con $y_n\in A_u$, la continuidad por la derecha da $F(a)=\lim F(y_n)\ge u$. Por tanto $A_u=[F^{\leftarrow}(u),\infty)$. Entonces $x\in A_u$ significa a la vez $F(x)\ge u$ y $F^{\leftarrow}(u)\le x$.
 
 ∎
 
@@ -55,7 +55,7 @@ $$
 P(X\le x)=P\bigl(F^{\leftarrow}(U)\le x\bigr)=P\bigl(U\le F(x)\bigr)=F(x),\tag{3.3}
 $$
 
-porque $F(x)\in[0,1]$ y $P(U\le t)=t$ para $t\in[0,1]$. (Que $U$ caiga justo en 0 o en 1 tiene probabilidad 0.) $\blacksquare$
+porque $F(x)\in[0,1]$ y $P(U\le t)=t$ para $t\in[0,1]$. (Que $U$ caiga justo en 0 o en 1 tiene probabilidad 0.)
 
 ∎
 
@@ -124,7 +124,7 @@ $$
 E(N)=1+E(X).\tag{3.8}
 $$
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-costo).** Por la [(3.4)](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#eq:sim03-discreta), el algoritmo devuelve $X=k$ exactamente cuando $F_{k-1}<U\le F_k$. Para llegar a ese $k$ compara con $F_0,F_1,\dots,F_k$: son $k+1$ comparaciones, así que $N=X+1$. Se toma esperanza. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-costo).** Por la [(3.4)](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#eq:sim03-discreta), el algoritmo devuelve $X=k$ exactamente cuando $F_{k-1}<U\le F_k$. Para llegar a ese $k$ compara con $F_0,F_1,\dots,F_k$: son $k+1$ comparaciones, así que $N=X+1$. Se toma esperanza.
 
 ∎
 
@@ -142,7 +142,7 @@ $$
 \bigl(i\,q_{i+1}+(i+1)\,q_i\bigr)-\bigl(i\,q_i+(i+1)\,q_{i+1}\bigr)=q_i-q_{i+1}<0,
 $$
 
-es decir, lo baja. Mientras la lista no esté ordenada de mayor a menor hay un par así, y cada intercambio reduce el costo. Como hay un número finito de órdenes, el mínimo se alcanza en una lista ordenada. (Con empates, todos los órdenes decrecientes cuestan lo mismo.) $\blacksquare$
+es decir, lo baja. Mientras la lista no esté ordenada de mayor a menor hay un par así, y cada intercambio reduce el costo. Como hay un número finito de órdenes, el mínimo se alcanza en una lista ordenada. (Con empates, todos los órdenes decrecientes cuestan lo mismo.)
 
 ∎
 
@@ -180,7 +180,7 @@ $$
 E(\text{comparaciones})\le\frac1k\sum_{i}N_i=\frac1k\sum_j\#\{i:\ I_j\cap C_i\ne\varnothing\}.
 $$
 
-Una franja $I_j$ de largo $p_j$ corta una primera celda y una más por cada múltiplo de $1/k$ que contenga, que son a lo más $kp_j+1$. En total corta a lo más $kp_j+2$ celdas. Sumando sobre los $k$ valores, $\sum_iN_i\le k\sum_jp_j+2k=3k$, y el promedio es a lo más $3$. $\blacksquare$
+Una franja $I_j$ de largo $p_j$ corta una primera celda y una más por cada múltiplo de $1/k$ que contenga, que son a lo más $kp_j+1$. En total corta a lo más $kp_j+2$ celdas. Sumando sobre los $k$ valores, $\sum_iN_i\le k\sum_jp_j+2k=3k$, y el promedio es a lo más $3$.
 
 ∎
 
@@ -188,7 +188,7 @@ Una franja $I_j$ de largo $p_j$ corta una primera celda y una más por cada múl
 
 **Teorema 3.8** (existencia de las columnas del alias). Para cualquier distribución $(p_1,\dots,p_k)$ existen $k$ columnas de capacidad $1/k$ cada una, con a lo más dos valores por columna, tales que la masa total del valor $i$ repartida en las columnas es $p_i$.
 
-**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-alias).** Se prueba algo más general, por inducción en $k$: masas $q_1,\dots,q_k\ge0$ con suma $kc$ caben en $k$ columnas de capacidad $c$, con a lo más dos valores por columna. Para $k=1$, $q_1=c$ llena la columna. Sea $k\ge2$. El promedio de las masas es $c$, así que hay un valor $i$ con $q_i\le c$ y un valor $j\ne i$ con $q_j\ge c$ (si todas valen $c$, cada valor llena una columna y ya está). Se llena una columna con toda la masa $q_i$ y con $c-q_i$ de la masa de $j$; se puede, porque $q_j\ge c\ge c-q_i$. Quedan $k-1$ valores (el $i$ se agotó) con masas $q_j'=q_j-(c-q_i)\ge0$ para $j$ y $q_l$ para los demás, de suma $kc-c=(k-1)c$. La hipótesis de inducción las acomoda en $k-1$ columnas. El caso del teorema es $q_i=p_i$, $c=1/k$. $\blacksquare$
+**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-alias).** Se prueba algo más general, por inducción en $k$: masas $q_1,\dots,q_k\ge0$ con suma $kc$ caben en $k$ columnas de capacidad $c$, con a lo más dos valores por columna. Para $k=1$, $q_1=c$ llena la columna. Sea $k\ge2$. El promedio de las masas es $c$, así que hay un valor $i$ con $q_i\le c$ y un valor $j\ne i$ con $q_j\ge c$ (si todas valen $c$, cada valor llena una columna y ya está). Se llena una columna con toda la masa $q_i$ y con $c-q_i$ de la masa de $j$; se puede, porque $q_j\ge c\ge c-q_i$. Quedan $k-1$ valores (el $i$ se agotó) con masas $q_j'=q_j-(c-q_i)\ge0$ para $j$ y $q_l$ para los demás, de suma $kc-c=(k-1)c$. La hipótesis de inducción las acomoda en $k-1$ columnas. El caso del teorema es $q_i=p_i$, $c=1/k$.
 
 ∎
 
@@ -205,7 +205,7 @@ Para generar se usa un solo $U$: $J=\lfloor kU\rfloor$ elige la columna y $V=kU-
 **Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-alias-ok).** Dado que se elige la columna $j$, el valor propio sale si $V$ es menor que la fracción de la columna que ocupa, $k\,m_{\text{propio},j}$, y el alias sale con la fracción restante, $k\,m_{\text{alias},j}$. Entonces $P(X=i\mid J=j)=k\,m_{ij}$ para cada valor $i$ de esa columna, y
 
 $$
-P(X=i)=\sum_j\frac1k\cdot k\,m_{ij}=\sum_jm_{ij}=p_i.\ \blacksquare
+P(X=i)=\sum_j\frac1k\cdot k\,m_{ij}=\sum_jm_{ij}=p_i.
 $$
 
 ∎
@@ -425,7 +425,7 @@ Se genera en dos pasos: primero se elige el componente $I$ con $P(I=i)=p_i$ (una
 **Demostración · [Teorema 3.10](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-composicion).** Por la ley de la probabilidad total, sobre la partición $\{I=i\}$,
 
 $$
-P(X\le x)=\sum_iP(I=i)\,P(X\le x\mid I=i)=\sum_ip_iF_i(x).\ \blacksquare
+P(X\le x)=\sum_iP(I=i)\,P(X\le x\mid I=i)=\sum_ip_iF_i(x).
 $$
 
 ∎

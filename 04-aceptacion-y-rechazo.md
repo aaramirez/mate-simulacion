@@ -63,7 +63,7 @@ El método funciona aunque $f$ se conozca solo **salvo una constante**.
 
 **Corolario 4.3** (densidad sin normalizar). Sea $f=\tilde f/Z$, con $\tilde f\ge0$ calculable y $Z=\int\tilde f$ desconocida, y sea $\tilde f\le\tilde c\,g$. El algoritmo con la prueba $U\le\tilde f(Y)/(\tilde c\,g(Y))$ devuelve $X\sim f$, y la probabilidad de aceptar es $Z/\tilde c$.
 
-**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar) con $c=\tilde c/Z$: $f\le c\,g$, y el cociente de la prueba, $f/(c\,g)=(\tilde f/Z)/((\tilde c/Z)\,g)=\tilde f/(\tilde c\,g)$, no necesita $Z$. La aceptación es $1/c=Z/\tilde c$. $\blacksquare$
+**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar) con $c=\tilde c/Z$: $f\le c\,g$, y el cociente de la prueba, $f/(c\,g)=(\tilde f/Z)/((\tilde c/Z)\,g)=\tilde f/(\tilde c\,g)$, no necesita $Z$. La aceptación es $1/c=Z/\tilde c$.
 
 ∎
 
@@ -85,7 +85,7 @@ Dada $g$, ¿qué $c$ usar? Cualquier $c$ que cubra a $f$ sirve, pero el costo es
 
 **Proposición 4.5** (la cota óptima). Dada una propuesta $g$, un $c$ es válido si y solo si $c\ge c^*:=\sup_{x:\,g(x)>0} f(x)/g(x)$ (y $f=0$ donde $g=0$), y $c^*$ es el que da el menor número medio de intentos. Además $c^*\ge1$, con $c^*=1$ si y solo si $f=g$ casi en todas partes. Si $c^*=\infty$, ninguna constante sirve.
 
-**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-optima).** $f\le c\,g$ equivale a $c\ge f(x)/g(x)$ para todo $x$ con $g(x)>0$, es decir, a $c\ge c^*$; y entre los $c$ válidos el menor es $c^*$, que minimiza $E\,N=c$ por el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar). Integrando $f\le c^*g$ se obtiene $1=\int f\le c^*\int g=c^*$. Si $c^*=1$, la función $g-f\ge0$ tiene integral $0$ y por eso es nula casi en todas partes. $\blacksquare$
+**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-optima).** $f\le c\,g$ equivale a $c\ge f(x)/g(x)$ para todo $x$ con $g(x)>0$, es decir, a $c\ge c^*$; y entre los $c$ válidos el menor es $c^*$, que minimiza $E\,N=c$ por el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar). Integrando $f\le c^*g$ se obtiene $1=\int f\le c^*\int g=c^*$. Si $c^*=1$, la función $g-f\ge0$ tiene integral $0$ y por eso es nula casi en todas partes.
 
 ∎
 
@@ -111,7 +111,7 @@ Derivando $\ln c(\lambda)=\tfrac{\lambda^2}2-\ln\lambda+\text{const}$ se obtiene
 
 **Proposición 4.7** (una cota demasiado chica). Si $c<c^*$ y se acepta con la prueba $U\,c\,g(Y)\le f(Y)$, la salida tiene densidad proporcional a $\min(f,\,c\,g)$ y la probabilidad de aceptar es $m/c$, con $m=\int\min(f,c\,g)<1$.
 
-**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cpeq).** La función $\tilde f=\min(f,c\,g)$ cumple $\tilde f\le c\,g$ y la prueba del algoritmo es $U\le\tilde f(Y)/(c\,g(Y))$, porque $\min(f,cg)/(cg)=\min(f/(cg),1)$ y $U\le1$ siempre. Por el [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm) con $\tilde c=c$, la salida tiene densidad $\tilde f/m$ y la aceptación es $m/c$. Como $f$ supera a $c\,g$ en un conjunto de medida positiva, $m<1$. $\blacksquare$
+**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cpeq).** La función $\tilde f=\min(f,c\,g)$ cumple $\tilde f\le c\,g$ y la prueba del algoritmo es $U\le\tilde f(Y)/(c\,g(Y))$, porque $\min(f,cg)/(cg)=\min(f/(cg),1)$ y $U\le1$ siempre. Por el [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm) con $\tilde c=c$, la salida tiene densidad $\tilde f/m$ y la aceptación es $m/c$. Como $f$ supera a $c\,g$ en un conjunto de medida positiva, $m<1$.
 
 ∎
 
@@ -230,7 +230,7 @@ $$
 f_{X,Y}(x,y)=\frac{1}{r}\cdot\frac{1}{2\pi}\,r\,e^{-r^2/2}=\frac{1}{2\pi}e^{-(x^2+y^2)/2}=\varphi(x)\,\varphi(y),
 $$
 
-con $r^2=x^2+y^2$: el producto de dos densidades normales estándar. $\blacksquare$
+con $r^2=x^2+y^2$: el producto de dos densidades normales estándar.
 
 ∎
 
@@ -250,7 +250,7 @@ $$
 F\,V_1=\sqrt{-2\ln S}\,\cos\Theta,\qquad F\,V_2=\sqrt{-2\ln S}\,\sin\Theta,
 $$
 
-que es Box-Muller con $U_1=S$ y $U_2=\Theta/(2\pi)$, dos uniformes independientes: se aplica el [Teorema 4.9](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-bm). $\blacksquare$
+que es Box-Muller con $U_1=S$ y $U_2=\Theta/(2\pi)$, dos uniformes independientes: se aplica el [Teorema 4.9](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-bm).
 
 ∎
 
@@ -291,7 +291,7 @@ La base es el rectángulo $[0,x_0]\times[0,\tilde f(r)]$ con $x_0=v/\tilde f(r)$
 
 **Demostración · [Proposición 4.12](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-zig-ok).** Primero la cola: con $t=x'$, la densidad objetivo es proporcional a $e^{-(r+t)^2/2}=e^{-r^2/2}\,e^{-rt}\,e^{-t^2/2}$, y la propuesta $\text{Exp}(r)$ tiene densidad $r\,e^{-rt}$; el cociente es proporcional a $e^{-t^2/2}\le1$. Es aceptación y rechazo con la prueba $U_2'\le e^{-t^2/2}$, o sea $-\ln U_2'\ge t^2/2$, que es $2y\ge t^2$: el paso 3 da $\tilde f$ restringida a $x>r$.
 
-Ahora el resto. Cada capa tiene área $v$, así que escoger $k$ uniforme y luego un punto $(x,y)$ uniforme en la capa es lo mismo que escoger un punto uniforme en la unión de las capas. Una ronda del algoritmo termina con un valor $x\in B$ (para $B\subset[0,r]$) cuando el punto cae en la parte que queda **bajo la curva** de alguna capa: la probabilidad es $\frac1{nv}$ por el área de la región bajo $\tilde f$ sobre $B$ en las capas, que sumando las alturas de todas las capas a $x$ fijo da $\int_B\tilde f$. En efecto, a $x$ fijo las capas $k\ge1$ aportan alturas entre $\tilde f(x_k)$ y $\min(\tilde f(x),\tilde f(x_{k+1}))$ cuando $x<x_k$, la base aporta $\tilde f(r)$ para $x\le r$, y estos tramos dividen $[0,\tilde f(x)]$ sin huecos ni traslapes: la suma es $\tilde f(x)$. Para $B\subset(r,\infty)$, la ronda llega a la cola con probabilidad $\frac1n\cdot\frac{1}{v}\int_r^\infty\tilde f$ (la parte de la base que no está bajo la curva) y la cola reparte con densidad $\tilde f/\int_r^\infty\tilde f$: la probabilidad de terminar en $B$ es de nuevo $\frac1{nv}\int_B\tilde f$. En toda la recta una ronda termina con densidad $\tilde f/(nv)$ y, si no termina, se repite con rondas independientes; normalizando, la salida tiene densidad proporcional a $\tilde f$. $\blacksquare$
+Ahora el resto. Cada capa tiene área $v$, así que escoger $k$ uniforme y luego un punto $(x,y)$ uniforme en la capa es lo mismo que escoger un punto uniforme en la unión de las capas. Una ronda del algoritmo termina con un valor $x\in B$ (para $B\subset[0,r]$) cuando el punto cae en la parte que queda **bajo la curva** de alguna capa: la probabilidad es $\frac1{nv}$ por el área de la región bajo $\tilde f$ sobre $B$ en las capas, que sumando las alturas de todas las capas a $x$ fijo da $\int_B\tilde f$. En efecto, a $x$ fijo las capas $k\ge1$ aportan alturas entre $\tilde f(x_k)$ y $\min(\tilde f(x),\tilde f(x_{k+1}))$ cuando $x<x_k$, la base aporta $\tilde f(r)$ para $x\le r$, y estos tramos dividen $[0,\tilde f(x)]$ sin huecos ni traslapes: la suma es $\tilde f(x)$. Para $B\subset(r,\infty)$, la ronda llega a la cola con probabilidad $\frac1n\cdot\frac{1}{v}\int_r^\infty\tilde f$ (la parte de la base que no está bajo la curva) y la cola reparte con densidad $\tilde f/\int_r^\infty\tilde f$: la probabilidad de terminar en $B$ es de nuevo $\frac1{nv}\int_B\tilde f$. En toda la recta una ronda termina con densidad $\tilde f/(nv)$ y, si no termina, se repite con rondas independientes; normalizando, la salida tiene densidad proporcional a $\tilde f$.
 
 ∎
 
@@ -333,7 +333,7 @@ $$
 h'(t)=\frac3{1+t}-3(1+t)^2+9t=-\frac{3t^3}{1+t},
 $$
 
-que es positiva en $(-1,0)$ y negativa en $(0,\infty)$, $h$ sube hasta $0$ y baja luego: $h\le0$. Las propuestas con $1+bx\le0$ no dan un $V$ positivo y se rechazan: equivale a $q=0$ ahí. Por la observación que sigue al [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar), el $V$ aceptado tiene densidad proporcional a $f_V\,q$, que es proporcional a la gamma: $dV\sim\text{Gamma}(\alpha,1)$. $\blacksquare$
+que es positiva en $(-1,0)$ y negativa en $(0,\infty)$, $h$ sube hasta $0$ y baja luego: $h\le0$. Las propuestas con $1+bx\le0$ no dan un $V$ positivo y se rechazan: equivale a $q=0$ ahí. Por la observación que sigue al [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar), el $V$ aceptado tiene densidad proporcional a $f_V\,q$, que es proporcional a la gamma: $dV\sim\text{Gamma}(\alpha,1)$.
 
 ∎
 
@@ -341,7 +341,7 @@ La aceptación es altísima: $0{,}9517$ con $\alpha=1$, $0{,}9889$ con $\alpha=3
 
 **Proposición 4.15** (gamma de forma menor que 1). Si $G\sim\text{Gamma}(\alpha+1,1)$ y $U\sim U(0,1)$ son independientes, $G\,U^{1/\alpha}\sim\text{Gamma}(\alpha,1)$.
 
-**Demostración · [Proposición 4.15](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-gamma-menor).** Para $s>-\alpha$, $E\bigl[U^{s/\alpha}\bigr]=\int_0^1u^{s/\alpha}du=\dfrac{\alpha}{\alpha+s}$ y $E[G^s]=\dfrac{\Gamma(\alpha+1+s)}{\Gamma(\alpha+1)}=\dfrac{(\alpha+s)\Gamma(\alpha+s)}{\alpha\,\Gamma(\alpha)}$. Por independencia, $E\bigl[(GU^{1/\alpha})^s\bigr]=\Gamma(\alpha+s)/\Gamma(\alpha)$, que es $E[Y^s]$ para $Y\sim\text{Gamma}(\alpha,1)$. Los momentos $E(Y^s)$ de una variable positiva, en un intervalo abierto de $s$, determinan su ley (transformada de Mellin). $\blacksquare$
+**Demostración · [Proposición 4.15](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-gamma-menor).** Para $s>-\alpha$, $E\bigl[U^{s/\alpha}\bigr]=\int_0^1u^{s/\alpha}du=\dfrac{\alpha}{\alpha+s}$ y $E[G^s]=\dfrac{\Gamma(\alpha+1+s)}{\Gamma(\alpha+1)}=\dfrac{(\alpha+s)\Gamma(\alpha+s)}{\alpha\,\Gamma(\alpha)}$. Por independencia, $E\bigl[(GU^{1/\alpha})^s\bigr]=\Gamma(\alpha+s)/\Gamma(\alpha)$, que es $E[Y^s]$ para $Y\sim\text{Gamma}(\alpha,1)$. Los momentos $E(Y^s)$ de una variable positiva, en un intervalo abierto de $s$, determinan su ley (transformada de Mellin).
 
 ∎
 
@@ -355,7 +355,7 @@ $$
 ab\,(zw)^{a-1}\bigl(z(1-w)\bigr)^{b-1}z=ab\,z^{a+b-1}\,w^{a-1}(1-w)^{b-1}
 $$
 
-en $\{0<z\le 1,\ 0<w<1\}$ cuando se exige $X+Y\le1$: un producto de una función de $z$ y una de $w$. Dado $Z\le1$, $W$ es independiente de $Z$ y tiene densidad proporcional a $w^{a-1}(1-w)^{b-1}$: $\text{Beta}(a,b)$. La probabilidad de aceptar es la integral de esa densidad: $ab\,B(a,b)\int_0^1z^{a+b-1}dz=\dfrac{ab\,B(a,b)}{a+b}=\dfrac{\Gamma(a+1)\Gamma(b+1)}{\Gamma(a+b+1)}$. $\blacksquare$
+en $\{0<z\le 1,\ 0<w<1\}$ cuando se exige $X+Y\le1$: un producto de una función de $z$ y una de $w$. Dado $Z\le1$, $W$ es independiente de $Z$ y tiene densidad proporcional a $w^{a-1}(1-w)^{b-1}$: $\text{Beta}(a,b)$. La probabilidad de aceptar es la integral de esa densidad: $ab\,B(a,b)\int_0^1z^{a+b-1}dz=\dfrac{ab\,B(a,b)}{a+b}=\dfrac{\Gamma(a+1)\Gamma(b+1)}{\Gamma(a+b+1)}$.
 
 ∎
 
@@ -393,7 +393,7 @@ Una variable tiene **cola pesada** (*heavy tail*) si $P(X>x)$ baja como una pote
 
 **Proposición 4.17** (la t cubierta por la Cauchy). Sea $f_\nu$ la densidad $t_\nu$ con $\nu>1$ y $g$ la Cauchy estándar. Entonces $\sup f_\nu/g=2\pi f_\nu(1)$, que se alcanza en $x=\pm1$.
 
-**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-t-cauchy).** $f_\nu/g$ es proporcional a $(1+x^2)\bigl(1+x^2/\nu\bigr)^{-(\nu+1)/2}$. La derivada logarítmica es $\dfrac{2x}{1+x^2}-\dfrac{(\nu+1)x}{\nu+x^2}$, y se anula en $x=0$ o cuando $2(\nu+x^2)=(\nu+1)(1+x^2)$, esto es, $(\nu-1)(x^2-1)=0$, o sea $x=\pm1$ si $\nu>1$. Cerca de $0$ la derivada vale $x(\nu-1)/\nu>0$ para $x>0$: $x=0$ es mínimo local; y el cociente tiende a $0$ en $\pm\infty$. Entonces el máximo está en $x=\pm1$ y vale $f_\nu(1)/g(1)=2\pi f_\nu(1)$. $\blacksquare$
+**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-t-cauchy).** $f_\nu/g$ es proporcional a $(1+x^2)\bigl(1+x^2/\nu\bigr)^{-(\nu+1)/2}$. La derivada logarítmica es $\dfrac{2x}{1+x^2}-\dfrac{(\nu+1)x}{\nu+x^2}$, y se anula en $x=0$ o cuando $2(\nu+x^2)=(\nu+1)(1+x^2)$, esto es, $(\nu-1)(x^2-1)=0$, o sea $x=\pm1$ si $\nu>1$. Cerca de $0$ la derivada vale $x(\nu-1)/\nu>0$ para $x>0$: $x=0$ es mínimo local; y el cociente tiende a $0$ en $\pm\infty$. Entonces el máximo está en $x=\pm1$ y vale $f_\nu(1)/g(1)=2\pi f_\nu(1)$.
 
 ∎
 
@@ -428,7 +428,7 @@ $$
 La densidad conjunta de $(U,X)$ es $u\big/\bigl(\tfrac12\int h\bigr)$ en la región, y la marginal de $X$ es
 
 $$
-\frac{\int_0^{\sqrt{h(x)}}u\,du}{\tfrac12\int h}=\frac{h(x)/2}{\tfrac12\int h}=\frac{h(x)}{\int h}.\ \blacksquare
+\frac{\int_0^{\sqrt{h(x)}}u\,du}{\tfrac12\int h}=\frac{h(x)/2}{\tfrac12\int h}=\frac{h(x)}{\int h}.
 $$
 
 ∎
@@ -437,7 +437,7 @@ La región $C_h$ no se sabe muestrear directamente, pero cabe en un rectángulo,
 
 **Proposición 4.20** (el rectángulo). Si $h$ y $x^2h(x)$ están acotadas, $C_h\subset[0,u^+]\times[v^-,v^+]$ con $u^+=\sup\sqrt{h(x)}$, $v^+=\sup_{x>0}x\sqrt{h(x)}$ y $v^-=\inf_{x<0}x\sqrt{h(x)}$ (y $v^+=0$ o $v^-=0$ si $h=0$ en el lado correspondiente). El algoritmo: sortear $U'\sim U(0,u^+)$, $V'\sim U(v^-,v^+)$ y aceptar si $U'^2\le h(V'/U')$, devolviendo $V'/U'$; se acepta con probabilidad $\dfrac{\tfrac12\int h}{u^+(v^+-v^-)}$.
 
-**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cu-rect).** Si $(u,v)\in C_h$ y $x=v/u$: $u\le\sqrt{h(x)}\le u^+$. Para $x>0$, $0<v=ux\le x\sqrt{h(x)}\le v^+$, y para $x<0$, $v^-\le x\sqrt{h(x)}\le ux=v<0$. Un punto uniforme del rectángulo, condicionado a caer en $C_h$, es uniforme en $C_h$, y el teorema da la ley de $V/U$. La probabilidad de caer en $C_h$ es el cociente de áreas. $\blacksquare$
+**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cu-rect).** Si $(u,v)\in C_h$ y $x=v/u$: $u\le\sqrt{h(x)}\le u^+$. Para $x>0$, $0<v=ux\le x\sqrt{h(x)}\le v^+$, y para $x<0$, $v^-\le x\sqrt{h(x)}\le ux=v<0$. Un punto uniforme del rectángulo, condicionado a caer en $C_h$, es uniforme en $C_h$, y el teorema da la ley de $V/U$. La probabilidad de caer en $C_h$ es el cociente de áreas.
 
 ∎
 

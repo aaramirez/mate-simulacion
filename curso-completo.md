@@ -426,7 +426,7 @@ Hay tres hechos. El primero se demuestra completo; los otros dos son teoremas co
 
 (b) Como los $Y_i$ son independientes, la varianza de la suma es la suma de las varianzas: $\operatorname{Var}\hat\theta_n=\frac1{n^2}\sum_i\operatorname{Var}Y_i=\frac1{n^2}\,n\sigma^2=\sigma^2/n$.
 
-(c) Se escribe $\sum_i(Y_i-\hat\theta_n)^2=\sum_i(Y_i-\theta)^2-n(\hat\theta_n-\theta)^2$ (se desarrolla $Y_i-\hat\theta_n=(Y_i-\theta)-(\hat\theta_n-\theta)$ y se usa que $\sum_i(Y_i-\theta)=n(\hat\theta_n-\theta)$). Al tomar esperanza, $E\sum_i(Y_i-\theta)^2=n\sigma^2$ y $E\,n(\hat\theta_n-\theta)^2=n\operatorname{Var}\hat\theta_n=\sigma^2$ por (b). Entonces $E\sum_i(Y_i-\hat\theta_n)^2=(n-1)\sigma^2$ y $E\,S_n^2=\sigma^2$. $\blacksquare$
+(c) Se escribe $\sum_i(Y_i-\hat\theta_n)^2=\sum_i(Y_i-\theta)^2-n(\hat\theta_n-\theta)^2$ (se desarrolla $Y_i-\hat\theta_n=(Y_i-\theta)-(\hat\theta_n-\theta)$ y se usa que $\sum_i(Y_i-\theta)=n(\hat\theta_n-\theta)$). Al tomar esperanza, $E\sum_i(Y_i-\theta)^2=n\sigma^2$ y $E\,n(\hat\theta_n-\theta)^2=n\operatorname{Var}\hat\theta_n=\sigma^2$ por (b). Entonces $E\sum_i(Y_i-\hat\theta_n)^2=(n-1)\sigma^2$ y $E\,S_n^2=\sigma^2$.
 
 ∎
 
@@ -444,7 +444,7 @@ $$
 \lim_{n\to\infty}P\Bigl(\theta\in\Bigl[\hat\theta_n-z\frac{S_n}{\sqrt n},\ \hat\theta_n+z\frac{S_n}{\sqrt n}\Bigr]\Bigr)=1-\alpha .\tag{1.2}
 $$
 
-**Demostración · [Corolario 1.10](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-intervalo).** Se escribe $\dfrac{\hat\theta_n-\theta}{S_n/\sqrt n}=\dfrac{\sigma}{S_n}\cdot\dfrac{\sqrt n(\hat\theta_n-\theta)}{\sigma}$. El segundo factor converge en distribución a $N(0,1)$ por el [Teorema 1.9](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-tcl). Para el primero, $S_n^2=\frac n{n-1}\bigl(\frac1n\sum Y_i^2-\hat\theta_n^2\bigr)$, y por la ley fuerte aplicada a $Y_i^2$ y a $Y_i$, $S_n^2\to E\,Y^2-\theta^2=\sigma^2$ con probabilidad 1; entonces $\sigma/S_n\to1$. Por el lema de Slutsky (si $A_n\to1$ en probabilidad y $B_n\to B$ en distribución, $A_nB_n\to B$), el cociente converge a $N(0,1)$, es decir, $P\bigl(|\hat\theta_n-\theta|\le zS_n/\sqrt n\bigr)\to P(|N(0,1)|\le z)=1-\alpha$. $\blacksquare$
+**Demostración · [Corolario 1.10](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-intervalo).** Se escribe $\dfrac{\hat\theta_n-\theta}{S_n/\sqrt n}=\dfrac{\sigma}{S_n}\cdot\dfrac{\sqrt n(\hat\theta_n-\theta)}{\sigma}$. El segundo factor converge en distribución a $N(0,1)$ por el [Teorema 1.9](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-tcl). Para el primero, $S_n^2=\frac n{n-1}\bigl(\frac1n\sum Y_i^2-\hat\theta_n^2\bigr)$, y por la ley fuerte aplicada a $Y_i^2$ y a $Y_i$, $S_n^2\to E\,Y^2-\theta^2=\sigma^2$ con probabilidad 1; entonces $\sigma/S_n\to1$. Por el lema de Slutsky (si $A_n\to1$ en probabilidad y $B_n\to B$ en distribución, $A_nB_n\to B$), el cociente converge a $N(0,1)$, es decir, $P\bigl(|\hat\theta_n-\theta|\le zS_n/\sqrt n\bigr)\to P(|N(0,1)|\le z)=1-\alpha$.
 
 ∎
 
@@ -510,7 +510,7 @@ La razón de fondo es el resultado central de esta sección, y se demuestra con 
 
 **Proposición 1.11** (el error de Monte Carlo no depende de la dimensión). Sea $g:[0,1]^d\to\mathbb R$ con $\theta=\int g$ y $\sigma_g^2=\int g^2-\theta^2<\infty$. El estimador $\hat\theta_n=\frac1n\sum g(U_i)$, con $U_i$ uniformes independientes en el cubo, cumple $E\,\hat\theta_n=\theta$ y $\operatorname{EE}(\hat\theta_n)=\sigma_g/\sqrt n$: la **tasa** $n^{-1/2}$ es la misma para todo $d$. Si además $|g|\le M$ en el cubo, entonces $\operatorname{EE}(\hat\theta_n)\le M/\sqrt n$ **para toda dimensión**.
 
-**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-dimension).** Los $Y_i=g(U_i)$ son independientes e idénticamente distribuidos con media $\theta=\int g$ y varianza $\sigma_g^2=\int g^2-\theta^2$, que son esperanzas respecto de la uniforme del cubo. El [Teorema 1.7](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-insesgado) da $E\,\hat\theta_n=\theta$ y $\operatorname{Var}\hat\theta_n=\sigma_g^2/n$ sin usar $d$ en ninguna parte: la dimensión solo entra a través de la función $g$ y su varianza $\sigma_g^2$, no de la tasa. Si $|g|\le M$, $\sigma_g^2\le E\,g(U)^2\le M^2$ y el error estándar es a lo sumo $M/\sqrt n$. $\blacksquare$
+**Demostración · [Proposición 1.11](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-dimension).** Los $Y_i=g(U_i)$ son independientes e idénticamente distribuidos con media $\theta=\int g$ y varianza $\sigma_g^2=\int g^2-\theta^2$, que son esperanzas respecto de la uniforme del cubo. El [Teorema 1.7](https://aaramirez.github.io/mate-simulacion/01-por-que-simular.html#sim01-insesgado) da $E\,\hat\theta_n=\theta$ y $\operatorname{Var}\hat\theta_n=\sigma_g^2/n$ sin usar $d$ en ninguna parte: la dimensión solo entra a través de la función $g$ y su varianza $\sigma_g^2$, no de la tasa. Si $|g|\le M$, $\sigma_g^2\le E\,g(U)^2\le M^2$ y el error estándar es a lo sumo $M/\sqrt n$.
 
 ∎
 
@@ -837,7 +837,7 @@ Dos propiedades salen de que $S$ sea finito.
 
 **Proposición 2.3** (toda sucesión de un generador se repite). Si $S$ tiene $N$ estados, existen $r\ge0$ y $\ell\ge1$ con $r+\ell\le N$ tales que $s_{k+\ell}=s_k$ para todo $k\ge r$. El menor $\ell$ es el **periodo** (*period*). Si $T$ es una biyección, la sucesión es periódica desde el principio ($r=0$).
 
-**Demostración · [Proposición 2.3](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-periodo).** Los estados $s_0,s_1,\dots,s_N$ son $N+1$ en un conjunto de $N$: dos coinciden, $s_i=s_j$ con $i<j\le N$. Como cada estado determina el siguiente, $s_{i+t}=s_{j+t}$ para todo $t\ge0$. Con $r=i$ y $\ell=j-i$ se cumple $r+\ell=j\le N$. Si $T$ es una biyección y $r$ es el menor posible con $r>0$, entonces $s_{r-1}=T^{-1}(s_r)=T^{-1}(s_{r+\ell})=s_{r+\ell-1}$, contra la minimalidad de $r$. $\blacksquare$
+**Demostración · [Proposición 2.3](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-periodo).** Los estados $s_0,s_1,\dots,s_N$ son $N+1$ en un conjunto de $N$: dos coinciden, $s_i=s_j$ con $i<j\le N$. Como cada estado determina el siguiente, $s_{i+t}=s_{j+t}$ para todo $t\ge0$. Con $r=i$ y $\ell=j-i$ se cumple $r+\ell=j\le N$. Si $T$ es una biyección y $r$ es el menor posible con $r>0$, entonces $s_{r-1}=T^{-1}(s_r)=T^{-1}(s_{r+\ell})=s_{r+\ell-1}$, contra la minimalidad de $r$.
 
 ∎
 
@@ -871,7 +871,7 @@ La demostración necesita dos hechos y un lema de teoría de números que se **e
 
 **Lema 2.7** (proyección de un ciclo). Si $f$ es un ciclo de longitud $m$ y $d\mid m$, entonces la función inducida $\bar f(x)=(ax+c)\bmod d$ en $\{0,\dots,d-1\}$ es un ciclo de longitud $d$.
 
-**Demostración · [Lema 2.7](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-proy).** Como $f$ es un ciclo, es una biyección de $\mathbb Z_m$, así que $a$ es invertible módulo $m$ y por tanto módulo $d$: $\bar f$ es una biyección de $\mathbb Z_d$. La órbita $x_0,f(x_0),f^2(x_0),\dots$ recorre los $m$ residuos módulo $m$ y, reducida módulo $d$, recorre los $d$ residuos módulo $d$: es la órbita de $\bar f$ desde $x_0\bmod d$. Por la [Proposición 2.3](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-periodo), la órbita de una biyección es periódica desde el inicio y con periodo a lo más $d$; como pasa por los $d$ residuos distintos, su periodo es exactamente $d$: $\bar f$ es un ciclo de longitud $d$. $\blacksquare$
+**Demostración · [Lema 2.7](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-proy).** Como $f$ es un ciclo, es una biyección de $\mathbb Z_m$, así que $a$ es invertible módulo $m$ y por tanto módulo $d$: $\bar f$ es una biyección de $\mathbb Z_d$. La órbita $x_0,f(x_0),f^2(x_0),\dots$ recorre los $m$ residuos módulo $m$ y, reducida módulo $d$, recorre los $d$ residuos módulo $d$: es la órbita de $\bar f$ desde $x_0\bmod d$. Por la [Proposición 2.3](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-periodo), la órbita de una biyección es periódica desde el inicio y con periodo a lo más $d$; como pasa por los $d$ residuos distintos, su periodo es exactamente $d$: $\bar f$ es un ciclo de longitud $d$.
 
 ∎
 
@@ -887,7 +887,7 @@ La idea: $a^n-1=(a-1)\,s_n$ con $s_n=1+a+\dots+a^{n-1}$. Si $p\nmid n$, $s_n\equ
 
 **Necesidad.** Supón que $f$ es un ciclo de longitud $m$. Sea $p$ un primo de $m$. Por el [Lema 2.7](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-proy) con $d=p$, $\bar f(x)=ax+c$ en $\mathbb Z_p$ es un ciclo de longitud $p\ge2$, en particular **no tiene puntos fijos**. Si $p\mid c$, entonces $\bar f(0)=0$ es un punto fijo: contradicción, así que $p\nmid c$; como esto vale para todo primo de $m$, $\gcd(c,m)=1$, la condición (i). Si $a\not\equiv1\pmod p$, $1-a$ es invertible módulo $p$ y $x^*=c(1-a)^{-1}$ cumple $ax^*+c=x^*$: otro punto fijo, imposible. Así $p\mid a-1$: la condición (ii). Si $4\mid m$, el [Lema 2.7](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-proy) con $d=4$ da un ciclo de longitud 4 de $x\mapsto ax+c$ en $\mathbb Z_4$; por (i) y (ii), $c$ y $a$ son impares. Si fuera $a\equiv3\pmod4$, entonces $f(f(x))=a^2x+(a+1)c\equiv x\pmod 4$ (porque $a^2\equiv1$ y $4\mid a+1$), y $f\circ f$ sería la identidad: no hay ciclo de longitud 4. Luego $a\equiv1\pmod4$: la condición (iii).
 
-**Suficiencia.** Se supone (i), (ii) y (iii). *Paso 1: una potencia de primo.* Sea $q=p^e$ con $p\mid a-1$, $p\nmid c$, y $4\mid a-1$ si $p=2$ y $e\ge2$. Se ve que $f^n(0)=c\,s_n\equiv0\pmod q$ si y solo si $q\mid n$. Como $p\nmid c$, $c\,s_n\equiv0\pmod q$ equivale a $q\mid s_n$, o sea a $v_p(s_n)\ge e$. Si $a=1$, $s_n=n$ y listo. Si $a\ne1$ y vale el [Lema 2.8](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-lte) (es decir, $p$ impar, o $p=2$ con $4\mid a-1$), $v_p(s_n)=v_p(a^n-1)-v_p(a-1)=v_p(n)$, y $v_p(n)\ge e$ equivale a $p^e\mid n$. Queda el caso $p=2$, $e=1$ con $a$ impar: $s_n$ es suma de $n$ impares, así que $s_n\equiv n\pmod 2$ y de nuevo $2\mid s_n$ si y solo si $2\mid n$. *Paso 2: todas las potencias a la vez* (nótese que $a$ es invertible módulo $m$, porque $a\equiv1$ módulo cada primo de $m$). Con el paso 1, $f^n(0)\equiv0\pmod{p_i^{e_i}}$ para todo $i$ si y solo si $p_i^{e_i}\mid n$ para todo $i$, es decir, si y solo si $m\mid n$ (los $p_i^{e_i}$ son primos relativos). Así el menor $n\ge1$ con $f^n(0)=0$ es exactamente $m$: la órbita de 0 vuelve a 0 después de $m$ pasos, y los $m$ puntos $0,f(0),\dots,f^{m-1}(0)$ son distintos (si dos coincidieran, la órbita volvería a 0 antes de $m$ pasos). Son todos los residuos: $f$ es un ciclo de longitud $m$. $\blacksquare$
+**Suficiencia.** Se supone (i), (ii) y (iii). *Paso 1: una potencia de primo.* Sea $q=p^e$ con $p\mid a-1$, $p\nmid c$, y $4\mid a-1$ si $p=2$ y $e\ge2$. Se ve que $f^n(0)=c\,s_n\equiv0\pmod q$ si y solo si $q\mid n$. Como $p\nmid c$, $c\,s_n\equiv0\pmod q$ equivale a $q\mid s_n$, o sea a $v_p(s_n)\ge e$. Si $a=1$, $s_n=n$ y listo. Si $a\ne1$ y vale el [Lema 2.8](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-lte) (es decir, $p$ impar, o $p=2$ con $4\mid a-1$), $v_p(s_n)=v_p(a^n-1)-v_p(a-1)=v_p(n)$, y $v_p(n)\ge e$ equivale a $p^e\mid n$. Queda el caso $p=2$, $e=1$ con $a$ impar: $s_n$ es suma de $n$ impares, así que $s_n\equiv n\pmod 2$ y de nuevo $2\mid s_n$ si y solo si $2\mid n$. *Paso 2: todas las potencias a la vez* (nótese que $a$ es invertible módulo $m$, porque $a\equiv1$ módulo cada primo de $m$). Con el paso 1, $f^n(0)\equiv0\pmod{p_i^{e_i}}$ para todo $i$ si y solo si $p_i^{e_i}\mid n$ para todo $i$, es decir, si y solo si $m\mid n$ (los $p_i^{e_i}$ son primos relativos). Así el menor $n\ge1$ con $f^n(0)=0$ es exactamente $m$: la órbita de 0 vuelve a 0 después de $m$ pasos, y los $m$ puntos $0,f(0),\dots,f^{m-1}(0)$ son distintos (si dos coincidieran, la órbita volvería a 0 antes de $m$ pasos). Son todos los residuos: $f$ es un ciclo de longitud $m$.
 
 ∎
 
@@ -923,7 +923,7 @@ $$
 \sum_{j=0}^{d-1}z_{j+1}x_{k+j}\equiv x_k\sum_{j=0}^{d-1}z_{j+1}a^j+c\sum_{j=0}^{d-1}z_{j+1}s_j\equiv0+\gamma\pmod m,
 $$
 
-donde $\gamma$ no depende de $k$. Dividiendo entre $m$, $z\cdot u_k\equiv\gamma/m\pmod1$. Con $c=0$ se tiene $\gamma=0$. $\blacksquare$
+donde $\gamma$ no depende de $k$. Dividiendo entre $m$, $z\cdot u_k\equiv\gamma/m\pmod1$. Con $c=0$ se tiene $\gamma=0$.
 
 ∎
 
@@ -931,7 +931,7 @@ Como $u_k\in[0,1)^d$, $z\cdot u_k$ vive en un intervalo de largo $\|z\|_1=\sum|z
 
 **Teorema 2.11** (Marsaglia (1968)). Todas las $d$-tuplas consecutivas de un congruencial de módulo $m$ caen en una familia de a lo más $\lfloor(d!\,m)^{1/d}\rfloor+1$ hiperplanos paralelos.
 
-**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-marsaglia).** El conjunto $\Lambda=\{z\in\mathbb Z^d:\ z_1+az_2+\dots+a^{d-1}z_d\equiv0\pmod m\}$ es un retículo de $\mathbb Z^d$ de índice $m$ (es el núcleo del homomorfismo sobreyectivo $z\mapsto(z_1+az_2+\dots)\bmod m$), de determinante $m$. El cuerpo $\{z:\|z\|_1\le r\}$ es convexo, simétrico y tiene volumen $2^dr^d/d!$. Por el **teorema de Minkowski** (*Minkowski's convex body theorem*, que se enuncia sin demostrar: un cuerpo convexo simétrico de volumen mayor que $2^d\det\Lambda$ contiene un punto no nulo del retículo), si $2^dr^d/d!>2^dm$, es decir, $r>(d!\,m)^{1/d}$, hay un $z\in\Lambda$ no nulo con $\|z\|_1\le r$; como hay finitos puntos del retículo en un cuerpo acotado, existe $z\ne0$ con $\|z\|_1\le(d!\,m)^{1/d}$. La [Proposición 2.10](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-planos) da el recuento. $\blacksquare$
+**Demostración · [Teorema 2.11](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-marsaglia).** El conjunto $\Lambda=\{z\in\mathbb Z^d:\ z_1+az_2+\dots+a^{d-1}z_d\equiv0\pmod m\}$ es un retículo de $\mathbb Z^d$ de índice $m$ (es el núcleo del homomorfismo sobreyectivo $z\mapsto(z_1+az_2+\dots)\bmod m$), de determinante $m$. El cuerpo $\{z:\|z\|_1\le r\}$ es convexo, simétrico y tiene volumen $2^dr^d/d!$. Por el **teorema de Minkowski** (*Minkowski's convex body theorem*, que se enuncia sin demostrar: un cuerpo convexo simétrico de volumen mayor que $2^d\det\Lambda$ contiene un punto no nulo del retículo), si $2^dr^d/d!>2^dm$, es decir, $r>(d!\,m)^{1/d}$, hay un $z\in\Lambda$ no nulo con $\|z\|_1\le r$; como hay finitos puntos del retículo en un cuerpo acotado, existe $z\ne0$ con $\|z\|_1\le(d!\,m)^{1/d}$. La [Proposición 2.10](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-planos) da el recuento.
 
 ∎
 
@@ -941,7 +941,7 @@ Las cotas para $m=2^{31}$: $\sqrt{2m}=65\,536$ rectas en el plano, $(6m)^{1/3}\a
 
 **Teorema 2.13** (la relación de RANDU). Para RANDU, $x_{k+2}\equiv6x_{k+1}-9x_k\pmod{2^{31}}$. En consecuencia $9u_k-6u_{k+1}+u_{k+2}$ es un entero, y como cada $u\in(0,1)$, ese entero está entre $-5$ y $9$: todos los tríos consecutivos caen en **a lo más 15 planos paralelos**, separados $1/\sqrt{118}=0{,}0921$.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-randu-rel).** Con $a=2^{16}+3$: $a^2=2^{32}+6\cdot2^{16}+9=2^{32}+6(a-3)+9=2^{32}+6a-9$, y como $2^{32}\equiv0\pmod{2^{31}}$, $a^2\equiv6a-9$. Entonces $x_{k+2}=a^2x_k\equiv6ax_k-9x_k=6x_{k+1}-9x_k$. Es el caso $z=(9,-6,1)$ de la [Proposición 2.10](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-planos): $9-6a+a^2\equiv9-6a+6a-9=0$. Dividiendo entre $2^{31}$, $9u_k-6u_{k+1}+u_{k+2}\in\mathbb Z$. Como $u_k,u_{k+1},u_{k+2}\in(0,1)$, esa combinación está en $(-6,10)$ (se acerca a $-6$ cuando $u,w\to0$ y $v\to1$, y a $10$ cuando $u,w\to1$ y $v\to0$, sin alcanzarlos), así que vale un entero de $-5$ a $9$: 15 valores. La distancia entre dos planos $9u-6v+w=k$ y $=k+1$ es $1/\|(9,-6,1)\|=1/\sqrt{118}$. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-randu-rel).** Con $a=2^{16}+3$: $a^2=2^{32}+6\cdot2^{16}+9=2^{32}+6(a-3)+9=2^{32}+6a-9$, y como $2^{32}\equiv0\pmod{2^{31}}$, $a^2\equiv6a-9$. Entonces $x_{k+2}=a^2x_k\equiv6ax_k-9x_k=6x_{k+1}-9x_k$. Es el caso $z=(9,-6,1)$ de la [Proposición 2.10](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-planos): $9-6a+a^2\equiv9-6a+6a-9=0$. Dividiendo entre $2^{31}$, $9u_k-6u_{k+1}+u_{k+2}\in\mathbb Z$. Como $u_k,u_{k+1},u_{k+2}\in(0,1)$, esa combinación está en $(-6,10)$ (se acerca a $-6$ cuando $u,w\to0$ y $v\to1$, y a $10$ cuando $u,w\to1$ y $v\to0$, sin alcanzarlos), así que vale un entero de $-5$ a $9$: 15 valores. La distancia entre dos planos $9u-6v+w=k$ y $=k+1$ es $1/\|(9,-6,1)\|=1/\sqrt{118}$.
 
 ∎
 
@@ -1030,7 +1030,7 @@ No depende de agrupar en cajas. Se calcula con la muestra ordenada $u_{(1)}\le\d
 
 **Proposición 2.15** (la ley de $D_n$ no depende de la distribución). Si $X_1,\dots,X_n$ son i.i.d. con función de distribución **continua** $F$, la ley de $\sup_x|F_n(x)-F(x)|$ es la misma para todas esas $F$.
 
-**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-ks-libre).** Como $F$ es continua, $U_i=F(X_i)$ son i.i.d. $U(0,1)$ ([Probabilidad, cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html)). Y $F$ es no decreciente: $X_i\le x$ implica $U_i\le F(x)$, y recíprocamente $U_i\le F(x)$ implica $X_i\le x$ salvo en un conjunto de probabilidad cero. Por eso $F_n^X(x)=F_n^U(F(x))$, y como $F$ recorre $[0,1]$, $\sup_x|F^X_n(x)-F(x)|=\sup_{t\in[0,1]}|F^U_n(t)-t|$. $\blacksquare$
+**Demostración · [Proposición 2.15](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-ks-libre).** Como $F$ es continua, $U_i=F(X_i)$ son i.i.d. $U(0,1)$ ([Probabilidad, cap. 6](https://aaramirez.github.io/mate-probabilidad/06-transformaciones-de-variables.html)). Y $F$ es no decreciente: $X_i\le x$ implica $U_i\le F(x)$, y recíprocamente $U_i\le F(x)$ implica $X_i\le x$ salvo en un conjunto de probabilidad cero. Por eso $F_n^X(x)=F_n^U(F(x))$, y como $F$ recorre $[0,1]$, $\sup_x|F^X_n(x)-F(x)|=\sup_{t\in[0,1]}|F^U_n(t)-t|$.
 
 ∎
 
@@ -1144,7 +1144,7 @@ $$
 E(R)=1+\frac{n-1}{2},\qquad\operatorname{Var}(R)=\frac{n-1}{4}.\tag{2.5}
 $$
 
-**Demostración · [Proposición 2.16](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-rachas).** $R=1+\sum_{i=1}^{n-1}I_i$, con $I_i=1$ si $b_i\ne b_{i+1}$: cada cambio de bit abre una racha nueva. Sea $d_i=b_i\oplus b_{i+1}$ (suma módulo 2), que vale exactamente $I_i$. La aplicación $(b_1,\dots,b_n)\mapsto(b_1,d_1,\dots,d_{n-1})$ es una biyección de $\{0,1\}^n$ en sí mismo (se recupera $b_{i+1}=b_i\oplus d_i$). Como $(b_1,\dots,b_n)$ es uniforme en $\{0,1\}^n$, su imagen es uniforme: $b_1,d_1,\dots,d_{n-1}$ son independientes y cada uno vale 1 con probabilidad $1/2$. Entonces $\sum I_i\sim\text{Bin}(n-1,1/2)$, con media $(n-1)/2$ y varianza $(n-1)/4$. $\blacksquare$
+**Demostración · [Proposición 2.16](https://aaramirez.github.io/mate-simulacion/02-numeros-pseudoaleatorios.html#sim02-rachas).** $R=1+\sum_{i=1}^{n-1}I_i$, con $I_i=1$ si $b_i\ne b_{i+1}$: cada cambio de bit abre una racha nueva. Sea $d_i=b_i\oplus b_{i+1}$ (suma módulo 2), que vale exactamente $I_i$. La aplicación $(b_1,\dots,b_n)\mapsto(b_1,d_1,\dots,d_{n-1})$ es una biyección de $\{0,1\}^n$ en sí mismo (se recupera $b_{i+1}=b_i\oplus d_i$). Como $(b_1,\dots,b_n)$ es uniforme en $\{0,1\}^n$, su imagen es uniforme: $b_1,d_1,\dots,d_{n-1}$ son independientes y cada uno vale 1 con probabilidad $1/2$. Entonces $\sum I_i\sim\text{Bin}(n-1,1/2)$, con media $(n-1)/2$ y varianza $(n-1)/4$.
 
 ∎
 
@@ -1311,7 +1311,7 @@ $$
 F^{\leftarrow}(u)\le x\iff u\le F(x).\tag{3.2}
 $$
 
-**Demostración · [Lema 3.3](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-galois).** Sea $A_u=\{y:F(y)\ge u\}$. No es vacío, porque $F(y)\to1>u$ cuando $y\to\infty$. Está acotado por abajo, porque $F(y)\to0<u$ cuando $y\to-\infty$. Y como $F$ no decrece, si $y\in A_u$ también está en $A_u$ todo $y'>y$: $A_u$ es una semirrecta. Es cerrada a la izquierda: si $y_n\downarrow a$ con $y_n\in A_u$, la continuidad por la derecha da $F(a)=\lim F(y_n)\ge u$. Por tanto $A_u=[F^{\leftarrow}(u),\infty)$. Entonces $x\in A_u$ significa a la vez $F(x)\ge u$ y $F^{\leftarrow}(u)\le x$. $\blacksquare$
+**Demostración · [Lema 3.3](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-galois).** Sea $A_u=\{y:F(y)\ge u\}$. No es vacío, porque $F(y)\to1>u$ cuando $y\to\infty$. Está acotado por abajo, porque $F(y)\to0<u$ cuando $y\to-\infty$. Y como $F$ no decrece, si $y\in A_u$ también está en $A_u$ todo $y'>y$: $A_u$ es una semirrecta. Es cerrada a la izquierda: si $y_n\downarrow a$ con $y_n\in A_u$, la continuidad por la derecha da $F(a)=\lim F(y_n)\ge u$. Por tanto $A_u=[F^{\leftarrow}(u),\infty)$. Entonces $x\in A_u$ significa a la vez $F(x)\ge u$ y $F^{\leftarrow}(u)\le x$.
 
 ∎
 
@@ -1323,7 +1323,7 @@ $$
 P(X\le x)=P\bigl(F^{\leftarrow}(U)\le x\bigr)=P\bigl(U\le F(x)\bigr)=F(x),\tag{3.3}
 $$
 
-porque $F(x)\in[0,1]$ y $P(U\le t)=t$ para $t\in[0,1]$. (Que $U$ caiga justo en 0 o en 1 tiene probabilidad 0.) $\blacksquare$
+porque $F(x)\in[0,1]$ y $P(U\le t)=t$ para $t\in[0,1]$. (Que $U$ caiga justo en 0 o en 1 tiene probabilidad 0.)
 
 ∎
 
@@ -1392,7 +1392,7 @@ $$
 E(N)=1+E(X).\tag{3.8}
 $$
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-costo).** Por la [(3.4)](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#eq:sim03-discreta), el algoritmo devuelve $X=k$ exactamente cuando $F_{k-1}<U\le F_k$. Para llegar a ese $k$ compara con $F_0,F_1,\dots,F_k$: son $k+1$ comparaciones, así que $N=X+1$. Se toma esperanza. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-costo).** Por la [(3.4)](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#eq:sim03-discreta), el algoritmo devuelve $X=k$ exactamente cuando $F_{k-1}<U\le F_k$. Para llegar a ese $k$ compara con $F_0,F_1,\dots,F_k$: son $k+1$ comparaciones, así que $N=X+1$. Se toma esperanza.
 
 ∎
 
@@ -1410,7 +1410,7 @@ $$
 \bigl(i\,q_{i+1}+(i+1)\,q_i\bigr)-\bigl(i\,q_i+(i+1)\,q_{i+1}\bigr)=q_i-q_{i+1}<0,
 $$
 
-es decir, lo baja. Mientras la lista no esté ordenada de mayor a menor hay un par así, y cada intercambio reduce el costo. Como hay un número finito de órdenes, el mínimo se alcanza en una lista ordenada. (Con empates, todos los órdenes decrecientes cuestan lo mismo.) $\blacksquare$
+es decir, lo baja. Mientras la lista no esté ordenada de mayor a menor hay un par así, y cada intercambio reduce el costo. Como hay un número finito de órdenes, el mínimo se alcanza en una lista ordenada. (Con empates, todos los órdenes decrecientes cuestan lo mismo.)
 
 ∎
 
@@ -1448,7 +1448,7 @@ $$
 E(\text{comparaciones})\le\frac1k\sum_{i}N_i=\frac1k\sum_j\#\{i:\ I_j\cap C_i\ne\varnothing\}.
 $$
 
-Una franja $I_j$ de largo $p_j$ corta una primera celda y una más por cada múltiplo de $1/k$ que contenga, que son a lo más $kp_j+1$. En total corta a lo más $kp_j+2$ celdas. Sumando sobre los $k$ valores, $\sum_iN_i\le k\sum_jp_j+2k=3k$, y el promedio es a lo más $3$. $\blacksquare$
+Una franja $I_j$ de largo $p_j$ corta una primera celda y una más por cada múltiplo de $1/k$ que contenga, que son a lo más $kp_j+1$. En total corta a lo más $kp_j+2$ celdas. Sumando sobre los $k$ valores, $\sum_iN_i\le k\sum_jp_j+2k=3k$, y el promedio es a lo más $3$.
 
 ∎
 
@@ -1456,7 +1456,7 @@ Una franja $I_j$ de largo $p_j$ corta una primera celda y una más por cada múl
 
 **Teorema 3.8** (existencia de las columnas del alias). Para cualquier distribución $(p_1,\dots,p_k)$ existen $k$ columnas de capacidad $1/k$ cada una, con a lo más dos valores por columna, tales que la masa total del valor $i$ repartida en las columnas es $p_i$.
 
-**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-alias).** Se prueba algo más general, por inducción en $k$: masas $q_1,\dots,q_k\ge0$ con suma $kc$ caben en $k$ columnas de capacidad $c$, con a lo más dos valores por columna. Para $k=1$, $q_1=c$ llena la columna. Sea $k\ge2$. El promedio de las masas es $c$, así que hay un valor $i$ con $q_i\le c$ y un valor $j\ne i$ con $q_j\ge c$ (si todas valen $c$, cada valor llena una columna y ya está). Se llena una columna con toda la masa $q_i$ y con $c-q_i$ de la masa de $j$; se puede, porque $q_j\ge c\ge c-q_i$. Quedan $k-1$ valores (el $i$ se agotó) con masas $q_j'=q_j-(c-q_i)\ge0$ para $j$ y $q_l$ para los demás, de suma $kc-c=(k-1)c$. La hipótesis de inducción las acomoda en $k-1$ columnas. El caso del teorema es $q_i=p_i$, $c=1/k$. $\blacksquare$
+**Demostración · [Teorema 3.8](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-alias).** Se prueba algo más general, por inducción en $k$: masas $q_1,\dots,q_k\ge0$ con suma $kc$ caben en $k$ columnas de capacidad $c$, con a lo más dos valores por columna. Para $k=1$, $q_1=c$ llena la columna. Sea $k\ge2$. El promedio de las masas es $c$, así que hay un valor $i$ con $q_i\le c$ y un valor $j\ne i$ con $q_j\ge c$ (si todas valen $c$, cada valor llena una columna y ya está). Se llena una columna con toda la masa $q_i$ y con $c-q_i$ de la masa de $j$; se puede, porque $q_j\ge c\ge c-q_i$. Quedan $k-1$ valores (el $i$ se agotó) con masas $q_j'=q_j-(c-q_i)\ge0$ para $j$ y $q_l$ para los demás, de suma $kc-c=(k-1)c$. La hipótesis de inducción las acomoda en $k-1$ columnas. El caso del teorema es $q_i=p_i$, $c=1/k$.
 
 ∎
 
@@ -1473,7 +1473,7 @@ Para generar se usa un solo $U$: $J=\lfloor kU\rfloor$ elige la columna y $V=kU-
 **Demostración · [Proposición 3.9](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-alias-ok).** Dado que se elige la columna $j$, el valor propio sale si $V$ es menor que la fracción de la columna que ocupa, $k\,m_{\text{propio},j}$, y el alias sale con la fracción restante, $k\,m_{\text{alias},j}$. Entonces $P(X=i\mid J=j)=k\,m_{ij}$ para cada valor $i$ de esa columna, y
 
 $$
-P(X=i)=\sum_j\frac1k\cdot k\,m_{ij}=\sum_jm_{ij}=p_i.\ \blacksquare
+P(X=i)=\sum_j\frac1k\cdot k\,m_{ij}=\sum_jm_{ij}=p_i.
 $$
 
 ∎
@@ -1693,7 +1693,7 @@ Se genera en dos pasos: primero se elige el componente $I$ con $P(I=i)=p_i$ (una
 **Demostración · [Teorema 3.10](https://aaramirez.github.io/mate-simulacion/03-transformada-inversa.html#sim03-composicion).** Por la ley de la probabilidad total, sobre la partición $\{I=i\}$,
 
 $$
-P(X\le x)=\sum_iP(I=i)\,P(X\le x\mid I=i)=\sum_ip_iF_i(x).\ \blacksquare
+P(X\le x)=\sum_iP(I=i)\,P(X\le x\mid I=i)=\sum_ip_iF_i(x).
 $$
 
 ∎
@@ -1899,7 +1899,7 @@ El método funciona aunque $f$ se conozca solo **salvo una constante**.
 
 **Corolario 4.3** (densidad sin normalizar). Sea $f=\tilde f/Z$, con $\tilde f\ge0$ calculable y $Z=\int\tilde f$ desconocida, y sea $\tilde f\le\tilde c\,g$. El algoritmo con la prueba $U\le\tilde f(Y)/(\tilde c\,g(Y))$ devuelve $X\sim f$, y la probabilidad de aceptar es $Z/\tilde c$.
 
-**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar) con $c=\tilde c/Z$: $f\le c\,g$, y el cociente de la prueba, $f/(c\,g)=(\tilde f/Z)/((\tilde c/Z)\,g)=\tilde f/(\tilde c\,g)$, no necesita $Z$. La aceptación es $1/c=Z/\tilde c$. $\blacksquare$
+**Demostración · [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm).** Es el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar) con $c=\tilde c/Z$: $f\le c\,g$, y el cociente de la prueba, $f/(c\,g)=(\tilde f/Z)/((\tilde c/Z)\,g)=\tilde f/(\tilde c\,g)$, no necesita $Z$. La aceptación es $1/c=Z/\tilde c$.
 
 ∎
 
@@ -1921,7 +1921,7 @@ Dada $g$, ¿qué $c$ usar? Cualquier $c$ que cubra a $f$ sirve, pero el costo es
 
 **Proposición 4.5** (la cota óptima). Dada una propuesta $g$, un $c$ es válido si y solo si $c\ge c^*:=\sup_{x:\,g(x)>0} f(x)/g(x)$ (y $f=0$ donde $g=0$), y $c^*$ es el que da el menor número medio de intentos. Además $c^*\ge1$, con $c^*=1$ si y solo si $f=g$ casi en todas partes. Si $c^*=\infty$, ninguna constante sirve.
 
-**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-optima).** $f\le c\,g$ equivale a $c\ge f(x)/g(x)$ para todo $x$ con $g(x)>0$, es decir, a $c\ge c^*$; y entre los $c$ válidos el menor es $c^*$, que minimiza $E\,N=c$ por el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar). Integrando $f\le c^*g$ se obtiene $1=\int f\le c^*\int g=c^*$. Si $c^*=1$, la función $g-f\ge0$ tiene integral $0$ y por eso es nula casi en todas partes. $\blacksquare$
+**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-optima).** $f\le c\,g$ equivale a $c\ge f(x)/g(x)$ para todo $x$ con $g(x)>0$, es decir, a $c\ge c^*$; y entre los $c$ válidos el menor es $c^*$, que minimiza $E\,N=c$ por el [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar). Integrando $f\le c^*g$ se obtiene $1=\int f\le c^*\int g=c^*$. Si $c^*=1$, la función $g-f\ge0$ tiene integral $0$ y por eso es nula casi en todas partes.
 
 ∎
 
@@ -1947,7 +1947,7 @@ Derivando $\ln c(\lambda)=\tfrac{\lambda^2}2-\ln\lambda+\text{const}$ se obtiene
 
 **Proposición 4.7** (una cota demasiado chica). Si $c<c^*$ y se acepta con la prueba $U\,c\,g(Y)\le f(Y)$, la salida tiene densidad proporcional a $\min(f,\,c\,g)$ y la probabilidad de aceptar es $m/c$, con $m=\int\min(f,c\,g)<1$.
 
-**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cpeq).** La función $\tilde f=\min(f,c\,g)$ cumple $\tilde f\le c\,g$ y la prueba del algoritmo es $U\le\tilde f(Y)/(c\,g(Y))$, porque $\min(f,cg)/(cg)=\min(f/(cg),1)$ y $U\le1$ siempre. Por el [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm) con $\tilde c=c$, la salida tiene densidad $\tilde f/m$ y la aceptación es $m/c$. Como $f$ supera a $c\,g$ en un conjunto de medida positiva, $m<1$. $\blacksquare$
+**Demostración · [Proposición 4.7](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cpeq).** La función $\tilde f=\min(f,c\,g)$ cumple $\tilde f\le c\,g$ y la prueba del algoritmo es $U\le\tilde f(Y)/(c\,g(Y))$, porque $\min(f,cg)/(cg)=\min(f/(cg),1)$ y $U\le1$ siempre. Por el [Corolario 4.3](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-sinnorm) con $\tilde c=c$, la salida tiene densidad $\tilde f/m$ y la aceptación es $m/c$. Como $f$ supera a $c\,g$ en un conjunto de medida positiva, $m<1$.
 
 ∎
 
@@ -2066,7 +2066,7 @@ $$
 f_{X,Y}(x,y)=\frac{1}{r}\cdot\frac{1}{2\pi}\,r\,e^{-r^2/2}=\frac{1}{2\pi}e^{-(x^2+y^2)/2}=\varphi(x)\,\varphi(y),
 $$
 
-con $r^2=x^2+y^2$: el producto de dos densidades normales estándar. $\blacksquare$
+con $r^2=x^2+y^2$: el producto de dos densidades normales estándar.
 
 ∎
 
@@ -2086,7 +2086,7 @@ $$
 F\,V_1=\sqrt{-2\ln S}\,\cos\Theta,\qquad F\,V_2=\sqrt{-2\ln S}\,\sin\Theta,
 $$
 
-que es Box-Muller con $U_1=S$ y $U_2=\Theta/(2\pi)$, dos uniformes independientes: se aplica el [Teorema 4.9](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-bm). $\blacksquare$
+que es Box-Muller con $U_1=S$ y $U_2=\Theta/(2\pi)$, dos uniformes independientes: se aplica el [Teorema 4.9](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-bm).
 
 ∎
 
@@ -2127,7 +2127,7 @@ La base es el rectángulo $[0,x_0]\times[0,\tilde f(r)]$ con $x_0=v/\tilde f(r)$
 
 **Demostración · [Proposición 4.12](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-zig-ok).** Primero la cola: con $t=x'$, la densidad objetivo es proporcional a $e^{-(r+t)^2/2}=e^{-r^2/2}\,e^{-rt}\,e^{-t^2/2}$, y la propuesta $\text{Exp}(r)$ tiene densidad $r\,e^{-rt}$; el cociente es proporcional a $e^{-t^2/2}\le1$. Es aceptación y rechazo con la prueba $U_2'\le e^{-t^2/2}$, o sea $-\ln U_2'\ge t^2/2$, que es $2y\ge t^2$: el paso 3 da $\tilde f$ restringida a $x>r$.
 
-Ahora el resto. Cada capa tiene área $v$, así que escoger $k$ uniforme y luego un punto $(x,y)$ uniforme en la capa es lo mismo que escoger un punto uniforme en la unión de las capas. Una ronda del algoritmo termina con un valor $x\in B$ (para $B\subset[0,r]$) cuando el punto cae en la parte que queda **bajo la curva** de alguna capa: la probabilidad es $\frac1{nv}$ por el área de la región bajo $\tilde f$ sobre $B$ en las capas, que sumando las alturas de todas las capas a $x$ fijo da $\int_B\tilde f$. En efecto, a $x$ fijo las capas $k\ge1$ aportan alturas entre $\tilde f(x_k)$ y $\min(\tilde f(x),\tilde f(x_{k+1}))$ cuando $x<x_k$, la base aporta $\tilde f(r)$ para $x\le r$, y estos tramos dividen $[0,\tilde f(x)]$ sin huecos ni traslapes: la suma es $\tilde f(x)$. Para $B\subset(r,\infty)$, la ronda llega a la cola con probabilidad $\frac1n\cdot\frac{1}{v}\int_r^\infty\tilde f$ (la parte de la base que no está bajo la curva) y la cola reparte con densidad $\tilde f/\int_r^\infty\tilde f$: la probabilidad de terminar en $B$ es de nuevo $\frac1{nv}\int_B\tilde f$. En toda la recta una ronda termina con densidad $\tilde f/(nv)$ y, si no termina, se repite con rondas independientes; normalizando, la salida tiene densidad proporcional a $\tilde f$. $\blacksquare$
+Ahora el resto. Cada capa tiene área $v$, así que escoger $k$ uniforme y luego un punto $(x,y)$ uniforme en la capa es lo mismo que escoger un punto uniforme en la unión de las capas. Una ronda del algoritmo termina con un valor $x\in B$ (para $B\subset[0,r]$) cuando el punto cae en la parte que queda **bajo la curva** de alguna capa: la probabilidad es $\frac1{nv}$ por el área de la región bajo $\tilde f$ sobre $B$ en las capas, que sumando las alturas de todas las capas a $x$ fijo da $\int_B\tilde f$. En efecto, a $x$ fijo las capas $k\ge1$ aportan alturas entre $\tilde f(x_k)$ y $\min(\tilde f(x),\tilde f(x_{k+1}))$ cuando $x<x_k$, la base aporta $\tilde f(r)$ para $x\le r$, y estos tramos dividen $[0,\tilde f(x)]$ sin huecos ni traslapes: la suma es $\tilde f(x)$. Para $B\subset(r,\infty)$, la ronda llega a la cola con probabilidad $\frac1n\cdot\frac{1}{v}\int_r^\infty\tilde f$ (la parte de la base que no está bajo la curva) y la cola reparte con densidad $\tilde f/\int_r^\infty\tilde f$: la probabilidad de terminar en $B$ es de nuevo $\frac1{nv}\int_B\tilde f$. En toda la recta una ronda termina con densidad $\tilde f/(nv)$ y, si no termina, se repite con rondas independientes; normalizando, la salida tiene densidad proporcional a $\tilde f$.
 
 ∎
 
@@ -2169,7 +2169,7 @@ $$
 h'(t)=\frac3{1+t}-3(1+t)^2+9t=-\frac{3t^3}{1+t},
 $$
 
-que es positiva en $(-1,0)$ y negativa en $(0,\infty)$, $h$ sube hasta $0$ y baja luego: $h\le0$. Las propuestas con $1+bx\le0$ no dan un $V$ positivo y se rechazan: equivale a $q=0$ ahí. Por la observación que sigue al [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar), el $V$ aceptado tiene densidad proporcional a $f_V\,q$, que es proporcional a la gamma: $dV\sim\text{Gamma}(\alpha,1)$. $\blacksquare$
+que es positiva en $(-1,0)$ y negativa en $(0,\infty)$, $h$ sube hasta $0$ y baja luego: $h\le0$. Las propuestas con $1+bx\le0$ no dan un $V$ positivo y se rechazan: equivale a $q=0$ ahí. Por la observación que sigue al [Teorema 4.2](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-ar), el $V$ aceptado tiene densidad proporcional a $f_V\,q$, que es proporcional a la gamma: $dV\sim\text{Gamma}(\alpha,1)$.
 
 ∎
 
@@ -2177,7 +2177,7 @@ La aceptación es altísima: $0{,}9517$ con $\alpha=1$, $0{,}9889$ con $\alpha=3
 
 **Proposición 4.15** (gamma de forma menor que 1). Si $G\sim\text{Gamma}(\alpha+1,1)$ y $U\sim U(0,1)$ son independientes, $G\,U^{1/\alpha}\sim\text{Gamma}(\alpha,1)$.
 
-**Demostración · [Proposición 4.15](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-gamma-menor).** Para $s>-\alpha$, $E\bigl[U^{s/\alpha}\bigr]=\int_0^1u^{s/\alpha}du=\dfrac{\alpha}{\alpha+s}$ y $E[G^s]=\dfrac{\Gamma(\alpha+1+s)}{\Gamma(\alpha+1)}=\dfrac{(\alpha+s)\Gamma(\alpha+s)}{\alpha\,\Gamma(\alpha)}$. Por independencia, $E\bigl[(GU^{1/\alpha})^s\bigr]=\Gamma(\alpha+s)/\Gamma(\alpha)$, que es $E[Y^s]$ para $Y\sim\text{Gamma}(\alpha,1)$. Los momentos $E(Y^s)$ de una variable positiva, en un intervalo abierto de $s$, determinan su ley (transformada de Mellin). $\blacksquare$
+**Demostración · [Proposición 4.15](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-gamma-menor).** Para $s>-\alpha$, $E\bigl[U^{s/\alpha}\bigr]=\int_0^1u^{s/\alpha}du=\dfrac{\alpha}{\alpha+s}$ y $E[G^s]=\dfrac{\Gamma(\alpha+1+s)}{\Gamma(\alpha+1)}=\dfrac{(\alpha+s)\Gamma(\alpha+s)}{\alpha\,\Gamma(\alpha)}$. Por independencia, $E\bigl[(GU^{1/\alpha})^s\bigr]=\Gamma(\alpha+s)/\Gamma(\alpha)$, que es $E[Y^s]$ para $Y\sim\text{Gamma}(\alpha,1)$. Los momentos $E(Y^s)$ de una variable positiva, en un intervalo abierto de $s$, determinan su ley (transformada de Mellin).
 
 ∎
 
@@ -2191,7 +2191,7 @@ $$
 ab\,(zw)^{a-1}\bigl(z(1-w)\bigr)^{b-1}z=ab\,z^{a+b-1}\,w^{a-1}(1-w)^{b-1}
 $$
 
-en $\{0<z\le 1,\ 0<w<1\}$ cuando se exige $X+Y\le1$: un producto de una función de $z$ y una de $w$. Dado $Z\le1$, $W$ es independiente de $Z$ y tiene densidad proporcional a $w^{a-1}(1-w)^{b-1}$: $\text{Beta}(a,b)$. La probabilidad de aceptar es la integral de esa densidad: $ab\,B(a,b)\int_0^1z^{a+b-1}dz=\dfrac{ab\,B(a,b)}{a+b}=\dfrac{\Gamma(a+1)\Gamma(b+1)}{\Gamma(a+b+1)}$. $\blacksquare$
+en $\{0<z\le 1,\ 0<w<1\}$ cuando se exige $X+Y\le1$: un producto de una función de $z$ y una de $w$. Dado $Z\le1$, $W$ es independiente de $Z$ y tiene densidad proporcional a $w^{a-1}(1-w)^{b-1}$: $\text{Beta}(a,b)$. La probabilidad de aceptar es la integral de esa densidad: $ab\,B(a,b)\int_0^1z^{a+b-1}dz=\dfrac{ab\,B(a,b)}{a+b}=\dfrac{\Gamma(a+1)\Gamma(b+1)}{\Gamma(a+b+1)}$.
 
 ∎
 
@@ -2229,7 +2229,7 @@ Una variable tiene **cola pesada** (*heavy tail*) si $P(X>x)$ baja como una pote
 
 **Proposición 4.17** (la t cubierta por la Cauchy). Sea $f_\nu$ la densidad $t_\nu$ con $\nu>1$ y $g$ la Cauchy estándar. Entonces $\sup f_\nu/g=2\pi f_\nu(1)$, que se alcanza en $x=\pm1$.
 
-**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-t-cauchy).** $f_\nu/g$ es proporcional a $(1+x^2)\bigl(1+x^2/\nu\bigr)^{-(\nu+1)/2}$. La derivada logarítmica es $\dfrac{2x}{1+x^2}-\dfrac{(\nu+1)x}{\nu+x^2}$, y se anula en $x=0$ o cuando $2(\nu+x^2)=(\nu+1)(1+x^2)$, esto es, $(\nu-1)(x^2-1)=0$, o sea $x=\pm1$ si $\nu>1$. Cerca de $0$ la derivada vale $x(\nu-1)/\nu>0$ para $x>0$: $x=0$ es mínimo local; y el cociente tiende a $0$ en $\pm\infty$. Entonces el máximo está en $x=\pm1$ y vale $f_\nu(1)/g(1)=2\pi f_\nu(1)$. $\blacksquare$
+**Demostración · [Proposición 4.17](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-t-cauchy).** $f_\nu/g$ es proporcional a $(1+x^2)\bigl(1+x^2/\nu\bigr)^{-(\nu+1)/2}$. La derivada logarítmica es $\dfrac{2x}{1+x^2}-\dfrac{(\nu+1)x}{\nu+x^2}$, y se anula en $x=0$ o cuando $2(\nu+x^2)=(\nu+1)(1+x^2)$, esto es, $(\nu-1)(x^2-1)=0$, o sea $x=\pm1$ si $\nu>1$. Cerca de $0$ la derivada vale $x(\nu-1)/\nu>0$ para $x>0$: $x=0$ es mínimo local; y el cociente tiende a $0$ en $\pm\infty$. Entonces el máximo está en $x=\pm1$ y vale $f_\nu(1)/g(1)=2\pi f_\nu(1)$.
 
 ∎
 
@@ -2264,7 +2264,7 @@ $$
 La densidad conjunta de $(U,X)$ es $u\big/\bigl(\tfrac12\int h\bigr)$ en la región, y la marginal de $X$ es
 
 $$
-\frac{\int_0^{\sqrt{h(x)}}u\,du}{\tfrac12\int h}=\frac{h(x)/2}{\tfrac12\int h}=\frac{h(x)}{\int h}.\ \blacksquare
+\frac{\int_0^{\sqrt{h(x)}}u\,du}{\tfrac12\int h}=\frac{h(x)/2}{\tfrac12\int h}=\frac{h(x)}{\int h}.
 $$
 
 ∎
@@ -2273,7 +2273,7 @@ La región $C_h$ no se sabe muestrear directamente, pero cabe en un rectángulo,
 
 **Proposición 4.20** (el rectángulo). Si $h$ y $x^2h(x)$ están acotadas, $C_h\subset[0,u^+]\times[v^-,v^+]$ con $u^+=\sup\sqrt{h(x)}$, $v^+=\sup_{x>0}x\sqrt{h(x)}$ y $v^-=\inf_{x<0}x\sqrt{h(x)}$ (y $v^+=0$ o $v^-=0$ si $h=0$ en el lado correspondiente). El algoritmo: sortear $U'\sim U(0,u^+)$, $V'\sim U(v^-,v^+)$ y aceptar si $U'^2\le h(V'/U')$, devolviendo $V'/U'$; se acepta con probabilidad $\dfrac{\tfrac12\int h}{u^+(v^+-v^-)}$.
 
-**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cu-rect).** Si $(u,v)\in C_h$ y $x=v/u$: $u\le\sqrt{h(x)}\le u^+$. Para $x>0$, $0<v=ux\le x\sqrt{h(x)}\le v^+$, y para $x<0$, $v^-\le x\sqrt{h(x)}\le ux=v<0$. Un punto uniforme del rectángulo, condicionado a caer en $C_h$, es uniforme en $C_h$, y el teorema da la ley de $V/U$. La probabilidad de caer en $C_h$ es el cociente de áreas. $\blacksquare$
+**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-simulacion/04-aceptacion-y-rechazo.html#sim04-cu-rect).** Si $(u,v)\in C_h$ y $x=v/u$: $u\le\sqrt{h(x)}\le u^+$. Para $x>0$, $0<v=ux\le x\sqrt{h(x)}\le v^+$, y para $x<0$, $v^-\le x\sqrt{h(x)}\le ux=v<0$. Un punto uniforme del rectángulo, condicionado a caer en $C_h$, es uniforme en $C_h$, y el teorema da la ley de $V/U$. La probabilidad de caer en $C_h$ es el cociente de áreas.
 
 ∎
 
@@ -2448,7 +2448,7 @@ $$
 E\,e^{t^{\top}X}=e^{t^{\top}\mu}\,E\,e^{(A^{\top}t)^{\top}Z}=e^{t^{\top}\mu+\frac12\|A^{\top}t\|^2}=e^{t^{\top}\mu+\frac12t^{\top}AA^{\top}t}.\tag{5.1}
 $$
 
-Es la función generadora de $N(\mu,AA^{\top})$, y esa función determina la ley. $\blacksquare$
+Es la función generadora de $N(\mu,AA^{\top})$, y esa función determina la ley.
 
 ∎
 
@@ -2502,7 +2502,7 @@ $$
 P(X_1\le x_1,X_2\le x_2)=P(U_1\le F_1(x_1),U_2\le F_2(x_2))=C(F_1(x_1),F_2(x_2)),
 $$
 
-y poniendo $x_2\to\infty$ sale la marginal $F_1$ (y simétricamente $F_2$). $\blacksquare$
+y poniendo $x_2\to\infty$ sale la marginal $F_1$ (y simétricamente $F_2$).
 
 ∎
 
@@ -2539,7 +2539,7 @@ $$
 P(U_1\le u_1,U_2\le u_2)=P\big(Y_1\le\Phi^{-1}(u_1),Y_2\le\Phi^{-1}(u_2)\big)=\Phi_R\big(\Phi^{-1}(u_1),\Phi^{-1}(u_2)\big).
 $$
 
-Las fórmulas [(5.3)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-gauss) son [(5.2)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-l2) con $\sigma_1=\sigma_2=1$. $\blacksquare$
+Las fórmulas [(5.3)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-gauss) son [(5.2)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-l2) con $\sigma_1=\sigma_2=1$.
 
 ∎
 
@@ -2555,7 +2555,7 @@ $$
 P(U_1\le u_1,U_2\le u_2)=E\Big[e^{-V\psi^{-1}(u_1)}\,e^{-V\psi^{-1}(u_2)}\Big]=\psi\big(\psi^{-1}(u_1)+\psi^{-1}(u_2)\big).
 $$
 
-Con $u_2=1$ queda $\psi(\psi^{-1}(u_1)+\psi^{-1}(1))=\psi(\psi^{-1}(u_1))=u_1$, pues $\psi(0)=1$ (de modo que $\psi^{-1}(1)=0$): la marginal es uniforme. $\blacksquare$
+Con $u_2=1$ queda $\psi(\psi^{-1}(u_1)+\psi^{-1}(1))=\psi(\psi^{-1}(u_1))=u_1$, pues $\psi(0)=1$ (de modo que $\psi^{-1}(1)=0$): la marginal es uniforme.
 
 ∎
 
@@ -2577,7 +2577,7 @@ Las tres familias, con la misma $\tau=0{,}5$, producen nubes distintas. Lo que l
 
 **Proposición 5.8** (la cola inferior de Clayton). Para la cópula de Clayton, $\lambda_L=2^{-1/\theta}$ y $\lambda_U=0$.
 
-**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-cola).** Por [(5.4)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-clayton), $C(u,u)/u=(2u^{-\theta}-1)^{-1/\theta}/u=\big(u^{\theta}(2u^{-\theta}-1)\big)^{-1/\theta}=(2-u^{\theta})^{-1/\theta}\to2^{-1/\theta}$ cuando $u\to0$. Para la cola superior, $P(U>1-u,V>1-u)=1-2(1-u)+C(1-u,1-u)$, que se desarrolla así. Como $(1-u)^{-\theta}=1+\theta u+\tfrac{\theta(\theta+1)}2u^2+o(u^2)$, queda $2(1-u)^{-\theta}-1=1+2\theta u+\theta(\theta+1)u^2+o(u^2)$, y con $(1+x)^{-1/\theta}=1-\tfrac x\theta+\tfrac{\theta+1}{2\theta^2}x^2+o(x^2)$ y $x=2\theta u+\theta(\theta+1)u^2+o(u^2)$ resulta $C(1-u,1-u)=1-2u+(\theta+1)u^2+o(u^2)$. Entonces $1-2(1-u)+C(1-u,1-u)=(\theta+1)u^2+o(u^2)$, y dividida entre $u$ tiende a 0. $\blacksquare$
+**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-cola).** Por [(5.4)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-clayton), $C(u,u)/u=(2u^{-\theta}-1)^{-1/\theta}/u=\big(u^{\theta}(2u^{-\theta}-1)\big)^{-1/\theta}=(2-u^{\theta})^{-1/\theta}\to2^{-1/\theta}$ cuando $u\to0$. Para la cola superior, $P(U>1-u,V>1-u)=1-2(1-u)+C(1-u,1-u)$, que se desarrolla así. Como $(1-u)^{-\theta}=1+\theta u+\tfrac{\theta(\theta+1)}2u^2+o(u^2)$, queda $2(1-u)^{-\theta}-1=1+2\theta u+\theta(\theta+1)u^2+o(u^2)$, y con $(1+x)^{-1/\theta}=1-\tfrac x\theta+\tfrac{\theta+1}{2\theta^2}x^2+o(x^2)$ y $x=2\theta u+\theta(\theta+1)u^2+o(u^2)$ resulta $C(1-u,1-u)=1-2u+(\theta+1)u^2+o(u^2)$. Entonces $1-2(1-u)+C(1-u,1-u)=(\theta+1)u^2+o(u^2)$, y dividida entre $u$ tiende a 0.
 
 ∎
 
@@ -2705,7 +2705,7 @@ El **estadístico de orden** $k$ (*order statistic*) de $X_1,\dots,X_n$ es $X_{(
 
 **Teorema 5.10** (el máximo de $n$ uniformes). Sean $U_1,\dots,U_n$ uniformes independientes en $(0,1)$ y $U_{(n)}$ su máximo. Entonces $P(U_{(n)}\le x)=x^n$ para $0\le x\le1$, y por tanto $U_{(n)}$ tiene la misma ley que $V^{1/n}$ con $V\sim U(0,1)$. Si $X_1,\dots,X_n$ son independientes con función de distribución $F$, su máximo tiene la ley de $F^{-1}(V^{1/n})$ y su mínimo, la de $F^{-1}\big(1-(1-V)^{1/n}\big)$.
 
-**Demostración · [Teorema 5.10](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-max).** Todas las $U_i\le x$ si y solo si el máximo es $\le x$, y por independencia $P(U_{(n)}\le x)=x^n$. La variable $V^{1/n}$ cumple $P(V^{1/n}\le x)=P(V\le x^n)=x^n$, la misma función de distribución. Para $F$ general se toma $X_i=F^{-1}(U_i)$ (cap. 3), que tiene ley $F$; como $F^{-1}$ es no decreciente, $\max_iF^{-1}(U_i)=F^{-1}(\max_iU_i)=F^{-1}(U_{(n)})$. Para el mínimo, $P(U_{(1)}>x)=(1-x)^n$, así que $U_{(1)}$ tiene la ley de $1-(1-V)^{1/n}$, y se aplica $F^{-1}$ de la misma forma. $\blacksquare$
+**Demostración · [Teorema 5.10](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-max).** Todas las $U_i\le x$ si y solo si el máximo es $\le x$, y por independencia $P(U_{(n)}\le x)=x^n$. La variable $V^{1/n}$ cumple $P(V^{1/n}\le x)=P(V\le x^n)=x^n$, la misma función de distribución. Para $F$ general se toma $X_i=F^{-1}(U_i)$ (cap. 3), que tiene ley $F$; como $F^{-1}$ es no decreciente, $\max_iF^{-1}(U_i)=F^{-1}(\max_iU_i)=F^{-1}(U_{(n)})$. Para el mínimo, $P(U_{(1)}>x)=(1-x)^n$, así que $U_{(1)}$ tiene la ley de $1-(1-V)^{1/n}$, y se aplica $F^{-1}$ de la misma forma.
 
 ∎
 
@@ -2725,7 +2725,7 @@ $$
 U_{(n)}=V_n^{1/n},\qquad U_{(k)}=U_{(k+1)}\,V_k^{1/k}\quad(k=n-1,\dots,1).\tag{5.5}
 $$
 
-**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-orden).** El vector $(U_{(1)},\dots,U_{(n)})$ tiene densidad $n!$ en el conjunto $0<u_1<\dots<u_n<1$ (hay $n!$ ordenamientos igual de probables de la muestra). Hacemos el cambio $w_n=u_n$, $w_k=u_k/u_{k+1}$, cuya inversa es $u_k=w_kw_{k+1}\cdots w_n$ y lleva $\{0<u_1<\dots<u_n<1\}$ a $(0,1)^n$. La matriz jacobiana es triangular, porque $\partial u_k/\partial w_j=0$ si $j<k$, y su diagonal es $\partial u_k/\partial w_k=w_{k+1}\cdots w_n$. El determinante es $\prod_{k=1}^{n}w_{k+1}\cdots w_n=\prod_{j=2}^{n}w_j^{\,j-1}$, porque $w_j$ aparece en $\partial u_k/\partial w_k$ para cada $k<j$, es decir $j-1$ veces. La densidad de $w$ es entonces $n!\prod_{j=1}^{n}w_j^{\,j-1}=\prod_{j=1}^{n}\big(j\,w_j^{\,j-1}\big)$, pues $\prod_jj=n!$. Es un producto: las $W_j$ son independientes y $W_j$ tiene densidad $j\,w^{j-1}$, o sea función de distribución $r^j$. $\blacksquare$
+**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-orden).** El vector $(U_{(1)},\dots,U_{(n)})$ tiene densidad $n!$ en el conjunto $0<u_1<\dots<u_n<1$ (hay $n!$ ordenamientos igual de probables de la muestra). Hacemos el cambio $w_n=u_n$, $w_k=u_k/u_{k+1}$, cuya inversa es $u_k=w_kw_{k+1}\cdots w_n$ y lleva $\{0<u_1<\dots<u_n<1\}$ a $(0,1)^n$. La matriz jacobiana es triangular, porque $\partial u_k/\partial w_j=0$ si $j<k$, y su diagonal es $\partial u_k/\partial w_k=w_{k+1}\cdots w_n$. El determinante es $\prod_{k=1}^{n}w_{k+1}\cdots w_n=\prod_{j=2}^{n}w_j^{\,j-1}$, porque $w_j$ aparece en $\partial u_k/\partial w_k$ para cada $k<j$, es decir $j-1$ veces. La densidad de $w$ es entonces $n!\prod_{j=1}^{n}w_j^{\,j-1}=\prod_{j=1}^{n}\big(j\,w_j^{\,j-1}\big)$, pues $\prod_jj=n!$. Es un producto: las $W_j$ son independientes y $W_j$ tiene densidad $j\,w^{j-1}$, o sea función de distribución $r^j$.
 
 ∎
 
@@ -2757,7 +2757,7 @@ Los modelos de series temporales, su estimación y su identificación están en 
 
 **Demostración · [Teorema 5.14](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-ar).** (a) Iterando [(5.6)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-ar1), $X_n-\mu=\phi^n(X_0-\mu)+\sigma\sum_{k=1}^n\phi^{\,n-k}\varepsilon_k$, una combinación lineal de normales independientes: es normal. Con $X_0=x_0$ la media es $\phi^n(x_0-\mu)$ y la varianza $\sigma^2\sum_{k=1}^n\phi^{2(n-k)}=\sigma^2(1-\phi^{2n})/(1-\phi^2)$, por la suma geométrica.
 
-(b) $X_1=\mu+\phi(X_0-\mu)+\sigma\varepsilon_1$ es normal (suma de independientes normales), con media $\mu$ y varianza $\phi^2\frac{\sigma^2}{1-\phi^2}+\sigma^2=\sigma^2\frac{\phi^2+1-\phi^2}{1-\phi^2}=\frac{\sigma^2}{1-\phi^2}$. Es la ley de $X_0$, y por inducción la de todo $X_n$ (el paso siguiente solo usa que $X_n$ tiene esa ley y es independiente de $\varepsilon_{n+1}$). $\blacksquare$
+(b) $X_1=\mu+\phi(X_0-\mu)+\sigma\varepsilon_1$ es normal (suma de independientes normales), con media $\mu$ y varianza $\phi^2\frac{\sigma^2}{1-\phi^2}+\sigma^2=\sigma^2\frac{\phi^2+1-\phi^2}{1-\phi^2}=\frac{\sigma^2}{1-\phi^2}$. Es la ley de $X_0$, y por inducción la de todo $X_n$ (el paso siguiente solo usa que $X_n$ tiene esa ley y es independiente de $\varepsilon_{n+1}$).
 
 ∎
 
@@ -2933,7 +2933,7 @@ $$
 e^{-\lambda T}\frac{(\lambda T)^n}{n!}\cdot\frac{n!}{T^n}=\lambda^ne^{-\lambda T}.
 $$
 
-Las dos densidades coinciden para todo $n\ge0$ (con $n=0$ las dos dan $e^{-\lambda T}$). $\blacksquare$
+Las dos densidades coinciden para todo $n\ge0$ (con $n=0$ las dos dan $e^{-\lambda T}$).
 
 ∎
 
@@ -2963,7 +2963,7 @@ $$
 P(N_c=n_c\ \forall c)=e^{-\mu}\frac{\mu^n}{n!}\cdot\frac{n!}{\prod n_c!}\prod q_c^{n_c}=\prod_c e^{-\mu q_c}\frac{(\mu q_c)^{n_c}}{n_c!},
 $$
 
-donde se usó $\sum_c q_c=1$ para escribir $e^{-\mu}=\prod_ce^{-\mu q_c}$. Es un producto: los conteos de las celdas son independientes y de Poisson de media $\mu q_c$. En particular, las conservadas en la ventana $l$ son de Poisson de media $\mu q_l=\int_{t_{l-1}}^{t_l}\lambda(s)\,ds$ e independientes entre ventanas: es la definición del proceso no homogéneo de intensidad $\lambda$ (Procesos estocásticos, cap. 4). $\blacksquare$
+donde se usó $\sum_c q_c=1$ para escribir $e^{-\mu}=\prod_ce^{-\mu q_c}$. Es un producto: los conteos de las celdas son independientes y de Poisson de media $\mu q_c$. En particular, las conservadas en la ventana $l$ son de Poisson de media $\mu q_l=\int_{t_{l-1}}^{t_l}\lambda(s)\,ds$ e independientes entre ventanas: es la definición del proceso no homogéneo de intensidad $\lambda$ (Procesos estocásticos, cap. 4).
 
 ∎
 
@@ -2973,7 +2973,7 @@ El algoritmo es el de la figura: en cada vuelta, $t\leftarrow t-\ln U_1/\lambda^
 
 **Proposición 6.5** (eficiencia del adelgazamiento). El número esperado de candidatas es $\lambda^*T$ y cada candidata se conserva con probabilidad global $m(0,T)/(\lambda^*T)$, donde $m(0,T)=\int_0^T\lambda$. Esa probabilidad es máxima, entre las cotas válidas, para $\lambda^*=\sup_{[0,T]}\lambda$.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-eficiencia).** El número de candidatas tiene media $\lambda^*T$ y el de conservadas, $m(0,T)$, por el teorema. La fracción conservada es el cociente. Una cota válida cumple $\lambda^*\ge\sup\lambda$, y el cociente decrece en $\lambda^*$, así que se maximiza con la menor cota válida. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-eficiencia).** El número de candidatas tiene media $\lambda^*T$ y el de conservadas, $m(0,T)$, por el teorema. La fracción conservada es el cociente. Una cota válida cumple $\lambda^*\ge\sup\lambda$, y el cociente decrece en $\lambda^*$, así que se maximiza con la menor cota válida.
 
 ∎
 
@@ -3025,7 +3025,7 @@ $$
 \operatorname{Cov}(B^\circ(t),B(1))=\operatorname{Cov}(B(t),B(1))-t\operatorname{Var}B(1)=t-t=0.
 $$
 
-Un vector gaussiano con covarianza cero entre dos bloques tiene los bloques independientes, de modo que $B^\circ$ es independiente de $B(1)$. Como $B(t)=B^\circ(t)+tB(1)$, condicionar en $B(1)=b$ no cambia la ley de $B^\circ$ y da $B(t)=B^\circ(t)+tb$. $\blacksquare$
+Un vector gaussiano con covarianza cero entre dos bloques tiene los bloques independientes, de modo que $B^\circ$ es independiente de $B(1)$. Como $B(t)=B^\circ(t)+tB(1)$, condicionar en $B(1)=b$ no cambia la ley de $B^\circ$ y da $B(t)=B^\circ(t)+tb$.
 
 ∎
 
@@ -3035,7 +3035,7 @@ Esa es la receta para simular: **simula el browniano, réstale la recta**, y sum
 
 **Corolario 6.9** (el punto medio). Sean $a<b$ y $m=(a+b)/2$. Dados $B(a)$ y $B(b)$, el valor $B(m)$ es normal con media $\tfrac12(B(a)+B(b))$ y varianza $(b-a)/4$.
 
-**Demostración · [Corolario 6.9](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-puntomedio).** Sea $D=B(m)-\tfrac12(B(a)+B(b))$. Es gaussiano y centrado. Su covarianza con $B(a)$ es $a-\tfrac12(a+a)=0$ y con $B(b)$ es $m-\tfrac12(a+b)=0$, así que es independiente de $(B(a),B(b))$ (vector gaussiano). Su varianza es $m+\tfrac14(a+b+2a)-(a+m)=\tfrac{b-a}{4}$. Entonces $B(m)=\tfrac12(B(a)+B(b))+D$ con $D\sim N(0,(b-a)/4)$ independiente de los extremos. $\blacksquare$
+**Demostración · [Corolario 6.9](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-puntomedio).** Sea $D=B(m)-\tfrac12(B(a)+B(b))$. Es gaussiano y centrado. Su covarianza con $B(a)$ es $a-\tfrac12(a+a)=0$ y con $B(b)$ es $m-\tfrac12(a+b)=0$, así que es independiente de $(B(a),B(b))$ (vector gaussiano). Su varianza es $m+\tfrac14(a+b+2a)-(a+m)=\tfrac{b-a}{4}$. Entonces $B(m)=\tfrac12(B(a)+B(b))+D$ con $D\sim N(0,(b-a)/4)$ independiente de los extremos.
 
 ∎
 
@@ -3063,7 +3063,7 @@ $$
 \frac{\varphi_h(2\ell-a-b)}{\varphi_h(b-a)}=\exp\Bigl\{-\frac{(2\ell-a-b)^2-(b-a)^2}{2h}\Bigr\}=\exp\Bigl\{-\frac{4(\ell-a)(\ell-b)}{2h}\Bigr\},
 $$
 
-porque $(2\ell-a-b)^2-(b-a)^2=\bigl((2\ell-a-b)-(b-a)\bigr)\bigl((2\ell-a-b)+(b-a)\bigr)=(2\ell-2b)(2\ell-2a)$. Si $b=\ell$ el valor es 1, consistente con la fórmula. $\blacksquare$
+porque $(2\ell-a-b)^2-(b-a)^2=\bigl((2\ell-a-b)-(b-a)\bigr)\bigl((2\ell-a-b)+(b-a)\bigr)=(2\ell-2b)(2\ell-2a)$. Si $b=\ell$ el valor es 1, consistente con la fórmula.
 
 ∎
 
@@ -3093,7 +3093,7 @@ $$
 \gamma(k)=\tfrac12k^{2H}\bigl[(1+x)^{2H}+(1-x)^{2H}-2\bigr]=H(2H-1)k^{2H-2}\bigl(1+O(k^{-2})\bigr).
 $$
 
-La serie $\sum k^{2H-2}$ diverge si y solo si $2H-2\ge-1$; con $H>\tfrac12$ el exponente cumple $2H-2>-1$ y el coeficiente $H(2H-1)$ es positivo, así que $\sum\gamma(k)=\infty$. $\blacksquare$
+La serie $\sum k^{2H-2}$ diverge si y solo si $2H-2\ge-1$; con $H>\tfrac12$ el exponente cumple $2H-2>-1$ y el coeficiente $H(2H-1)$ es positivo, así que $\sum\gamma(k)=\infty$.
 
 ∎
 
@@ -3131,7 +3131,7 @@ $$
 E[YY^*]=E[UU^\top]+E[VV^\top]+i\bigl(E[VU^\top]-E[UV^\top]\bigr),\qquad E[YY^\top]=E[UU^\top]-E[VV^\top]+i\bigl(E[UV^\top]+E[VU^\top]\bigr).
 $$
 
-Las partes reales dan $E[UU^\top]+E[VV^\top]=2C$ y $E[UU^\top]-E[VV^\top]=0$, o sea $E[UU^\top]=E[VV^\top]=C$. Las partes imaginarias son cero en los dos lados (la primera porque $2C$ es real, la segunda porque $E[YY^\top]=0$): $E[VU^\top]=E[UV^\top]$ y $E[UV^\top]=-E[VU^\top]$, de donde $E[UV^\top]=0$. $U$ y $V$ son conjuntamente gaussianos (combinaciones lineales de $a$ y $b$) y no correlacionados, luego independientes. La covarianza de $C$ restringida a las primeras $n$ entradas es la de $\gamma$, pues $c_{|i-j|}=\gamma(|i-j|)$ para $|i-j|\le n$ (la incrustación circular copia $\gamma$ hasta $n$ y la refleja). $\blacksquare$
+Las partes reales dan $E[UU^\top]+E[VV^\top]=2C$ y $E[UU^\top]-E[VV^\top]=0$, o sea $E[UU^\top]=E[VV^\top]=C$. Las partes imaginarias son cero en los dos lados (la primera porque $2C$ es real, la segunda porque $E[YY^\top]=0$): $E[VU^\top]=E[UV^\top]$ y $E[UV^\top]=-E[VU^\top]$, de donde $E[UV^\top]=0$. $U$ y $V$ son conjuntamente gaussianos (combinaciones lineales de $a$ y $b$) y no correlacionados, luego independientes. La covarianza de $C$ restringida a las primeras $n$ entradas es la de $\gamma$, pues $c_{|i-j|}=\gamma(|i-j|)$ para $|i-j|\le n$ (la incrustación circular copia $\gamma$ hasta $n$ y la refleja).
 
 ∎
 
@@ -3282,7 +3282,7 @@ con $N$ de Poisson de tasa $\lambda$, $Y_i$ independientes e idénticamente dist
 
 **Proposición 6.18** (momentos y exponente característico). Si $E(Y^2)<\infty$, entonces $E\,X(t)=t\,(\mu+\lambda E(Y))$ y $\operatorname{Var}X(t)=t\,(\sigma^2+\lambda E(Y^2))$. Además $E\,e^{i\theta X(t)}=e^{t\psi(\theta)}$ con $\psi(\theta)=i\mu\theta-\tfrac12\sigma^2\theta^2+\lambda\bigl(\varphi_Y(\theta)-1\bigr)$.
 
-**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-levy-mom).** Las tres piezas $\mu t$, $\sigma B(t)$ y $S(t)=\sum_{i\le N(t)}Y_i$ son independientes y la primera es determinista. La media y la varianza de $S(t)$ son $\lambda t\,E(Y)$ y $\lambda t\,E(Y^2)$ (Procesos estocásticos, cap. 4), y $\sigma B(t)$ tiene media 0 y varianza $\sigma^2t$. Las medias se suman y, por la independencia, las varianzas también. La función característica de una suma de independientes es el producto: la de $\sigma B(t)$ es $e^{-\sigma^2\theta^2t/2}$ y la de $S(t)$ es $e^{\lambda t(\varphi_Y(\theta)-1)}$ (el mismo cálculo de la función generatriz con $\varphi_Y$ en lugar de $M_Y$). El producto con $e^{i\mu\theta t}$ da $e^{t\psi(\theta)}$. $\blacksquare$
+**Demostración · [Proposición 6.18](https://aaramirez.github.io/mate-simulacion/06-simular-procesos.html#sim06-levy-mom).** Las tres piezas $\mu t$, $\sigma B(t)$ y $S(t)=\sum_{i\le N(t)}Y_i$ son independientes y la primera es determinista. La media y la varianza de $S(t)$ son $\lambda t\,E(Y)$ y $\lambda t\,E(Y^2)$ (Procesos estocásticos, cap. 4), y $\sigma B(t)$ tiene media 0 y varianza $\sigma^2t$. Las medias se suman y, por la independencia, las varianzas también. La función característica de una suma de independientes es el producto: la de $\sigma B(t)$ es $e^{-\sigma^2\theta^2t/2}$ y la de $S(t)$ es $e^{\lambda t(\varphi_Y(\theta)-1)}$ (el mismo cálculo de la función generatriz con $\varphi_Y$ en lugar de $M_Y$). El producto con $e^{i\mu\theta t}$ da $e^{t\psi(\theta)}$.
 
 ∎
 
@@ -3574,7 +3574,7 @@ Además, todos los números aleatorios usados son exponenciales independientes, 
 
 *Paso.* Supón (I1) a (I4) tras el evento $k$. En el modelo, lo único que puede ocurrir después de $\tau_k$ es la próxima llegada o la salida de la llamada en servicio, y por (I3) esas dos horas son las que hay en la lista: $\tau_{k+1}$ es el menor de la lista, el que el programa saca, y (I1) vale. Entre $\tau_k$ y $\tau_{k+1}$ el estado es $n$ por (I2), así que $\int_{\tau_k}^{\tau_{k+1}}n=n\,(\tau_{k+1}-\tau_k)$, lo que el programa suma antes de mover el reloj: vale (I4).
 
-Si el evento es una **llegada**, el modelo sube $n$ en uno; el programa también. La llegada siguiente se agenda a reloj más un $\text{Exp}(\lambda)$ independiente del pasado, como en el modelo, y queda una sola en la lista. Si $n$ era 0, la llamada empieza su servicio con salida a reloj más $\text{Exp}(\mu)$; si no, entra al final de la fila (FIFO). Si el evento es una **salida**, $n$ baja en uno; si la fila no está vacía, el primero pasa al cajero y se agenda su salida a reloj más $\text{Exp}(\mu)$, y si está vacía, el cajero queda libre y no hay salida pendiente. En cada caso valen (I2) y (I3), y las horas agendadas son estrictamente mayores que el reloj porque una exponencial es positiva casi seguramente (los empates tienen probabilidad cero; con otras distribuciones se desempata por orden de agenda). $\blacksquare$
+Si el evento es una **llegada**, el modelo sube $n$ en uno; el programa también. La llegada siguiente se agenda a reloj más un $\text{Exp}(\lambda)$ independiente del pasado, como en el modelo, y queda una sola en la lista. Si $n$ era 0, la llamada empieza su servicio con salida a reloj más $\text{Exp}(\mu)$; si no, entra al final de la fila (FIFO). Si el evento es una **salida**, $n$ baja en uno; si la fila no está vacía, el primero pasa al cajero y se agenda su salida a reloj más $\text{Exp}(\mu)$, y si está vacía, el cajero queda libre y no hay salida pendiente. En cada caso valen (I2) y (I3), y las horas agendadas son estrictamente mayores que el reloj porque una exponencial es positiva casi seguramente (los empates tienen probabilidad cero; con otras distribuciones se desempata por orden de agenda).
 
 ∎
 
@@ -3586,7 +3586,7 @@ $$
 W_q^{(k+1)}=\max\bigl(0,\;W_q^{(k)}+S_k-A_{k+1}\bigr).\tag{7.1}
 $$
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-lindley).** La llamada $k$ llega en $a_k$, empieza su servicio en $a_k+W_q^{(k)}$ y sale en $a_k+W_q^{(k)}+S_k$. La llamada $k+1$ llega en $a_{k+1}=a_k+A_{k+1}$. Si llega antes de la salida de la $k$, es decir si $W_q^{(k)}+S_k>A_{k+1}$, espera hasta esa salida: $W_q^{(k+1)}=W_q^{(k)}+S_k-A_{k+1}$. Si llega después, el cajero está libre y no espera: $W_q^{(k+1)}=0$. Las dos cosas juntas son el máximo. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-lindley).** La llamada $k$ llega en $a_k$, empieza su servicio en $a_k+W_q^{(k)}$ y sale en $a_k+W_q^{(k)}+S_k$. La llamada $k+1$ llega en $a_{k+1}=a_k+A_{k+1}$. Si llega antes de la salida de la $k$, es decir si $W_q^{(k)}+S_k>A_{k+1}$, espera hasta esa salida: $W_q^{(k+1)}=W_q^{(k)}+S_k-A_{k+1}$. Si llega después, el cajero está libre y no espera: $W_q^{(k+1)}=0$. Las dos cosas juntas son el máximo.
 
 ∎
 
@@ -3664,7 +3664,7 @@ $$
 L_T=\lambda_T\,W_T.\tag{7.6}
 $$
 
-**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-little).** Escribe $n(t)=\sum_i\mathbf 1\{a_i\le t<d_i\}$. Para $t\le T$ solo cuentan las llamadas con $a_i\le T$, es decir, $i\le A(T)$. Y todas ellas ya salieron, $d_i\le T$: si alguna tuviera $a_i\le T<d_i$, entonces $n(T)\ge1$, contra $n(T)=0$. Cada una aporta $\int_0^T\mathbf 1\{a_i\le t<d_i\}\,dt=d_i-a_i=W_i$. La suma es finita, así que se puede intercambiar con la integral, y queda [(7.5)](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#eq:sim07-area). Dividir entre $T$ y multiplicar y dividir por $A(T)$ da $L_T=\frac{A(T)}T\cdot\frac1{A(T)}\sum W_i=\lambda_TW_T$. $\blacksquare$
+**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-little).** Escribe $n(t)=\sum_i\mathbf 1\{a_i\le t<d_i\}$. Para $t\le T$ solo cuentan las llamadas con $a_i\le T$, es decir, $i\le A(T)$. Y todas ellas ya salieron, $d_i\le T$: si alguna tuviera $a_i\le T<d_i$, entonces $n(T)\ge1$, contra $n(T)=0$. Cada una aporta $\int_0^T\mathbf 1\{a_i\le t<d_i\}\,dt=d_i-a_i=W_i$. La suma es finita, así que se puede intercambiar con la integral, y queda [(7.5)](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#eq:sim07-area). Dividir entre $T$ y multiplicar y dividir por $A(T)$ da $L_T=\frac{A(T)}T\cdot\frac1{A(T)}\sum W_i=\lambda_TW_T$.
 
 ∎
 
@@ -3993,7 +3993,7 @@ $$
 E\Big[\sum(Y_i-\bar Y)^2\Big]=R(\sigma^2+\theta^2)-R\Big(\frac{\sigma^2}R+\theta^2\Big)=(R-1)\sigma^2,
 $$
 
-y dividir por $R-1$ da $E(S^2)=\sigma^2$. $\blacksquare$
+y dividir por $R-1$ da $E(S^2)=\sigma^2$.
 
 ∎
 
@@ -4049,7 +4049,7 @@ $$
 n\,\big(E(\bar Y_n)-\theta\big)\ \longrightarrow\ \sum_{i=1}^\infty\delta_i=:-c .\tag{8.4}
 $$
 
-**Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-sesgo-arranque).** $n(E\bar Y_n-\theta)=\sum_{i=1}^n\delta_i$, que converge a $\sum_{i\ge1}\delta_i$ por ser una serie absolutamente convergente. $\blacksquare$
+**Demostración · [Proposición 8.4](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-sesgo-arranque).** $n(E\bar Y_n-\theta)=\sum_{i=1}^n\delta_i$, que converge a $\sum_{i\ge1}\delta_i$ por ser una serie absolutamente convergente.
 
 ∎
 
@@ -4090,7 +4090,7 @@ n\operatorname{Var}(\bar Y_n)&\longrightarrow\sigma^2_\infty:=\sum_{k=-\infty}^{
 \end{aligned}\tag{8.5}
 $$
 
-**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media).** $\operatorname{Var}(\bar Y_n)=\frac1{n^2}\sum_{i,j}\gamma(j-i)$. Hay $n-|k|$ pares $(i,j)$ con $j-i=k$, y de ahí la primera igualdad. Los sumandos $(1-|k|/n)\gamma(k)\mathbf 1\{|k|<n\}$ tienden a $\gamma(k)$ para cada $k$ y están acotados por $|\gamma(k)|$, que es sumable; por convergencia dominada, la suma tiende a $\sum_k\gamma(k)$. $\blacksquare$
+**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media).** $\operatorname{Var}(\bar Y_n)=\frac1{n^2}\sum_{i,j}\gamma(j-i)$. Hay $n-|k|$ pares $(i,j)$ con $j-i=k$, y de ahí la primera igualdad. Los sumandos $(1-|k|/n)\gamma(k)\mathbf 1\{|k|<n\}$ tienden a $\gamma(k)$ para cada $k$ y están acotados por $|\gamma(k)|$, que es sumable; por convergencia dominada, la suma tiende a $\sum_k\gamma(k)$.
 
 ∎
 
@@ -4104,7 +4104,7 @@ $$
 
 Para un AR(1) estacionario $Y_t=\varphi Y_{t-1}+\varepsilon_t$ con $|\varphi|<1$, $r_k=\varphi^{|k|}$ y el cociente límite es $(1-\varphi)/(1+\varphi)$.
 
-**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-ingenuo).** Como en la demostración anterior, $\sum(Y_i-\bar Y)^2=\sum Y_i^2-n\bar Y^2$, y $E(Y_i^2)=\gamma(0)+\theta^2$, $E(\bar Y^2)=\operatorname{Var}(\bar Y)+\theta^2$; así $E\sum(Y_i-\bar Y)^2=n(\gamma(0)-\operatorname{Var}\bar Y)$, y dividir por $n-1$ da la primera fórmula. Entonces $E(S^2/n)=(\gamma(0)-\operatorname{Var}\bar Y)/(n-1)$. Como $\operatorname{Var}(\bar Y_n)\to0$ y $n\operatorname{Var}(\bar Y_n)\to\sigma^2_\infty$ por [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media), el cociente con $\operatorname{Var}(\bar Y_n)$ tiende a $\gamma(0)/\sigma^2_\infty$. En el AR(1), $\sum_{k\ge1}\varphi^k=\varphi/(1-\varphi)$, así que $1+2\sum r_k=(1+\varphi)/(1-\varphi)$. $\blacksquare$
+**Demostración · [Proposición 8.6](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-ingenuo).** Como en la demostración anterior, $\sum(Y_i-\bar Y)^2=\sum Y_i^2-n\bar Y^2$, y $E(Y_i^2)=\gamma(0)+\theta^2$, $E(\bar Y^2)=\operatorname{Var}(\bar Y)+\theta^2$; así $E\sum(Y_i-\bar Y)^2=n(\gamma(0)-\operatorname{Var}\bar Y)$, y dividir por $n-1$ da la primera fórmula. Entonces $E(S^2/n)=(\gamma(0)-\operatorname{Var}\bar Y)/(n-1)$. Como $\operatorname{Var}(\bar Y_n)\to0$ y $n\operatorname{Var}(\bar Y_n)\to\sigma^2_\infty$ por [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media), el cociente con $\operatorname{Var}(\bar Y_n)$ tiende a $\gamma(0)/\sigma^2_\infty$. En el AR(1), $\sum_{k\ge1}\varphi^k=\varphi/(1-\varphi)$, así que $1+2\sum r_k=(1+\varphi)/(1-\varphi)$.
 
 ∎
 
@@ -4116,7 +4116,7 @@ Con $\varphi=0{,}8$ la varianza calculada es un noveno de la verdadera y el inte
 
 **Proposición 8.7** (las medias de lotes se descorrelacionan). Con $\sum_k|\gamma(k)|<\infty$ y $\sum_kk|\gamma(k)|<\infty$, la varianza de una media de lote cumple $m\operatorname{Var}(\bar Y^{(m)}_j)\to\sigma^2_\infty$, y la covarianza entre dos lotes consecutivos satisface $|\operatorname{Cov}(\bar Y_1^{(m)},\bar Y_2^{(m)})|\le C/m^2$ con $C=\sum_kk|\gamma(k)|$. Por tanto, su correlación es del orden de $1/m$.
 
-**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-lotes).** La primera afirmación es [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media) aplicada a un lote. Para la segunda, $\operatorname{Cov}(\bar Y_1,\bar Y_2)=\frac1{m^2}\sum_{i=1}^m\sum_{j=m+1}^{2m}\gamma(j-i)$. La diferencia $k=j-i$ toma valores de 1 a $2m-1$, y cada valor $k$ aparece $\min(k,2m-k)\le k$ veces. Así $|\operatorname{Cov}|\le\frac1{m^2}\sum_{k\ge1}k|\gamma(k)|=C/m^2$. Dividida por la varianza $\approx\sigma^2_\infty/m$, la correlación queda acotada por $C/(m\,\sigma^2_\infty)$. $\blacksquare$
+**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-lotes).** La primera afirmación es [Teorema 8.5](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-varianza-media) aplicada a un lote. Para la segunda, $\operatorname{Cov}(\bar Y_1,\bar Y_2)=\frac1{m^2}\sum_{i=1}^m\sum_{j=m+1}^{2m}\gamma(j-i)$. La diferencia $k=j-i$ toma valores de 1 a $2m-1$, y cada valor $k$ aparece $\min(k,2m-k)\le k$ veces. Así $|\operatorname{Cov}|\le\frac1{m^2}\sum_{k\ge1}k|\gamma(k)|=C/m^2$. Dividida por la varianza $\approx\sigma^2_\infty/m$, la correlación queda acotada por $C/(m\,\sigma^2_\infty)$.
 
 ∎
 
@@ -4142,7 +4142,7 @@ La idea es que el remuestreo desde $F_n$ imita al muestreo desde $F$. Que no es 
 
 **Proposición 8.8** (el bootstrap de la media). Para $T=$ la media, la ley bootstrap de $\bar x^*$ tiene media $\bar x$ y varianza $\hat\sigma^2/n$, con $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$. Es decir, el error estándar bootstrap es $\hat\sigma/\sqrt n=S\sqrt{(n-1)/n}/\sqrt n$, el de la fórmula clásica con un factor $\sqrt{(n-1)/n}$.
 
-**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-boot-media).** Dados los datos, cada $x^*_i$ vale $x_j$ con probabilidad $1/n$, independientemente. Entonces $E^*(x_i^*)=\frac1n\sum x_j=\bar x$ y $\operatorname{Var}^*(x^*_i)=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Por independencia, $E^*(\bar x^*)=\bar x$ y $\operatorname{Var}^*(\bar x^*)=\hat\sigma^2/n$. $\blacksquare$
+**Demostración · [Proposición 8.8](https://aaramirez.github.io/mate-simulacion/08-analisis-de-resultados.html#sim08-boot-media).** Dados los datos, cada $x^*_i$ vale $x_j$ con probabilidad $1/n$, independientemente. Entonces $E^*(x_i^*)=\frac1n\sum x_j=\bar x$ y $\operatorname{Var}^*(x^*_i)=\frac1n\sum(x_j-\bar x)^2=\hat\sigma^2$. Por independencia, $E^*(\bar x^*)=\bar x$ y $\operatorname{Var}^*(\bar x^*)=\hat\sigma^2/n$.
 
 ∎
 
@@ -4430,7 +4430,7 @@ Es insesgado, porque cada $h(U_i)$ y cada $h(1-U_i)$ tienen media $\theta$. Su v
 
 **Proposición 9.2** (la varianza del estimador antitético). Sea $\rho=\operatorname{Corr}\big(h(U),h(1-U)\big)$. Entonces $\operatorname{Var}(\hat\theta_{\text{ant}})=\dfrac{\sigma^2(1+\rho)}{2n}$, mientras que un estimador con $2n$ evaluaciones independientes tiene varianza $\dfrac{\sigma^2}{2n}$. El estimador antitético es mejor si y solo si $\rho<0$, y la varianza se multiplica por $1+\rho$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-var-ant).** Las $n$ parejas son independientes entre sí, y cada pareja promediada $Z_i=\tfrac12(h(U_i)+h(1-U_i))$ tiene $\operatorname{Var}(Z_i)=\tfrac14\big(\sigma^2+\sigma^2+2\rho\sigma^2\big)=\tfrac{\sigma^2(1+\rho)}2$, porque $1-U$ tiene la misma ley que $U$ y por eso $\operatorname{Var}h(1-U)=\sigma^2$. Entonces $\operatorname{Var}(\hat\theta_{\text{ant}})=\operatorname{Var}(Z_i)/n$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-var-ant).** Las $n$ parejas son independientes entre sí, y cada pareja promediada $Z_i=\tfrac12(h(U_i)+h(1-U_i))$ tiene $\operatorname{Var}(Z_i)=\tfrac14\big(\sigma^2+\sigma^2+2\rho\sigma^2\big)=\tfrac{\sigma^2(1+\rho)}2$, porque $1-U$ tiene la misma ley que $U$ y por eso $\operatorname{Var}h(1-U)=\sigma^2$. Entonces $\operatorname{Var}(\hat\theta_{\text{ant}})=\operatorname{Var}(Z_i)/n$.
 
 ∎
 
@@ -4438,7 +4438,7 @@ Falta saber cuándo $\rho<0$. Si $h$ es creciente, $h(U)$ es grande cuando $U$ e
 
 **Lema 9.3** (desigualdad de Chebyshev para la covarianza). Si $f,g:[0,1]\to\mathbb R$ son acotadas y las dos son no decrecientes (o las dos no crecientes), y $U\sim U(0,1)$, entonces $E[f(U)g(U)]\ge E[f(U)]\,E[g(U)]$. Si una es no decreciente y la otra no creciente, la desigualdad se invierte.
 
-**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev).** Sea $V$ otra uniforme independiente de $U$. Como $f$ y $g$ crecen juntas, los factores $f(U)-f(V)$ y $g(U)-g(V)$ tienen siempre el mismo signo, y su producto es $\ge0$. Al tomar esperanza, $0\le E[(f(U)-f(V))(g(U)-g(V))]=2E[fg]-2E[f]E[g]$, que es la desigualdad. Si $g$ decrece, se aplica lo anterior a $f$ y $-g$. $\blacksquare$
+**Demostración · [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev).** Sea $V$ otra uniforme independiente de $U$. Como $f$ y $g$ crecen juntas, los factores $f(U)-f(V)$ y $g(U)-g(V)$ tienen siempre el mismo signo, y su producto es $\ge0$. Al tomar esperanza, $0\le E[(f(U)-f(V))(g(U)-g(V))]=2E[fg]-2E[f]E[g]$, que es la desigualdad. Si $g$ decrece, se aplica lo anterior a $f$ y $-g$.
 
 ∎
 
@@ -4446,13 +4446,13 @@ Con una sola uniforme basta, pero las simulaciones usan muchas: una partida del 
 
 **Proposición 9.4** (desigualdad de Harris). Sea $U=(U_1,\dots,U_d)$ con coordenadas independientes $U(0,1)$, y $f,g$ acotadas y no decrecientes en cada coordenada (con las demás fijas). Entonces $\operatorname{Cov}\big(f(U),g(U)\big)\ge0$.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris).** Por inducción en $d$. El caso $d=1$ es [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev). Para $d>1$, condiciona en $(U_1,\dots,U_{d-1})=u$: con $u$ fija, $f(u,\cdot)$ y $g(u,\cdot)$ son no decrecientes en la última coordenada, y el lema da $E[fg\mid u]\ge E[f\mid u]\,E[g\mid u]=:F(u)G(u)$. Las funciones $F$ y $G$ son no decrecientes en cada una de las $d-1$ coordenadas (un promedio de funciones no decrecientes lo es), así que la hipótesis de inducción da $E[FG]\ge E[F]\,E[G]=E[f]\,E[g]$. Juntando, $E[fg]=E\big[E[fg\mid u]\big]\ge E[FG]\ge E[f]E[g]$. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris).** Por inducción en $d$. El caso $d=1$ es [Lema 9.3](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-chebyshev). Para $d>1$, condiciona en $(U_1,\dots,U_{d-1})=u$: con $u$ fija, $f(u,\cdot)$ y $g(u,\cdot)$ son no decrecientes en la última coordenada, y el lema da $E[fg\mid u]\ge E[f\mid u]\,E[g\mid u]=:F(u)G(u)$. Las funciones $F$ y $G$ son no decrecientes en cada una de las $d-1$ coordenadas (un promedio de funciones no decrecientes lo es), así que la hipótesis de inducción da $E[FG]\ge E[F]\,E[G]=E[f]\,E[g]$. Juntando, $E[fg]=E\big[E[fg\mid u]\big]\ge E[FG]\ge E[f]E[g]$.
 
 ∎
 
 **Corolario 9.5** (las antitéticas nunca hacen daño con una $h$ monótona). Si $h$ es acotada y no decreciente (o no creciente) en cada una de sus $d$ coordenadas, entonces $\operatorname{Cov}\big(h(U),h(1-U)\big)\le0$ para $U=(U_1,\dots,U_d)$ con $1-U=(1-U_1,\dots,1-U_d)$, y por tanto $\rho\le0$: el estimador antitético tiene varianza menor o igual que la de $2n$ evaluaciones independientes.
 
-**Demostración · [Corolario 9.5](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-ant-monotona).** Sea $f=h$ y $g(u)=-h(1-u)$. Si $h$ es no decreciente en cada coordenada, $h(1-u)$ es no creciente y $g$ es no decreciente en cada coordenada, así que [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) da $\operatorname{Cov}(h(U),-h(1-U))\ge0$, que es el resultado. El caso no creciente es igual con $f=-h$. (La hipótesis «acotada» se relaja a «de cuadrado integrable» truncando $h$ y pasando al límite.) $\blacksquare$
+**Demostración · [Corolario 9.5](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-ant-monotona).** Sea $f=h$ y $g(u)=-h(1-u)$. Si $h$ es no decreciente en cada coordenada, $h(1-u)$ es no creciente y $g$ es no decreciente en cada coordenada, así que [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) da $\operatorname{Cov}(h(U),-h(1-U))\ge0$, que es el resultado. El caso no creciente es igual con $f=-h$. (La hipótesis «acotada» se relaja a «de cuadrado integrable» truncando $h$ y pasando al límite.)
 
 ∎
 
@@ -4490,7 +4490,7 @@ $$
 
 y el valor mínimo es $\operatorname{Var}(Y_{c^*})=(1-\rho^2)\operatorname{Var}(Y)$, con $\rho=\operatorname{Corr}(Y,C)$.
 
-**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-control).** La fórmula de la varianza es la de la suma, con $\operatorname{Var}(c\,C)=c^2\operatorname{Var}(C)$ y la covarianza cruzada $2c\operatorname{Cov}(Y,C)$; no importa la constante $-c\mu_C$. Como el coeficiente de $c^2$ es positivo, la parábola abre hacia arriba y su mínimo está donde la derivada se anula: $2\operatorname{Cov}(Y,C)+2c\operatorname{Var}(C)=0$, que da [(9.3)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-cstar). Al sustituir, $\operatorname{Var}(Y_{c^*})=\operatorname{Var}(Y)-\operatorname{Cov}(Y,C)^2/\operatorname{Var}(C)=\operatorname{Var}(Y)\big(1-\rho^2\big)$. $\blacksquare$
+**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-control).** La fórmula de la varianza es la de la suma, con $\operatorname{Var}(c\,C)=c^2\operatorname{Var}(C)$ y la covarianza cruzada $2c\operatorname{Cov}(Y,C)$; no importa la constante $-c\mu_C$. Como el coeficiente de $c^2$ es positivo, la parábola abre hacia arriba y su mínimo está donde la derivada se anula: $2\operatorname{Cov}(Y,C)+2c\operatorname{Var}(C)=0$, que da [(9.3)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-cstar). Al sustituir, $\operatorname{Var}(Y_{c^*})=\operatorname{Var}(Y)-\operatorname{Cov}(Y,C)^2/\operatorname{Var}(C)=\operatorname{Var}(Y)\big(1-\rho^2\big)$.
 
 ∎
 
@@ -4524,7 +4524,7 @@ $$
 
 Así, $E(Y\mid X)$ es un estimador insesgado de $\theta=E(Y)$ con varianza menor o igual que la de $Y$, y la mejora es exactamente $E[\operatorname{Var}(Y\mid X)]$, la variación de $Y$ que $X$ no explica.
 
-**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-condicionamiento).** La primera igualdad es la ley de la esperanza total (la esperanza condicional está en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/04-esperanza-condicional.html)). Para la segunda, escribe $Y-\theta=(Y-m(X))+(m(X)-\theta)$ con $m(X)=E(Y\mid X)$ y eleva al cuadrado. El término cruzado vale $2E\big[(m(X)-\theta)\,E(Y-m(X)\mid X)\big]=0$, porque $E(Y-m(X)\mid X)=0$. Queda $E[(Y-m(X))^2]+E[(m(X)-\theta)^2]$, y el primero es $E[\operatorname{Var}(Y\mid X)]$. Los dos términos son no negativos, y de ahí la desigualdad. $\blacksquare$
+**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-condicionamiento).** La primera igualdad es la ley de la esperanza total (la esperanza condicional está en [Probabilidades avanzadas](https://aaramirez.github.io/mate-probabilidades-avanzadas/04-esperanza-condicional.html)). Para la segunda, escribe $Y-\theta=(Y-m(X))+(m(X)-\theta)$ con $m(X)=E(Y\mid X)$ y eleva al cuadrado. El término cruzado vale $2E\big[(m(X)-\theta)\,E(Y-m(X)\mid X)\big]=0$, porque $E(Y-m(X)\mid X)=0$. Queda $E[(Y-m(X))^2]+E[(m(X)-\theta)^2]$, y el primero es $E[\operatorname{Var}(Y\mid X)]$. Los dos términos son no negativos, y de ahí la desigualdad.
 
 ∎
 
@@ -4565,7 +4565,7 @@ Es insesgado ($E\bar Y_i=\mu_i$). Con una uniforme $U$, un estrato es un interva
 
 **Teorema 9.11** (la asignación proporcional nunca es peor). Con $n_i=np_i$ (la asignación **proporcional**, *proportional allocation*), $\operatorname{Var}(\hat\theta_{\text{est}})=\frac1n\sum_ip_i\sigma_i^2\le\frac{\sigma^2}n$, donde $\sigma^2=\operatorname{Var}(Y)$ es la del muestreo simple, con igualdad si y solo si todas las medias $\mu_i$ son iguales.
 
-**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-proporcional).** Con $n_i=np_i$, [(9.6)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-est) da $\sum p_i^2\sigma_i^2/(np_i)=\frac1n\sum p_i\sigma_i^2$. Por la varianza total [(9.4)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-varianza-total) aplicada a la variable «estrato» $I$ (con $P(I=i)=p_i$), $\sigma^2=E[\operatorname{Var}(Y\mid I)]+\operatorname{Var}(E(Y\mid I))=\sum p_i\sigma_i^2+\sum p_i(\mu_i-\theta)^2$. El segundo sumando es $\ge0$ y vale cero solo si todos los $\mu_i$ coinciden con $\theta$. $\blacksquare$
+**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-proporcional).** Con $n_i=np_i$, [(9.6)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-est) da $\sum p_i^2\sigma_i^2/(np_i)=\frac1n\sum p_i\sigma_i^2$. Por la varianza total [(9.4)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-varianza-total) aplicada a la variable «estrato» $I$ (con $P(I=i)=p_i$), $\sigma^2=E[\operatorname{Var}(Y\mid I)]+\operatorname{Var}(E(Y\mid I))=\sum p_i\sigma_i^2+\sum p_i(\mu_i-\theta)^2$. El segundo sumando es $\ge0$ y vale cero solo si todos los $\mu_i$ coinciden con $\theta$.
 
 ∎
 
@@ -4579,7 +4579,7 @@ $$
 \Big(\sum_ip_i\sigma_i\Big)^2\le\Big(\sum_i\frac{p_i^2\sigma_i^2}{n_i}\Big)\Big(\sum_in_i\Big)=n\operatorname{Var}(\hat\theta_{\text{est}}),
 $$
 
-con igualdad si y solo si los dos vectores son proporcionales, es decir, $p_i\sigma_i/\sqrt{n_i}=\kappa\sqrt{n_i}$, o $n_i\propto p_i\sigma_i$. Con esa asignación el mínimo es $\frac1n(\sum p_i\sigma_i)^2$. Y como Cauchy-Schwarz o la desigualdad de Jensen dan $(\sum p_i\sigma_i)^2\le\sum p_i\sigma_i^2$ (la media del cuadrado es mayor que el cuadrado de la media, con pesos $p_i$), la de Neyman no supera a la proporcional. $\blacksquare$
+con igualdad si y solo si los dos vectores son proporcionales, es decir, $p_i\sigma_i/\sqrt{n_i}=\kappa\sqrt{n_i}$, o $n_i\propto p_i\sigma_i$. Con esa asignación el mínimo es $\frac1n(\sum p_i\sigma_i)^2$. Y como Cauchy-Schwarz o la desigualdad de Jensen dan $(\sum p_i\sigma_i)^2\le\sum p_i\sigma_i^2$ (la media del cuadrado es mayor que el cuadrado de la media, con pesos $p_i$), la de Neyman no supera a la proporcional.
 
 ∎
 
@@ -4613,7 +4613,7 @@ siempre que $g(x)>0$ donde $h(x)f(x)\ne0$. El **estimador de importancia** (*imp
 
 **Teorema 9.14** (la densidad de varianza cero). Si $h\ge0$ y $\theta>0$, la densidad $g^*(x)=h(x)f(x)/\theta$ da un estimador de varianza cero: $h(X)w(X)=\theta$ para todo $X\sim g^*$. En general, para cualquier $g$, $E_g[h^2w^2]\ge\big(E_f|h|\big)^2$, con igualdad para $g\propto|h|f$.
 
-**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-importancia).** Con $g^*$, $w=f/g^*=\theta/h$, así que $hw=\theta$ constante y la varianza es cero. La cota: por la desigualdad de Jensen con $\varphi(t)=t^2$, $E_g[h^2w^2]\ge\big(E_g|hw|\big)^2=\big(\int|h|f\big)^2=(E_f|h|)^2$, y la igualdad ocurre si $|h|w$ es constante $g$-casi seguro, o sea $g\propto|h|f$. $\blacksquare$
+**Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-importancia).** Con $g^*$, $w=f/g^*=\theta/h$, así que $hw=\theta$ constante y la varianza es cero. La cota: por la desigualdad de Jensen con $\varphi(t)=t^2$, $E_g[h^2w^2]\ge\big(E_g|hw|\big)^2=\big(\int|h|f\big)^2=(E_f|h|)^2$, y la igualdad ocurre si $|h|w$ es constante $g$-casi seguro, o sea $g\propto|h|f$.
 
 ∎
 
@@ -4758,7 +4758,7 @@ Con réplicas independientes la covarianza es cero. Si los dos sistemas se alime
 
 **Proposición 9.16** (los números comunes no hacen daño si las dos salidas van en el mismo sentido). Sean $Y_A=h_A(U)$ y $Y_B=h_B(U)$ con $U=(U_1,\dots,U_d)$ de coordenadas independientes uniformes, ambas acotadas y no decrecientes (o ambas no crecientes) en cada coordenada. Entonces $\operatorname{Cov}(Y_A,Y_B)\ge0$, y la diferencia con los mismos $U$ tiene menos varianza que con $U$ independientes.
 
-**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-crn-signo).** La covarianza es no negativa por [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) con $f=h_A$ y $g=h_B$. Con aleatorios independientes la covarianza vale cero y [(9.10)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-crn) queda con $+0$ en lugar de $-2\operatorname{Cov}$. $\blacksquare$
+**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-crn-signo).** La covarianza es no negativa por [Proposición 9.4](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#sim09-harris) con $f=h_A$ y $g=h_B$. Con aleatorios independientes la covarianza vale cero y [(9.10)](https://aaramirez.github.io/mate-simulacion/09-reduccion-de-varianza.html#eq:sim09-crn) queda con $+0$ en lugar de $-2\operatorname{Cov}$.
 
 ∎
 
@@ -4949,7 +4949,7 @@ En palabras: la masa que fluye de $x$ a $y$ en un paso es la que fluye de $y$ a 
 
 **Lema 10.2** (el balance detallado implica la estacionariedad). Si $\pi$ y $p$ cumplen [(10.3)](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#eq:sim10-balance), entonces $\pi p=\pi$.
 
-**Demostración · [Lema 10.2](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#sim10-lema-balance).** Suma [(10.3)](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#eq:sim10-balance) sobre $x$: $\sum_x\pi(x)p(x,y)=\sum_x\pi(y)p(y,x)=\pi(y)\sum_xp(y,x)=\pi(y)$, porque las filas de $p$ suman 1. $\blacksquare$
+**Demostración · [Lema 10.2](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#sim10-lema-balance).** Suma [(10.3)](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#eq:sim10-balance) sobre $x$: $\sum_x\pi(x)p(x,y)=\sum_x\pi(y)p(y,x)=\pi(y)\sum_xp(y,x)=\pi(y)$, porque las filas de $p$ suman 1.
 
 ∎
 
@@ -4989,7 +4989,7 @@ $$
 \pi(x)p(x,y)=\pi(x)q(x,y)\min\Big\{1,\frac{\pi(y)q(y,x)}{\pi(x)q(x,y)}\Big\}=\min\{\pi(x)q(x,y),\ \pi(y)q(y,x)\}.
 $$
 
-El lado derecho no cambia al intercambiar $x$ e $y$, así que es también $\pi(y)p(y,x)$. Si $\pi(x)q(x,y)=0$, entonces $\pi(x)p(x,y)=0$; y como $\alpha(y,x)=\min\{1,0\}=0$ cuando $\pi(y)q(y,x)>0$, también $\pi(y)p(y,x)=0$ (y si $\pi(y)q(y,x)=0$ ambos lados valen 0). El caso $\pi(y)q(y,x)=0$ es simétrico. Con el balance, el lema de la sección anterior da $\pi p=\pi$. Y como el cociente $\pi(y)/\pi(x)=\tilde\pi(y)/\tilde\pi(x)$, la constante $Z$ se cancela. $\blacksquare$
+El lado derecho no cambia al intercambiar $x$ e $y$, así que es también $\pi(y)p(y,x)$. Si $\pi(x)q(x,y)=0$, entonces $\pi(x)p(x,y)=0$; y como $\alpha(y,x)=\min\{1,0\}=0$ cuando $\pi(y)q(y,x)>0$, también $\pi(y)p(y,x)=0$ (y si $\pi(y)q(y,x)=0$ ambos lados valen 0). El caso $\pi(y)q(y,x)=0$ es simétrico. Con el balance, el lema de la sección anterior da $\pi p=\pi$. Y como el cociente $\pi(y)/\pi(x)=\tilde\pi(y)/\tilde\pi(x)$, la constante $Z$ se cancela.
 
 ∎
 
@@ -5027,7 +5027,7 @@ $$
 E\Big[\frac{\pi(Y)}{\pi(X)}\,1_{\{\pi(Y)<\pi(X)\}}\Big]=\iint\pi(y)\,g(y-x)\,1_{\{\pi(y)<\pi(x)\}}\,dx\,dy=P\big(\pi(X)<\pi(Y)\big),
 $$
 
-así que $E[\alpha]=P(\pi(Y)\ge\pi(X))+P(\pi(X)<\pi(Y))=2P(|Y|<|X|)$ (para la normal, $\pi(Y)\ge\pi(X)$ equivale a $|Y|\le|X|$). Ahora $|Y|<|X|$ equivale a $(Y-X)(Y+X)<0$, es decir $AB<0$ con $A=\sigma Z$ y $B=2X+\sigma Z$. Son normales centradas con varianzas $\sigma^2$ y $4+\sigma^2$, y covarianza $\sigma^2$, de correlación $\rho=\sigma/\sqrt{4+\sigma^2}$. Para dos normales centradas, $P(AB<0)=\arccos(\rho)/\pi$, y $\arccos\big(\sigma/\sqrt{4+\sigma^2}\big)=\arctan(2/\sigma)$. Luego $E[\alpha]=(2/\pi)\arctan(2/\sigma)$. $\blacksquare$
+así que $E[\alpha]=P(\pi(Y)\ge\pi(X))+P(\pi(X)<\pi(Y))=2P(|Y|<|X|)$ (para la normal, $\pi(Y)\ge\pi(X)$ equivale a $|Y|\le|X|$). Ahora $|Y|<|X|$ equivale a $(Y-X)(Y+X)<0$, es decir $AB<0$ con $A=\sigma Z$ y $B=2X+\sigma Z$. Son normales centradas con varianzas $\sigma^2$ y $4+\sigma^2$, y covarianza $\sigma^2$, de correlación $\rho=\sigma/\sqrt{4+\sigma^2}$. Para dos normales centradas, $P(AB<0)=\arccos(\rho)/\pi$, y $\arccos\big(\sigma/\sqrt{4+\sigma^2}\big)=\arctan(2/\sigma)$. Luego $E[\alpha]=(2/\pi)\arctan(2/\sigma)$.
 
 ∎
 
@@ -5075,7 +5075,7 @@ $$
 n\operatorname{Var}(\bar h_n)=\frac1n\sum_{s,t}\sigma_h^2\rho_{|s-t|}=\sigma_h^2\sum_{|k|<n}\Big(1-\frac{|k|}n\Big)\rho_{|k|}=\sigma_h^2\Big[1+2\sum_{k=1}^{n-1}\Big(1-\frac kn\Big)\rho_k\Big].
 $$
 
-Cada sumando está dominado por $|\rho_k|$, que es sumable, y $1-k/n\to1$ para cada $k$ fijo; por convergencia dominada la suma tiende a $\sum_{k\ge1}\rho_k$. $\blacksquare$
+Cada sumando está dominado por $|\rho_k|$, que es sumable, y $1-k/n\to1$ para cada $k$ fijo; por convergencia dominada la suma tiende a $\sum_{k\ge1}\rho_k$.
 
 ∎
 
@@ -5451,7 +5451,7 @@ $$
 \sigma^2\mid\mu,y\ \sim\ \text{GI}\bigl(a_0+\tfrac{n+1}{2},\ b_0+\tfrac12\bigl[\textstyle\sum_i(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2\bigr]\bigr).\tag{11.5}
 $$
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-condicionales-normal).** La a posteriori conjunta es proporcional a la verosimilitud (*likelihood*) por la a priori: $(\sigma^2)^{-n/2}e^{-\sum(y_i-\mu)^2/2\sigma^2}\cdot(\sigma^2)^{-1/2}e^{-\kappa_0(\mu-\mu_0)^2/2\sigma^2}\cdot(\sigma^2)^{-a_0-1}e^{-b_0/\sigma^2}$. Como función de $\mu$ (con $\sigma^2$ fija) el exponente es $-\frac1{2\sigma^2}\bigl[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2\bigr]$, un polinomio de segundo grado en $\mu$ con coeficiente de $\mu^2$ igual a $\kappa_n$; al completar el cuadrado queda $-\frac{\kappa_n}{2\sigma^2}(\mu-\mu_n)^2$ más términos sin $\mu$. Eso es la densidad $N(\mu_n,\sigma^2/\kappa_n)$. Como función de $\sigma^2$ (con $\mu$ fija) las potencias suman $(\sigma^2)^{-n/2-1/2-a_0-1}=(\sigma^2)^{-(a_0+(n+1)/2)-1}$ y el exponente es $-\frac1{\sigma^2}\bigl\{b_0+\frac12[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2]\bigr\}$: la densidad de la gamma inversa del enunciado. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-condicionales-normal).** La a posteriori conjunta es proporcional a la verosimilitud (*likelihood*) por la a priori: $(\sigma^2)^{-n/2}e^{-\sum(y_i-\mu)^2/2\sigma^2}\cdot(\sigma^2)^{-1/2}e^{-\kappa_0(\mu-\mu_0)^2/2\sigma^2}\cdot(\sigma^2)^{-a_0-1}e^{-b_0/\sigma^2}$. Como función de $\mu$ (con $\sigma^2$ fija) el exponente es $-\frac1{2\sigma^2}\bigl[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2\bigr]$, un polinomio de segundo grado en $\mu$ con coeficiente de $\mu^2$ igual a $\kappa_n$; al completar el cuadrado queda $-\frac{\kappa_n}{2\sigma^2}(\mu-\mu_n)^2$ más términos sin $\mu$. Eso es la densidad $N(\mu_n,\sigma^2/\kappa_n)$. Como función de $\sigma^2$ (con $\mu$ fija) las potencias suman $(\sigma^2)^{-n/2-1/2-a_0-1}=(\sigma^2)^{-(a_0+(n+1)/2)-1}$ y el exponente es $-\frac1{\sigma^2}\bigl\{b_0+\frac12[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2]\bigr\}$: la densidad de la gamma inversa del enunciado.
 
 ∎
 
@@ -5482,7 +5482,7 @@ $$
 =\frac{\pi(x'_j\mid x_{-j})\,\pi(x_{-j})\cdot\pi(x_j\mid x_{-j})}{\pi(x_j\mid x_{-j})\,\pi(x_{-j})\cdot\pi(x'_j\mid x_{-j})}=1,
 $$
 
-porque los cuatro factores se cancelan por pares. Luego $\alpha_j=\min\{1,1\}=1$ y el núcleo es $P_j(x,x')=q_j(x,x')=\pi(x'_j\mid x_{-j})$ para esos $x'$. El balance detallado de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) es entonces la identidad $\pi(x_j\mid x_{-j})\pi(x_{-j})\,\pi(x'_j\mid x_{-j})=\pi(x'_j\mid x_{-j})\pi(x_{-j})\,\pi(x_j\mid x_{-j})$, que es cierta (los dos lados son el mismo producto). Integrando ambos lados de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) sobre $x$ se obtiene $\int\pi(x)P_j(x,x')\,dx=\pi(x')$: $\pi$ es estacionaria para $P_j$. $\blacksquare$
+porque los cuatro factores se cancelan por pares. Luego $\alpha_j=\min\{1,1\}=1$ y el núcleo es $P_j(x,x')=q_j(x,x')=\pi(x'_j\mid x_{-j})$ para esos $x'$. El balance detallado de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) es entonces la identidad $\pi(x_j\mid x_{-j})\pi(x_{-j})\,\pi(x'_j\mid x_{-j})=\pi(x'_j\mid x_{-j})\pi(x_{-j})\,\pi(x_j\mid x_{-j})$, que es cierta (los dos lados son el mismo producto). Integrando ambos lados de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) sobre $x$ se obtiene $\int\pi(x)P_j(x,x')\,dx=\pi(x')$: $\pi$ es estacionaria para $P_j$.
 
 ∎
 
@@ -5500,7 +5500,7 @@ El teorema habla de una coordenada. El algoritmo completo es una **composición*
 
 **Corolario 11.5** (el Gibbs sistemático deja invariante a la objetivo). El núcleo del barrido sistemático, $P=P_1P_2\cdots P_d$ (primero $P_1$, luego $P_2$, y así), cumple $\pi P=\pi$. El núcleo del barrido aleatorio, $\tfrac1d\sum_jP_j$, cumple además el balance detallado y es reversible.
 
-**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-barrido-invariante).** Por el teorema, $\pi P_j=\pi$ para cada $j$. Entonces $\pi P_1P_2\cdots P_d=(\pi P_1)P_2\cdots P_d=\pi P_2\cdots P_d=\dots=\pi$. Para el barrido aleatorio, el balance detallado es lineal en el núcleo: si cada $P_j$ cumple $\pi(x)P_j(x,x')=\pi(x')P_j(x',x)$, el promedio $\frac1d\sum_jP_j$ también. $\blacksquare$
+**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-barrido-invariante).** Por el teorema, $\pi P_j=\pi$ para cada $j$. Entonces $\pi P_1P_2\cdots P_d=(\pi P_1)P_2\cdots P_d=\pi P_2\cdots P_d=\dots=\pi$. Para el barrido aleatorio, el balance detallado es lineal en el núcleo: si cada $P_j$ cumple $\pi(x)P_j(x,x')=\pi(x')P_j(x',x)$, el promedio $\frac1d\sum_jP_j$ también.
 
 ∎
 
@@ -5516,7 +5516,7 @@ $$
 \frac{n_{\text{ef}}}{n}=\frac{1-\rho^2}{1+\rho^2}.\tag{11.7}
 $$
 
-**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-ar1).** Con $s=\sqrt{1-\rho^2}$ y $Z_1,Z_2$ normales estándar independientes, $y_t=\rho x_t+sZ_2$ y $x_{t+1}=\rho y_t+sZ_1=\rho^2x_t+\rho sZ_2+sZ_1$. Esa es una combinación lineal de normales independientes: normal con media $\rho^2x_t$ y varianza $\rho^2s^2+s^2=s^2(1+\rho^2)=(1-\rho^2)(1+\rho^2)=1-\rho^4$. Es un AR(1) con coeficiente $\phi=\rho^2$ cuya varianza estacionaria es 1 (la de $N(0,1)$), así que $\rho_k=\phi^k=\rho^{2k}$. Entonces $1+2\sum_{k\ge1}\rho_k=1+\frac{2\phi}{1-\phi}=\frac{1+\phi}{1-\phi}$ y $n_{\text{ef}}/n=(1-\phi)/(1+\phi)=(1-\rho^2)/(1+\rho^2)$. $\blacksquare$
+**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-ar1).** Con $s=\sqrt{1-\rho^2}$ y $Z_1,Z_2$ normales estándar independientes, $y_t=\rho x_t+sZ_2$ y $x_{t+1}=\rho y_t+sZ_1=\rho^2x_t+\rho sZ_2+sZ_1$. Esa es una combinación lineal de normales independientes: normal con media $\rho^2x_t$ y varianza $\rho^2s^2+s^2=s^2(1+\rho^2)=(1-\rho^2)(1+\rho^2)=1-\rho^4$. Es un AR(1) con coeficiente $\phi=\rho^2$ cuya varianza estacionaria es 1 (la de $N(0,1)$), así que $\rho_k=\phi^k=\rho^{2k}$. Entonces $1+2\sum_{k\ge1}\rho_k=1+\frac{2\phi}{1-\phi}=\frac{1+\phi}{1-\phi}$ y $n_{\text{ef}}/n=(1-\phi)/(1+\phi)=(1-\rho^2)/(1+\rho^2)$.
 
 ∎
 
@@ -5680,7 +5680,7 @@ $$
 \pi_T(x)=\frac{e^{-(f(x)-m)/T}}{|M|+\sum_{y\notin M}e^{-(f(y)-m)/T}}.
 $$
 
-Si $x\in M$, el numerador es 1; si $x\notin M$, es $e^{-(f(x)-m)/T}\le e^{-\delta/T}\to0$. En el denominador, cada sumando con $y\notin M$ tiene exponente $\le-\delta/T$, así que tiende a 0, y como la suma es finita, el denominador tiende a $|M|$. De ahí los límites. Para la cota, $\pi_T(\mathcal X\setminus M)=\dfrac{\sum_{y\notin M}e^{-(f(y)-m)/T}}{|M|+\sum_{y\notin M}e^{-(f(y)-m)/T}}\le\dfrac{|\mathcal X\setminus M|\,e^{-\delta/T}}{|M|}\le\dfrac{|\mathcal X|}{|M|}e^{-\delta/T}$. $\blacksquare$
+Si $x\in M$, el numerador es 1; si $x\notin M$, es $e^{-(f(x)-m)/T}\le e^{-\delta/T}\to0$. En el denominador, cada sumando con $y\notin M$ tiene exponente $\le-\delta/T$, así que tiende a 0, y como la suma es finita, el denominador tiende a $|M|$. De ahí los límites. Para la cota, $\pi_T(\mathcal X\setminus M)=\dfrac{\sum_{y\notin M}e^{-(f(y)-m)/T}}{|M|+\sum_{y\notin M}e^{-(f(y)-m)/T}}\le\dfrac{|\mathcal X\setminus M|\,e^{-\delta/T}}{|M|}\le\dfrac{|\mathcal X|}{|M|}e^{-\delta/T}$.
 
 ∎
 
@@ -5718,7 +5718,7 @@ $$
 
 con probabilidad 1.
 
-**Demostración · [Proposición 11.10](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-sir).** La igualdad es la definición del remuestreo: dada la lista, $X^*=x_i$ con probabilidad $w_i/\sum_jw_j$. Con $\pi$ normalizada, $E_g[\pi(X)/g(X)]=\int\pi=1$ y $E_g[\tfrac{\pi(X)}{g(X)}\mathbf 1\{X\le x\}]=\int_{-\infty}^x\pi$. Por la ley fuerte de los grandes números, el numerador y el denominador divididos por $N$ convergen casi seguramente a $\int_{-\infty}^x\pi$ y a 1. El cociente converge al cociente de los límites. Si $\pi$ solo se conoce salvo una constante $c$, ambos límites se multiplican por $c$ y el cociente no cambia. $\blacksquare$
+**Demostración · [Proposición 11.10](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-sir).** La igualdad es la definición del remuestreo: dada la lista, $X^*=x_i$ con probabilidad $w_i/\sum_jw_j$. Con $\pi$ normalizada, $E_g[\pi(X)/g(X)]=\int\pi=1$ y $E_g[\tfrac{\pi(X)}{g(X)}\mathbf 1\{X\le x\}]=\int_{-\infty}^x\pi$. Por la ley fuerte de los grandes números, el numerador y el denominador divididos por $N$ convergen casi seguramente a $\int_{-\infty}^x\pi$ y a 1. El cociente converge al cociente de los límites. Si $\pi$ solo se conoce salvo una constante $c$, ambos límites se multiplican por $c$ y el cociente no cambia.
 
 ∎
 

@@ -138,7 +138,7 @@ Además, todos los números aleatorios usados son exponenciales independientes, 
 
 *Paso.* Supón (I1) a (I4) tras el evento $k$. En el modelo, lo único que puede ocurrir después de $\tau_k$ es la próxima llegada o la salida de la llamada en servicio, y por (I3) esas dos horas son las que hay en la lista: $\tau_{k+1}$ es el menor de la lista, el que el programa saca, y (I1) vale. Entre $\tau_k$ y $\tau_{k+1}$ el estado es $n$ por (I2), así que $\int_{\tau_k}^{\tau_{k+1}}n=n\,(\tau_{k+1}-\tau_k)$, lo que el programa suma antes de mover el reloj: vale (I4).
 
-Si el evento es una **llegada**, el modelo sube $n$ en uno; el programa también. La llegada siguiente se agenda a reloj más un $\text{Exp}(\lambda)$ independiente del pasado, como en el modelo, y queda una sola en la lista. Si $n$ era 0, la llamada empieza su servicio con salida a reloj más $\text{Exp}(\mu)$; si no, entra al final de la fila (FIFO). Si el evento es una **salida**, $n$ baja en uno; si la fila no está vacía, el primero pasa al cajero y se agenda su salida a reloj más $\text{Exp}(\mu)$, y si está vacía, el cajero queda libre y no hay salida pendiente. En cada caso valen (I2) y (I3), y las horas agendadas son estrictamente mayores que el reloj porque una exponencial es positiva casi seguramente (los empates tienen probabilidad cero; con otras distribuciones se desempata por orden de agenda). $\blacksquare$
+Si el evento es una **llegada**, el modelo sube $n$ en uno; el programa también. La llegada siguiente se agenda a reloj más un $\text{Exp}(\lambda)$ independiente del pasado, como en el modelo, y queda una sola en la lista. Si $n$ era 0, la llamada empieza su servicio con salida a reloj más $\text{Exp}(\mu)$; si no, entra al final de la fila (FIFO). Si el evento es una **salida**, $n$ baja en uno; si la fila no está vacía, el primero pasa al cajero y se agenda su salida a reloj más $\text{Exp}(\mu)$, y si está vacía, el cajero queda libre y no hay salida pendiente. En cada caso valen (I2) y (I3), y las horas agendadas son estrictamente mayores que el reloj porque una exponencial es positiva casi seguramente (los empates tienen probabilidad cero; con otras distribuciones se desempata por orden de agenda).
 
 ∎
 
@@ -150,7 +150,7 @@ $$
 W_q^{(k+1)}=\max\bigl(0,\;W_q^{(k)}+S_k-A_{k+1}\bigr).\tag{7.1}
 $$
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-lindley).** La llamada $k$ llega en $a_k$, empieza su servicio en $a_k+W_q^{(k)}$ y sale en $a_k+W_q^{(k)}+S_k$. La llamada $k+1$ llega en $a_{k+1}=a_k+A_{k+1}$. Si llega antes de la salida de la $k$, es decir si $W_q^{(k)}+S_k>A_{k+1}$, espera hasta esa salida: $W_q^{(k+1)}=W_q^{(k)}+S_k-A_{k+1}$. Si llega después, el cajero está libre y no espera: $W_q^{(k+1)}=0$. Las dos cosas juntas son el máximo. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-lindley).** La llamada $k$ llega en $a_k$, empieza su servicio en $a_k+W_q^{(k)}$ y sale en $a_k+W_q^{(k)}+S_k$. La llamada $k+1$ llega en $a_{k+1}=a_k+A_{k+1}$. Si llega antes de la salida de la $k$, es decir si $W_q^{(k)}+S_k>A_{k+1}$, espera hasta esa salida: $W_q^{(k+1)}=W_q^{(k)}+S_k-A_{k+1}$. Si llega después, el cajero está libre y no espera: $W_q^{(k+1)}=0$. Las dos cosas juntas son el máximo.
 
 ∎
 
@@ -228,7 +228,7 @@ $$
 L_T=\lambda_T\,W_T.\tag{7.6}
 $$
 
-**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-little).** Escribe $n(t)=\sum_i\mathbf 1\{a_i\le t<d_i\}$. Para $t\le T$ solo cuentan las llamadas con $a_i\le T$, es decir, $i\le A(T)$. Y todas ellas ya salieron, $d_i\le T$: si alguna tuviera $a_i\le T<d_i$, entonces $n(T)\ge1$, contra $n(T)=0$. Cada una aporta $\int_0^T\mathbf 1\{a_i\le t<d_i\}\,dt=d_i-a_i=W_i$. La suma es finita, así que se puede intercambiar con la integral, y queda [(7.5)](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#eq:sim07-area). Dividir entre $T$ y multiplicar y dividir por $A(T)$ da $L_T=\frac{A(T)}T\cdot\frac1{A(T)}\sum W_i=\lambda_TW_T$. $\blacksquare$
+**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#sim07-little).** Escribe $n(t)=\sum_i\mathbf 1\{a_i\le t<d_i\}$. Para $t\le T$ solo cuentan las llamadas con $a_i\le T$, es decir, $i\le A(T)$. Y todas ellas ya salieron, $d_i\le T$: si alguna tuviera $a_i\le T<d_i$, entonces $n(T)\ge1$, contra $n(T)=0$. Cada una aporta $\int_0^T\mathbf 1\{a_i\le t<d_i\}\,dt=d_i-a_i=W_i$. La suma es finita, así que se puede intercambiar con la integral, y queda [(7.5)](https://aaramirez.github.io/mate-simulacion/07-eventos-discretos.html#eq:sim07-area). Dividir entre $T$ y multiplicar y dividir por $A(T)$ da $L_T=\frac{A(T)}T\cdot\frac1{A(T)}\sum W_i=\lambda_TW_T$.
 
 ∎
 

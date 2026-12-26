@@ -53,7 +53,7 @@ En palabras: la masa que fluye de $x$ a $y$ en un paso es la que fluye de $y$ a 
 
 **Lema 10.2** (el balance detallado implica la estacionariedad). Si $\pi$ y $p$ cumplen [(10.3)](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#eq:sim10-balance), entonces $\pi p=\pi$.
 
-**Demostración · [Lema 10.2](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#sim10-lema-balance).** Suma [(10.3)](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#eq:sim10-balance) sobre $x$: $\sum_x\pi(x)p(x,y)=\sum_x\pi(y)p(y,x)=\pi(y)\sum_xp(y,x)=\pi(y)$, porque las filas de $p$ suman 1. $\blacksquare$
+**Demostración · [Lema 10.2](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#sim10-lema-balance).** Suma [(10.3)](https://aaramirez.github.io/mate-simulacion/10-metropolis-hastings.html#eq:sim10-balance) sobre $x$: $\sum_x\pi(x)p(x,y)=\sum_x\pi(y)p(y,x)=\pi(y)\sum_xp(y,x)=\pi(y)$, porque las filas de $p$ suman 1.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 \pi(x)p(x,y)=\pi(x)q(x,y)\min\Big\{1,\frac{\pi(y)q(y,x)}{\pi(x)q(x,y)}\Big\}=\min\{\pi(x)q(x,y),\ \pi(y)q(y,x)\}.
 $$
 
-El lado derecho no cambia al intercambiar $x$ e $y$, así que es también $\pi(y)p(y,x)$. Si $\pi(x)q(x,y)=0$, entonces $\pi(x)p(x,y)=0$; y como $\alpha(y,x)=\min\{1,0\}=0$ cuando $\pi(y)q(y,x)>0$, también $\pi(y)p(y,x)=0$ (y si $\pi(y)q(y,x)=0$ ambos lados valen 0). El caso $\pi(y)q(y,x)=0$ es simétrico. Con el balance, el lema de la sección anterior da $\pi p=\pi$. Y como el cociente $\pi(y)/\pi(x)=\tilde\pi(y)/\tilde\pi(x)$, la constante $Z$ se cancela. $\blacksquare$
+El lado derecho no cambia al intercambiar $x$ e $y$, así que es también $\pi(y)p(y,x)$. Si $\pi(x)q(x,y)=0$, entonces $\pi(x)p(x,y)=0$; y como $\alpha(y,x)=\min\{1,0\}=0$ cuando $\pi(y)q(y,x)>0$, también $\pi(y)p(y,x)=0$ (y si $\pi(y)q(y,x)=0$ ambos lados valen 0). El caso $\pi(y)q(y,x)=0$ es simétrico. Con el balance, el lema de la sección anterior da $\pi p=\pi$. Y como el cociente $\pi(y)/\pi(x)=\tilde\pi(y)/\tilde\pi(x)$, la constante $Z$ se cancela.
 
 ∎
 
@@ -131,7 +131,7 @@ $$
 E\Big[\frac{\pi(Y)}{\pi(X)}\,1_{\{\pi(Y)<\pi(X)\}}\Big]=\iint\pi(y)\,g(y-x)\,1_{\{\pi(y)<\pi(x)\}}\,dx\,dy=P\big(\pi(X)<\pi(Y)\big),
 $$
 
-así que $E[\alpha]=P(\pi(Y)\ge\pi(X))+P(\pi(X)<\pi(Y))=2P(|Y|<|X|)$ (para la normal, $\pi(Y)\ge\pi(X)$ equivale a $|Y|\le|X|$). Ahora $|Y|<|X|$ equivale a $(Y-X)(Y+X)<0$, es decir $AB<0$ con $A=\sigma Z$ y $B=2X+\sigma Z$. Son normales centradas con varianzas $\sigma^2$ y $4+\sigma^2$, y covarianza $\sigma^2$, de correlación $\rho=\sigma/\sqrt{4+\sigma^2}$. Para dos normales centradas, $P(AB<0)=\arccos(\rho)/\pi$, y $\arccos\big(\sigma/\sqrt{4+\sigma^2}\big)=\arctan(2/\sigma)$. Luego $E[\alpha]=(2/\pi)\arctan(2/\sigma)$. $\blacksquare$
+así que $E[\alpha]=P(\pi(Y)\ge\pi(X))+P(\pi(X)<\pi(Y))=2P(|Y|<|X|)$ (para la normal, $\pi(Y)\ge\pi(X)$ equivale a $|Y|\le|X|$). Ahora $|Y|<|X|$ equivale a $(Y-X)(Y+X)<0$, es decir $AB<0$ con $A=\sigma Z$ y $B=2X+\sigma Z$. Son normales centradas con varianzas $\sigma^2$ y $4+\sigma^2$, y covarianza $\sigma^2$, de correlación $\rho=\sigma/\sqrt{4+\sigma^2}$. Para dos normales centradas, $P(AB<0)=\arccos(\rho)/\pi$, y $\arccos\big(\sigma/\sqrt{4+\sigma^2}\big)=\arctan(2/\sigma)$. Luego $E[\alpha]=(2/\pi)\arctan(2/\sigma)$.
 
 ∎
 
@@ -179,7 +179,7 @@ $$
 n\operatorname{Var}(\bar h_n)=\frac1n\sum_{s,t}\sigma_h^2\rho_{|s-t|}=\sigma_h^2\sum_{|k|<n}\Big(1-\frac{|k|}n\Big)\rho_{|k|}=\sigma_h^2\Big[1+2\sum_{k=1}^{n-1}\Big(1-\frac kn\Big)\rho_k\Big].
 $$
 
-Cada sumando está dominado por $|\rho_k|$, que es sumable, y $1-k/n\to1$ para cada $k$ fijo; por convergencia dominada la suma tiende a $\sum_{k\ge1}\rho_k$. $\blacksquare$
+Cada sumando está dominado por $|\rho_k|$, que es sumable, y $1-k/n\to1$ para cada $k$ fijo; por convergencia dominada la suma tiende a $\sum_{k\ge1}\rho_k$.
 
 ∎
 

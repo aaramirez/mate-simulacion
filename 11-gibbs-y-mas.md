@@ -73,7 +73,7 @@ $$
 \sigma^2\mid\mu,y\ \sim\ \text{GI}\bigl(a_0+\tfrac{n+1}{2},\ b_0+\tfrac12\bigl[\textstyle\sum_i(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2\bigr]\bigr).\tag{11.5}
 $$
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-condicionales-normal).** La a posteriori conjunta es proporcional a la verosimilitud (*likelihood*) por la a priori: $(\sigma^2)^{-n/2}e^{-\sum(y_i-\mu)^2/2\sigma^2}\cdot(\sigma^2)^{-1/2}e^{-\kappa_0(\mu-\mu_0)^2/2\sigma^2}\cdot(\sigma^2)^{-a_0-1}e^{-b_0/\sigma^2}$. Como función de $\mu$ (con $\sigma^2$ fija) el exponente es $-\frac1{2\sigma^2}\bigl[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2\bigr]$, un polinomio de segundo grado en $\mu$ con coeficiente de $\mu^2$ igual a $\kappa_n$; al completar el cuadrado queda $-\frac{\kappa_n}{2\sigma^2}(\mu-\mu_n)^2$ más términos sin $\mu$. Eso es la densidad $N(\mu_n,\sigma^2/\kappa_n)$. Como función de $\sigma^2$ (con $\mu$ fija) las potencias suman $(\sigma^2)^{-n/2-1/2-a_0-1}=(\sigma^2)^{-(a_0+(n+1)/2)-1}$ y el exponente es $-\frac1{\sigma^2}\bigl\{b_0+\frac12[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2]\bigr\}$: la densidad de la gamma inversa del enunciado. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-condicionales-normal).** La a posteriori conjunta es proporcional a la verosimilitud (*likelihood*) por la a priori: $(\sigma^2)^{-n/2}e^{-\sum(y_i-\mu)^2/2\sigma^2}\cdot(\sigma^2)^{-1/2}e^{-\kappa_0(\mu-\mu_0)^2/2\sigma^2}\cdot(\sigma^2)^{-a_0-1}e^{-b_0/\sigma^2}$. Como función de $\mu$ (con $\sigma^2$ fija) el exponente es $-\frac1{2\sigma^2}\bigl[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2\bigr]$, un polinomio de segundo grado en $\mu$ con coeficiente de $\mu^2$ igual a $\kappa_n$; al completar el cuadrado queda $-\frac{\kappa_n}{2\sigma^2}(\mu-\mu_n)^2$ más términos sin $\mu$. Eso es la densidad $N(\mu_n,\sigma^2/\kappa_n)$. Como función de $\sigma^2$ (con $\mu$ fija) las potencias suman $(\sigma^2)^{-n/2-1/2-a_0-1}=(\sigma^2)^{-(a_0+(n+1)/2)-1}$ y el exponente es $-\frac1{\sigma^2}\bigl\{b_0+\frac12[\sum(y_i-\mu)^2+\kappa_0(\mu-\mu_0)^2]\bigr\}$: la densidad de la gamma inversa del enunciado.
 
 ∎
 
@@ -104,7 +104,7 @@ $$
 =\frac{\pi(x'_j\mid x_{-j})\,\pi(x_{-j})\cdot\pi(x_j\mid x_{-j})}{\pi(x_j\mid x_{-j})\,\pi(x_{-j})\cdot\pi(x'_j\mid x_{-j})}=1,
 $$
 
-porque los cuatro factores se cancelan por pares. Luego $\alpha_j=\min\{1,1\}=1$ y el núcleo es $P_j(x,x')=q_j(x,x')=\pi(x'_j\mid x_{-j})$ para esos $x'$. El balance detallado de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) es entonces la identidad $\pi(x_j\mid x_{-j})\pi(x_{-j})\,\pi(x'_j\mid x_{-j})=\pi(x'_j\mid x_{-j})\pi(x_{-j})\,\pi(x_j\mid x_{-j})$, que es cierta (los dos lados son el mismo producto). Integrando ambos lados de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) sobre $x$ se obtiene $\int\pi(x)P_j(x,x')\,dx=\pi(x')$: $\pi$ es estacionaria para $P_j$. $\blacksquare$
+porque los cuatro factores se cancelan por pares. Luego $\alpha_j=\min\{1,1\}=1$ y el núcleo es $P_j(x,x')=q_j(x,x')=\pi(x'_j\mid x_{-j})$ para esos $x'$. El balance detallado de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) es entonces la identidad $\pi(x_j\mid x_{-j})\pi(x_{-j})\,\pi(x'_j\mid x_{-j})=\pi(x'_j\mid x_{-j})\pi(x_{-j})\,\pi(x_j\mid x_{-j})$, que es cierta (los dos lados son el mismo producto). Integrando ambos lados de [(11.6)](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#eq:sim11-bd) sobre $x$ se obtiene $\int\pi(x)P_j(x,x')\,dx=\pi(x')$: $\pi$ es estacionaria para $P_j$.
 
 ∎
 
@@ -122,7 +122,7 @@ El teorema habla de una coordenada. El algoritmo completo es una **composición*
 
 **Corolario 11.5** (el Gibbs sistemático deja invariante a la objetivo). El núcleo del barrido sistemático, $P=P_1P_2\cdots P_d$ (primero $P_1$, luego $P_2$, y así), cumple $\pi P=\pi$. El núcleo del barrido aleatorio, $\tfrac1d\sum_jP_j$, cumple además el balance detallado y es reversible.
 
-**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-barrido-invariante).** Por el teorema, $\pi P_j=\pi$ para cada $j$. Entonces $\pi P_1P_2\cdots P_d=(\pi P_1)P_2\cdots P_d=\pi P_2\cdots P_d=\dots=\pi$. Para el barrido aleatorio, el balance detallado es lineal en el núcleo: si cada $P_j$ cumple $\pi(x)P_j(x,x')=\pi(x')P_j(x',x)$, el promedio $\frac1d\sum_jP_j$ también. $\blacksquare$
+**Demostración · [Corolario 11.5](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-barrido-invariante).** Por el teorema, $\pi P_j=\pi$ para cada $j$. Entonces $\pi P_1P_2\cdots P_d=(\pi P_1)P_2\cdots P_d=\pi P_2\cdots P_d=\dots=\pi$. Para el barrido aleatorio, el balance detallado es lineal en el núcleo: si cada $P_j$ cumple $\pi(x)P_j(x,x')=\pi(x')P_j(x',x)$, el promedio $\frac1d\sum_jP_j$ también.
 
 ∎
 
@@ -138,7 +138,7 @@ $$
 \frac{n_{\text{ef}}}{n}=\frac{1-\rho^2}{1+\rho^2}.\tag{11.7}
 $$
 
-**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-ar1).** Con $s=\sqrt{1-\rho^2}$ y $Z_1,Z_2$ normales estándar independientes, $y_t=\rho x_t+sZ_2$ y $x_{t+1}=\rho y_t+sZ_1=\rho^2x_t+\rho sZ_2+sZ_1$. Esa es una combinación lineal de normales independientes: normal con media $\rho^2x_t$ y varianza $\rho^2s^2+s^2=s^2(1+\rho^2)=(1-\rho^2)(1+\rho^2)=1-\rho^4$. Es un AR(1) con coeficiente $\phi=\rho^2$ cuya varianza estacionaria es 1 (la de $N(0,1)$), así que $\rho_k=\phi^k=\rho^{2k}$. Entonces $1+2\sum_{k\ge1}\rho_k=1+\frac{2\phi}{1-\phi}=\frac{1+\phi}{1-\phi}$ y $n_{\text{ef}}/n=(1-\phi)/(1+\phi)=(1-\rho^2)/(1+\rho^2)$. $\blacksquare$
+**Demostración · [Proposición 11.6](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-ar1).** Con $s=\sqrt{1-\rho^2}$ y $Z_1,Z_2$ normales estándar independientes, $y_t=\rho x_t+sZ_2$ y $x_{t+1}=\rho y_t+sZ_1=\rho^2x_t+\rho sZ_2+sZ_1$. Esa es una combinación lineal de normales independientes: normal con media $\rho^2x_t$ y varianza $\rho^2s^2+s^2=s^2(1+\rho^2)=(1-\rho^2)(1+\rho^2)=1-\rho^4$. Es un AR(1) con coeficiente $\phi=\rho^2$ cuya varianza estacionaria es 1 (la de $N(0,1)$), así que $\rho_k=\phi^k=\rho^{2k}$. Entonces $1+2\sum_{k\ge1}\rho_k=1+\frac{2\phi}{1-\phi}=\frac{1+\phi}{1-\phi}$ y $n_{\text{ef}}/n=(1-\phi)/(1+\phi)=(1-\rho^2)/(1+\rho^2)$.
 
 ∎
 
@@ -302,7 +302,7 @@ $$
 \pi_T(x)=\frac{e^{-(f(x)-m)/T}}{|M|+\sum_{y\notin M}e^{-(f(y)-m)/T}}.
 $$
 
-Si $x\in M$, el numerador es 1; si $x\notin M$, es $e^{-(f(x)-m)/T}\le e^{-\delta/T}\to0$. En el denominador, cada sumando con $y\notin M$ tiene exponente $\le-\delta/T$, así que tiende a 0, y como la suma es finita, el denominador tiende a $|M|$. De ahí los límites. Para la cota, $\pi_T(\mathcal X\setminus M)=\dfrac{\sum_{y\notin M}e^{-(f(y)-m)/T}}{|M|+\sum_{y\notin M}e^{-(f(y)-m)/T}}\le\dfrac{|\mathcal X\setminus M|\,e^{-\delta/T}}{|M|}\le\dfrac{|\mathcal X|}{|M|}e^{-\delta/T}$. $\blacksquare$
+Si $x\in M$, el numerador es 1; si $x\notin M$, es $e^{-(f(x)-m)/T}\le e^{-\delta/T}\to0$. En el denominador, cada sumando con $y\notin M$ tiene exponente $\le-\delta/T$, así que tiende a 0, y como la suma es finita, el denominador tiende a $|M|$. De ahí los límites. Para la cota, $\pi_T(\mathcal X\setminus M)=\dfrac{\sum_{y\notin M}e^{-(f(y)-m)/T}}{|M|+\sum_{y\notin M}e^{-(f(y)-m)/T}}\le\dfrac{|\mathcal X\setminus M|\,e^{-\delta/T}}{|M|}\le\dfrac{|\mathcal X|}{|M|}e^{-\delta/T}$.
 
 ∎
 
@@ -340,7 +340,7 @@ $$
 
 con probabilidad 1.
 
-**Demostración · [Proposición 11.10](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-sir).** La igualdad es la definición del remuestreo: dada la lista, $X^*=x_i$ con probabilidad $w_i/\sum_jw_j$. Con $\pi$ normalizada, $E_g[\pi(X)/g(X)]=\int\pi=1$ y $E_g[\tfrac{\pi(X)}{g(X)}\mathbf 1\{X\le x\}]=\int_{-\infty}^x\pi$. Por la ley fuerte de los grandes números, el numerador y el denominador divididos por $N$ convergen casi seguramente a $\int_{-\infty}^x\pi$ y a 1. El cociente converge al cociente de los límites. Si $\pi$ solo se conoce salvo una constante $c$, ambos límites se multiplican por $c$ y el cociente no cambia. $\blacksquare$
+**Demostración · [Proposición 11.10](https://aaramirez.github.io/mate-simulacion/11-gibbs-y-mas.html#sim11-sir).** La igualdad es la definición del remuestreo: dada la lista, $X^*=x_i$ con probabilidad $w_i/\sum_jw_j$. Con $\pi$ normalizada, $E_g[\pi(X)/g(X)]=\int\pi=1$ y $E_g[\tfrac{\pi(X)}{g(X)}\mathbf 1\{X\le x\}]=\int_{-\infty}^x\pi$. Por la ley fuerte de los grandes números, el numerador y el denominador divididos por $N$ convergen casi seguramente a $\int_{-\infty}^x\pi$ y a 1. El cociente converge al cociente de los límites. Si $\pi$ solo se conoce salvo una constante $c$, ambos límites se multiplican por $c$ y el cociente no cambia.
 
 ∎
 

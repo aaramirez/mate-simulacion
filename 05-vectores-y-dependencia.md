@@ -33,7 +33,7 @@ $$
 E\,e^{t^{\top}X}=e^{t^{\top}\mu}\,E\,e^{(A^{\top}t)^{\top}Z}=e^{t^{\top}\mu+\frac12\|A^{\top}t\|^2}=e^{t^{\top}\mu+\frac12t^{\top}AA^{\top}t}.\tag{5.1}
 $$
 
-Es la función generadora de $N(\mu,AA^{\top})$, y esa función determina la ley. $\blacksquare$
+Es la función generadora de $N(\mu,AA^{\top})$, y esa función determina la ley.
 
 ∎
 
@@ -87,7 +87,7 @@ $$
 P(X_1\le x_1,X_2\le x_2)=P(U_1\le F_1(x_1),U_2\le F_2(x_2))=C(F_1(x_1),F_2(x_2)),
 $$
 
-y poniendo $x_2\to\infty$ sale la marginal $F_1$ (y simétricamente $F_2$). $\blacksquare$
+y poniendo $x_2\to\infty$ sale la marginal $F_1$ (y simétricamente $F_2$).
 
 ∎
 
@@ -124,7 +124,7 @@ $$
 P(U_1\le u_1,U_2\le u_2)=P\big(Y_1\le\Phi^{-1}(u_1),Y_2\le\Phi^{-1}(u_2)\big)=\Phi_R\big(\Phi^{-1}(u_1),\Phi^{-1}(u_2)\big).
 $$
 
-Las fórmulas [(5.3)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-gauss) son [(5.2)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-l2) con $\sigma_1=\sigma_2=1$. $\blacksquare$
+Las fórmulas [(5.3)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-gauss) son [(5.2)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-l2) con $\sigma_1=\sigma_2=1$.
 
 ∎
 
@@ -140,7 +140,7 @@ $$
 P(U_1\le u_1,U_2\le u_2)=E\Big[e^{-V\psi^{-1}(u_1)}\,e^{-V\psi^{-1}(u_2)}\Big]=\psi\big(\psi^{-1}(u_1)+\psi^{-1}(u_2)\big).
 $$
 
-Con $u_2=1$ queda $\psi(\psi^{-1}(u_1)+\psi^{-1}(1))=\psi(\psi^{-1}(u_1))=u_1$, pues $\psi(0)=1$ (de modo que $\psi^{-1}(1)=0$): la marginal es uniforme. $\blacksquare$
+Con $u_2=1$ queda $\psi(\psi^{-1}(u_1)+\psi^{-1}(1))=\psi(\psi^{-1}(u_1))=u_1$, pues $\psi(0)=1$ (de modo que $\psi^{-1}(1)=0$): la marginal es uniforme.
 
 ∎
 
@@ -162,7 +162,7 @@ Las tres familias, con la misma $\tau=0{,}5$, producen nubes distintas. Lo que l
 
 **Proposición 5.8** (la cola inferior de Clayton). Para la cópula de Clayton, $\lambda_L=2^{-1/\theta}$ y $\lambda_U=0$.
 
-**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-cola).** Por [(5.4)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-clayton), $C(u,u)/u=(2u^{-\theta}-1)^{-1/\theta}/u=\big(u^{\theta}(2u^{-\theta}-1)\big)^{-1/\theta}=(2-u^{\theta})^{-1/\theta}\to2^{-1/\theta}$ cuando $u\to0$. Para la cola superior, $P(U>1-u,V>1-u)=1-2(1-u)+C(1-u,1-u)$, que se desarrolla así. Como $(1-u)^{-\theta}=1+\theta u+\tfrac{\theta(\theta+1)}2u^2+o(u^2)$, queda $2(1-u)^{-\theta}-1=1+2\theta u+\theta(\theta+1)u^2+o(u^2)$, y con $(1+x)^{-1/\theta}=1-\tfrac x\theta+\tfrac{\theta+1}{2\theta^2}x^2+o(x^2)$ y $x=2\theta u+\theta(\theta+1)u^2+o(u^2)$ resulta $C(1-u,1-u)=1-2u+(\theta+1)u^2+o(u^2)$. Entonces $1-2(1-u)+C(1-u,1-u)=(\theta+1)u^2+o(u^2)$, y dividida entre $u$ tiende a 0. $\blacksquare$
+**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-cola).** Por [(5.4)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-clayton), $C(u,u)/u=(2u^{-\theta}-1)^{-1/\theta}/u=\big(u^{\theta}(2u^{-\theta}-1)\big)^{-1/\theta}=(2-u^{\theta})^{-1/\theta}\to2^{-1/\theta}$ cuando $u\to0$. Para la cola superior, $P(U>1-u,V>1-u)=1-2(1-u)+C(1-u,1-u)$, que se desarrolla así. Como $(1-u)^{-\theta}=1+\theta u+\tfrac{\theta(\theta+1)}2u^2+o(u^2)$, queda $2(1-u)^{-\theta}-1=1+2\theta u+\theta(\theta+1)u^2+o(u^2)$, y con $(1+x)^{-1/\theta}=1-\tfrac x\theta+\tfrac{\theta+1}{2\theta^2}x^2+o(x^2)$ y $x=2\theta u+\theta(\theta+1)u^2+o(u^2)$ resulta $C(1-u,1-u)=1-2u+(\theta+1)u^2+o(u^2)$. Entonces $1-2(1-u)+C(1-u,1-u)=(\theta+1)u^2+o(u^2)$, y dividida entre $u$ tiende a 0.
 
 ∎
 
@@ -290,7 +290,7 @@ El **estadístico de orden** $k$ (*order statistic*) de $X_1,\dots,X_n$ es $X_{(
 
 **Teorema 5.10** (el máximo de $n$ uniformes). Sean $U_1,\dots,U_n$ uniformes independientes en $(0,1)$ y $U_{(n)}$ su máximo. Entonces $P(U_{(n)}\le x)=x^n$ para $0\le x\le1$, y por tanto $U_{(n)}$ tiene la misma ley que $V^{1/n}$ con $V\sim U(0,1)$. Si $X_1,\dots,X_n$ son independientes con función de distribución $F$, su máximo tiene la ley de $F^{-1}(V^{1/n})$ y su mínimo, la de $F^{-1}\big(1-(1-V)^{1/n}\big)$.
 
-**Demostración · [Teorema 5.10](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-max).** Todas las $U_i\le x$ si y solo si el máximo es $\le x$, y por independencia $P(U_{(n)}\le x)=x^n$. La variable $V^{1/n}$ cumple $P(V^{1/n}\le x)=P(V\le x^n)=x^n$, la misma función de distribución. Para $F$ general se toma $X_i=F^{-1}(U_i)$ (cap. 3), que tiene ley $F$; como $F^{-1}$ es no decreciente, $\max_iF^{-1}(U_i)=F^{-1}(\max_iU_i)=F^{-1}(U_{(n)})$. Para el mínimo, $P(U_{(1)}>x)=(1-x)^n$, así que $U_{(1)}$ tiene la ley de $1-(1-V)^{1/n}$, y se aplica $F^{-1}$ de la misma forma. $\blacksquare$
+**Demostración · [Teorema 5.10](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-max).** Todas las $U_i\le x$ si y solo si el máximo es $\le x$, y por independencia $P(U_{(n)}\le x)=x^n$. La variable $V^{1/n}$ cumple $P(V^{1/n}\le x)=P(V\le x^n)=x^n$, la misma función de distribución. Para $F$ general se toma $X_i=F^{-1}(U_i)$ (cap. 3), que tiene ley $F$; como $F^{-1}$ es no decreciente, $\max_iF^{-1}(U_i)=F^{-1}(\max_iU_i)=F^{-1}(U_{(n)})$. Para el mínimo, $P(U_{(1)}>x)=(1-x)^n$, así que $U_{(1)}$ tiene la ley de $1-(1-V)^{1/n}$, y se aplica $F^{-1}$ de la misma forma.
 
 ∎
 
@@ -310,7 +310,7 @@ $$
 U_{(n)}=V_n^{1/n},\qquad U_{(k)}=U_{(k+1)}\,V_k^{1/k}\quad(k=n-1,\dots,1).\tag{5.5}
 $$
 
-**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-orden).** El vector $(U_{(1)},\dots,U_{(n)})$ tiene densidad $n!$ en el conjunto $0<u_1<\dots<u_n<1$ (hay $n!$ ordenamientos igual de probables de la muestra). Hacemos el cambio $w_n=u_n$, $w_k=u_k/u_{k+1}$, cuya inversa es $u_k=w_kw_{k+1}\cdots w_n$ y lleva $\{0<u_1<\dots<u_n<1\}$ a $(0,1)^n$. La matriz jacobiana es triangular, porque $\partial u_k/\partial w_j=0$ si $j<k$, y su diagonal es $\partial u_k/\partial w_k=w_{k+1}\cdots w_n$. El determinante es $\prod_{k=1}^{n}w_{k+1}\cdots w_n=\prod_{j=2}^{n}w_j^{\,j-1}$, porque $w_j$ aparece en $\partial u_k/\partial w_k$ para cada $k<j$, es decir $j-1$ veces. La densidad de $w$ es entonces $n!\prod_{j=1}^{n}w_j^{\,j-1}=\prod_{j=1}^{n}\big(j\,w_j^{\,j-1}\big)$, pues $\prod_jj=n!$. Es un producto: las $W_j$ son independientes y $W_j$ tiene densidad $j\,w^{j-1}$, o sea función de distribución $r^j$. $\blacksquare$
+**Demostración · [Proposición 5.12](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-orden).** El vector $(U_{(1)},\dots,U_{(n)})$ tiene densidad $n!$ en el conjunto $0<u_1<\dots<u_n<1$ (hay $n!$ ordenamientos igual de probables de la muestra). Hacemos el cambio $w_n=u_n$, $w_k=u_k/u_{k+1}$, cuya inversa es $u_k=w_kw_{k+1}\cdots w_n$ y lleva $\{0<u_1<\dots<u_n<1\}$ a $(0,1)^n$. La matriz jacobiana es triangular, porque $\partial u_k/\partial w_j=0$ si $j<k$, y su diagonal es $\partial u_k/\partial w_k=w_{k+1}\cdots w_n$. El determinante es $\prod_{k=1}^{n}w_{k+1}\cdots w_n=\prod_{j=2}^{n}w_j^{\,j-1}$, porque $w_j$ aparece en $\partial u_k/\partial w_k$ para cada $k<j$, es decir $j-1$ veces. La densidad de $w$ es entonces $n!\prod_{j=1}^{n}w_j^{\,j-1}=\prod_{j=1}^{n}\big(j\,w_j^{\,j-1}\big)$, pues $\prod_jj=n!$. Es un producto: las $W_j$ son independientes y $W_j$ tiene densidad $j\,w^{j-1}$, o sea función de distribución $r^j$.
 
 ∎
 
@@ -342,7 +342,7 @@ Los modelos de series temporales, su estimación y su identificación están en 
 
 **Demostración · [Teorema 5.14](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#sim05-ar).** (a) Iterando [(5.6)](https://aaramirez.github.io/mate-simulacion/05-vectores-y-dependencia.html#eq:sim05-ar1), $X_n-\mu=\phi^n(X_0-\mu)+\sigma\sum_{k=1}^n\phi^{\,n-k}\varepsilon_k$, una combinación lineal de normales independientes: es normal. Con $X_0=x_0$ la media es $\phi^n(x_0-\mu)$ y la varianza $\sigma^2\sum_{k=1}^n\phi^{2(n-k)}=\sigma^2(1-\phi^{2n})/(1-\phi^2)$, por la suma geométrica.
 
-(b) $X_1=\mu+\phi(X_0-\mu)+\sigma\varepsilon_1$ es normal (suma de independientes normales), con media $\mu$ y varianza $\phi^2\frac{\sigma^2}{1-\phi^2}+\sigma^2=\sigma^2\frac{\phi^2+1-\phi^2}{1-\phi^2}=\frac{\sigma^2}{1-\phi^2}$. Es la ley de $X_0$, y por inducción la de todo $X_n$ (el paso siguiente solo usa que $X_n$ tiene esa ley y es independiente de $\varepsilon_{n+1}$). $\blacksquare$
+(b) $X_1=\mu+\phi(X_0-\mu)+\sigma\varepsilon_1$ es normal (suma de independientes normales), con media $\mu$ y varianza $\phi^2\frac{\sigma^2}{1-\phi^2}+\sigma^2=\sigma^2\frac{\phi^2+1-\phi^2}{1-\phi^2}=\frac{\sigma^2}{1-\phi^2}$. Es la ley de $X_0$, y por inducción la de todo $X_n$ (el paso siguiente solo usa que $X_n$ tiene esa ley y es independiente de $\varepsilon_{n+1}$).
 
 ∎
 
